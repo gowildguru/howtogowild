@@ -1,96 +1,120 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My 10 Favorite Destinations of 2026 | How to GoWild!</title>
-  <meta name="description" content="Ten favorite destinations from a year of budget travel, from a sunset cruise in Greenland to a $31 Sacramento day trip, plus a bonus stop in Vietnam.">
-  <style>
-  :root { color-scheme: light; }
-  html { background: #faf9f5; }
-  body { margin: 0; color: #1f2925; }
-  .travel-post {
-    --ink: #172b22;
-    --green: #15563f;
-    --muted: #52625a;
-    --line: #d8e0d9;
-    inline-size: min(100% - 40px, 52rem);
-    margin-inline: auto;
-    padding-block: 2rem 5rem;
-    font: 1.06rem/1.72 system-ui, sans-serif;
-    overflow-wrap: anywhere;
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>My 10 Favorite Destinations of 2026 | How To GoWild!</title>
+<meta content="Ten favorite destinations from a year of budget travel, from a sunset cruise in Greenland to a $31 Sacramento day trip, plus a bonus stop in Vietnam." name="description"/>
+<meta content="article" property="og:type"/>
+<meta content="My 10 Favorite Destinations of 2026" property="og:title"/>
+<meta content="Ten favorite destinations from a year of budget travel, from a sunset cruise in Greenland to a $31 Sacramento day trip, plus a bonus stop in Vietnam." property="og:description"/>
+<meta content="https://howtogowild.com/blog/top1026.html" property="og:url"/>
+<link rel="canonical" href="https://howtogowild.com/blog/top1026.html"/>
+<meta content="2026-12-04" property="article:published_time"/>
+<link href="../style.css?v=boarding-pass-11" rel="stylesheet"/>
+<link href="../blog.css?v=6" rel="stylesheet"/>
+<style>
+.blog-travel-2026 .trip-photos {
+  display: grid;
+  gap: 12px;
+  align-items: start;
+  margin: 0 0 24px;
+}
+.blog-travel-2026 .trip-photos--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.blog-travel-2026 .trip-photos--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.blog-travel-2026 .trip-photos--mixed {
+  grid-template-columns: minmax(0, 16fr) minmax(0, 9fr);
+}
+.blog-travel-2026 .trip-photos--small {
+  max-width: 25rem;
+}
+.blog-travel-2026 .trip-photo {
+  margin: 0;
+}
+.blog-travel-2026 .trip-photo img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+.blog-travel-2026 .trip-photo figcaption {
+  color: rgba(255, 255, 255, .85);
+  font-size: .85rem;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+@media (max-width: 560px) {
+  .blog-travel-2026 .trip-photos--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .travel-post .post-header { margin-block: 0 1.8rem; }
-  .travel-post .post-brand { font-size: .88rem; font-weight: 750; color: var(--green); }
-  .travel-post h1, .travel-post h2 {
-    font-family: Georgia, serif;
-    font-weight: 600;
-    color: var(--ink);
-    text-wrap: balance;
+  .blog-travel-2026 .trip-photos--mixed {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .travel-post h1 {
-    font-size: clamp(2.5rem, 7vw, 4.65rem);
-    line-height: 1.02;
-    letter-spacing: -.048em;
-    max-inline-size: 16ch;
-    margin: .9rem 0 .7rem;
-  }
-  .travel-post .post-byline { color: var(--muted); font-size: .9rem; margin-block: 0; }
-  .travel-post h2 {
-    font-size: clamp(1.85rem, 4.1vw, 2.85rem);
-    line-height: 1.09;
-    letter-spacing: -.026em;
-    border-block-start: 1px solid var(--line);
-    margin-block: 2.55rem .85rem;
-    padding-block-start: 1.4rem;
-  }
-  .travel-post p { margin-block: 0 1.04rem; max-inline-size: 75ch; }
-  .travel-post a { color: var(--green); text-underline-offset: .16em; }
-  .travel-post a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
-  .travel-post .trip-photos {
-    display: grid;
-    gap: 12px;
-    align-items: start;
-    margin-block: 1.3rem 1.65rem;
-  }
-  .travel-post .trip-photos--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .travel-post .trip-photos--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .travel-post .trip-photos--mixed { grid-template-columns: minmax(0, 16fr) minmax(0, 9fr); }
-  .travel-post .trip-photos--small { max-inline-size: 25rem; }
-  .travel-post .trip-photo { margin: 0; }
-  .travel-post .trip-photo img {
-    display: block;
-    inline-size: 100%;
-    block-size: auto;
-    border-radius: .65rem;
-    background: #e9ede7;
-  }
-  .travel-post .trip-photo figcaption {
-    color: var(--muted);
-    font-size: .88rem;
-    line-height: 1.5;
-    margin-block-start: .48rem;
-  }
-  @media (max-width: 560px) {
-    .travel-post { inline-size: calc(100% - 32px); padding-block-start: 1.25rem; }
-    .travel-post .trip-photos { gap: 9px; }
-    .travel-post .trip-photos--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .travel-post .trip-photos--mixed { grid-template-columns: minmax(0, 1fr); }
-  }
+}
 </style>
+
+  <link rel="stylesheet" href="../site-nav.css?v=1">
+  <script src="../site-nav.js?v=1" defer></script>
+  <script src="../search.js?v=site-nav-1" defer></script>
 </head>
-<body>
-  <main>
-    <article class="travel-post">
-      <header class="post-header">
-        <a class="post-brand" href="https://www.howtogowild.com/">How to GoWild!</a>
-        <h1>My 10 Favorite Destinations of 2026</h1>
-        <p class="post-byline">By Jacob Brown</p>
-      </header>
+<body class="blog-page blog-travel-2026">
+<header id="site-navigation" class="site-nav-shell">
+  <a class="site-nav-skip" href="#site-main-content">Skip to content</a>
+  <div class="site-nav-panel">
+    <div class="site-nav-top">
+      <a class="site-nav-brand" href="../index.html" aria-label="HowToGoWild! home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m21 3-6 18-4-8-8-4 18-6ZM11 13l5-5"/></svg><span>HOWTOGOWILD!</span></a>
+      <div class="site-nav-search-area">
+        <form id="guideSearchForm" role="search" action="../index.html">
+          <label for="guideSearchInput" class="site-nav-search-label">How will you GoWild?</label>
+          <div class="guide-search-field">
+            <input id="guideSearchInput" name="q" type="search" placeholder="Search this guide" autocomplete="off" maxlength="150" aria-controls="guideSearchResults">
+            <button type="submit" aria-label="Search the guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span></button>
+          </div>
+        </form>
+        <div class="site-nav-search-popover">
+          <p id="guideSearchStatus" role="status" aria-live="polite"></p>
+          <ul id="guideSearchResults" hidden></ul>
+        </div>
+      </div>
+      <nav class="site-nav-primary" aria-label="Quick navigation">
+        <a href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7M5 9v12h5v-7h4v7h5V9"/></svg><span>Home</span></a>
+        <a href="../index.html#tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z"/></svg><span>Tools</span></a>
+        <a href="../index.html#bookingCalendarCard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg><span>Calendar</span></a>
+    <details class="site-nav-menu">
+      <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>More</span></summary>
+      <nav class="site-nav-links" aria-label="Main navigation">
+        <a href="../index.html#faq">GoWild! FAQs</a>
+        <a href="../about.html">About</a>
+        <a href="../gowild-availability.html">GoWild! Availability</a>
+        <a href="../gowild-pricing.html">GoWild! Pricing</a>
+        <a href="../seatmaps.html">Meet The Fleet</a>
+        <a href="../FrontierFirst.html">First Class Tracker</a>
+        <a href="../frontiermiles.html">FrontierMiles</a>
+        <a href="../add-ons-and-upgrades.html">Add Ons and Upgrades</a>
+        <a href="../travel-disruptions.html">Travel Disruptions</a>
+        <a href="../more.html">More!</a>
+        <a href="../blog.html">Blog</a>
+      </nav>
+    </details>
+      </nav>
+    </div>
+  </div>
+</header>
+
+
+<main id="site-main-content" tabindex="-1" class="section section-green latest-blog">
+<article aria-labelledby="articleHeading" class="blog-article-container">
+<h1 class="section-heading blog-article-heading" id="articleHeading">My 10 Favorite Destinations of 2026</h1>
+<p class="blog-article-meta">Travel Tips · By Jacob Brown · Published <time datetime="2026-12-04">December 4, 2026</time></p>
+<div class="blog-article-content">
 <p>I spent about 15 hours in Greenland this year. I touched an iceberg, watched the sun set in a fjord, and ate musk ox on the plane home. I also spent $15.41 each way to go to Sacramento for the day, work from a café, and get some sunshine.</p>
 <p>I spend a lot of time on this site talking about how to get somewhere cheaply. For this one, I wanted to share what I actually did when I got there, what I paid where I remember it, and which parts I’d go back for. Nuuk was my favorite of the year. The other nine? Tied for second.</p>
 <p><em>I may earn rewards if you use a referral link in this post.</em></p>
-<h2>#1. Nuuk, Greenland</h2>
+<h2 class="blog-article-subheading">#1. Nuuk, Greenland</h2>
 <p>I flew United nonstop from Newark at the end of August and booked an Airbnb for what amounted to a few hours of sleep. With about 15 hours on the ground, the one thing I really wanted to do was get out on the water. I booked a sunset cruise through the fjords, saw waterfalls, and got to reach out and touch an iceberg. Then I stayed out after midnight looking for the northern lights. I’d gladly go back with time for a hike and more than one proper meal in town.</p>
 <div class="trip-photos trip-photos--1">
   <figure class="trip-photo">
@@ -108,7 +132,7 @@
   </figure>
 </div>
 
-<h2>Sevilla, Spain</h2>
+<h2 class="blog-article-subheading">Sevilla, Spain</h2>
 <p>In June, I used fewer than 10,000 Capital One miles for the Virgin Atlantic flight to London, helped by a transfer bonus, then booked a budget carrier to get to Spain and back. In Sevilla, I used ID90 credits for The Nomad Hostel. It was clean, affordable, and right in the city center. <a href="https://thenomadhostel.com/">The Nomad Hostel</a>, <a href="https://www.id90travel.com/join/Jacob_Brown/?invite_code=ppwmuvbP5mIIXtLOXYQMBDbiUo3zvYi479DnACMncjmILebfT_l0jXjvVisYuaE_V3&c=3&s=1&utm_source=website&utm_medium=share-link&utm_campaign=invite-a-friend">my ID90 signup link</a>, and <a href="https://i.capitalone.com/JnDIXS4O9">my Venture X referral</a>.</p>
 <p>My favorite part was seeing flamenco dancers in a historic setting. I also got to see the Plaza de España, which shows up in both <em>Lawrence of Arabia</em> and <em>Star Wars: Attack of the Clones</em>. Add Spanish wine, tapas, and plenty of old streets to wander down and I was pretty happy. Next time I’d give myself a day or two for the countryside. <a href="https://www.turismosevilla.org/en/what-see-and-do/heritage/monuments/plaza-de-espana-1">Plaza de España</a></p>
 <div class="trip-photos trip-photos--3">
@@ -123,7 +147,7 @@
   </figure>
 </div>
 
-<h2>Lake Atitlán, Guatemala</h2>
+<h2 class="blog-article-subheading">Lake Atitlán, Guatemala</h2>
 <p>We rang in the new year by the lake with Gallo beers and a frozen kiwi cocktail called a Yoda. I’d loved Atitlán on a solo trip, and getting to share it with my husband was an easy reason to go back. We paid $35.82 a night at Hospedaje El Viajero, close enough to walk to bars, restaurants, and the waterfront. From there, boats make it easy to visit other villages around the lake. I’ve stayed at Eagle’s Nest before and would happily go back for a yoga class overlooking the water. <a href="https://eaglesnestatitlan.com/yoga-classes">Eagle’s Nest yoga classes</a></p>
 <div class="trip-photos trip-photos--3">
   <figure class="trip-photo">
@@ -139,7 +163,7 @@
 </div>
 
 <p><strong>GoWild! passholders, put Guatemala City (GUA) on your list.</strong> We used Frontier Miles for this trip. Frontier advertises Basic awards starting at 5,000 miles each way plus taxes and fees. You can also look for GoWild! fares on eligible Frontier flights to GUA when there’s availability. We booked a private driver between the airport and the lake and used Hilton Honors points for a night at the Hilton Garden Inn in Guatemala City. <a href="https://flights.flyfrontier.com/en/flights-to-guatemala">Frontier flights to Guatemala</a>, <a href="https://www.flyfrontier.com/frontiermiles/how-to-use-miles?mobile=true">Frontier Miles award pricing</a>, and <a href="https://faq.flyfrontier.com/help/can-i-book-international-flights-using-the-gowild-pass">international GoWild! booking rules</a>.</p>
-<h2>Bali, Indonesia</h2>
+<h2 class="blog-article-subheading">Bali, Indonesia</h2>
 <p>My spring break started with a $373.50 Singapore Airlines ticket from San Francisco to Bali via Singapore that I found on Google Flights. The first leg lasted more than 17 hours, my longest flight to date. Coming home, I got EVA Air’s Hello Kitty flight. For an aviation nerd, that’s a pretty good trip before you even get to Bali.</p>
 <div class="trip-photos trip-photos--1">
   <figure class="trip-photo">
@@ -157,7 +181,7 @@
   </figure>
 </div>
 
-<h2>Bangkok, Thailand</h2>
+<h2 class="blog-article-subheading">Bangkok, Thailand</h2>
 <p>Bangkok was an add-on to our Hong Kong trip. I found an Emirates A380 flight for about $100, and we stayed at the Conrad Bangkok. Between the hotel and the affordable massages, haircuts, and manicures, it was easy to have a trip that felt a little luxurious.</p>
 <p>One of my favorite nights was simpler than any of that. My husband and I went out for a drink and played board games. We were also there during a holiday with alcohol restrictions, and it was interesting to see how much the feel of the bar streets changed. Between the shopping, the time together, and the chance to do very little when we felt like it, I was glad we added Bangkok.</p>
 <div class="trip-photos trip-photos--1 trip-photos--small">
@@ -167,7 +191,7 @@
   </figure>
 </div>
 
-<h2>Hong Kong SAR</h2>
+<h2 class="blog-article-subheading">Hong Kong SAR</h2>
 <p>The Korean Air ticket was $308.70. I used my $300 Capital One Travel credit, so I paid $8.70 out of pocket for the fare. The hotel was an older Ramada near a market, and I’d choose a different one next time. I would, however, happily revisit the traditional Chinese bakery nearby that we went to almost every morning.</p>
 <p>A typhoon took a few things off the itinerary, but I still got in free museums, a night market, dumplings, and a ride upstairs on one of the old trams. If I were sending a friend to Hong Kong, I’d tell them to do the free walking tour and leave room for a bakery stop every morning.</p>
 <div class="trip-photos trip-photos--2">
@@ -179,10 +203,10 @@
   </figure>
 </div>
 
-<h2>Sacramento, California</h2>
+<h2 class="blog-article-subheading">Sacramento, California</h2>
 <p>This was a proper no-hotel day trip. I flew Frontier for $15.41 each way on my GoWild! Pass, took the bus from the airport, walked around Old Sacramento, saw the State Capitol, and worked for a while from a café. The airport bus was frequent and affordable, so getting into town was easy.</p>
 <p>A little sunshine and a change of scenery were exactly what I wanted. When the flights cost about $31 round trip and you get home the same day, that’s enough of a reason to go.</p>
-<h2>Roswell, New Mexico</h2>
+<h2 class="blog-article-subheading">Roswell, New Mexico</h2>
 <p>I took United’s nonstop from Denver, used a free day from my Hertz points for the rental car, and spent a couple of hours in the International UFO Museum. I also found time for a bookstore, a café, a little mall shopping and, of course, the McDonald’s shaped like a UFO. You can look up the United nonstop with MileagePlus miles if you want to make a day of it.</p>
 <p>Roswell delivered exactly what I wanted from a place with a UFO-shaped McDonald’s. I’d probably go back only if I were taking someone who’d never been. Getting to see their reaction would be half the fun.</p>
 <div class="trip-photos trip-photos--mixed">
@@ -194,10 +218,10 @@
   </figure>
 </div>
 
-<h2>New York, New York</h2>
+<h2 class="blog-article-subheading">New York, New York</h2>
 <p>I’ve done New York a few times this year, mixing United and Frontier depending on what worked. My most recent trip was to see Harry Styles at Madison Square Garden in October. I used points for the Hilton near Newark because the Manhattan hotel prices were doing what Manhattan hotel prices do. I love New York, and somehow I’ve still only ever stayed in airport hotels on these trips.</p>
 <p>My usual food stops are Gray’s Papaya, a black-and-white cookie from Zabar’s, and a Nonna Maria slice from Bleecker Street Pizza. Give me time for those and I’m happy, whether I’m in the city for a concert or just for the day.</p>
-<h2>Dubrovnik, Croatia</h2>
+<h2 class="blog-article-subheading">Dubrovnik, Croatia</h2>
 <p>I found a $204 cash ticket and stayed at an Airbnb called the Purple Room inside the Old Town. I absolutely fell in love with the Old Town. I tried orange wine for the first time and loved it, and I’d happily spend another day there just getting coffee, eating well, and wandering around.</p>
 <p>We even got to see a movie being filmed. At first all I could see were black cars, police, barricades near the Rector’s Palace, and people dressed up. It was a fun thing to stumble across on a walk from the room.</p>
 <div class="trip-photos trip-photos--mixed">
@@ -209,7 +233,7 @@
   </figure>
 </div>
 
-<h2>Bonus. Hội An and Hanoi, Vietnam</h2>
+<h2 class="blog-article-subheading">Bonus. Hội An and Hanoi, Vietnam</h2>
 <p>I’d barely unpacked from Vietnam when I started writing this, and I already knew I wanted to squeeze it in. I booked a cash ticket on United to Hong Kong and then took United’s fifth-freedom flight from Hong Kong to Saigon. I also paid about $30 for a domestic flight on Vietnam Airlines. <a href="https://downloads.regulations.gov/DOT-OST-2025-0028-0002/attachment_1.pdf#page=1">United’s Hong Kong–Ho Chi Minh City route</a></p>
 <p>In Hội An, I stayed at the newly opened NHAAN Resort &amp; Spa Hoi An, part of Hilton’s Tapestry Collection. I had two pairs of sandals custom-made and spent time wandering along the river in the old town. I went back to a leather shop I’d browsed the day before, and the woman there remembered me. She helped me pick the material for a weekender bag and said she could make it that same day. <a href="https://stories.hilton.com/releases/tapestry-collection-by-hilton-debuts-in-vietnam-with-nhaan-resort-spa-hoi-an">NHAAN Resort &amp; Spa Hoi An</a></p>
 <div class="trip-photos trip-photos--mixed">
@@ -230,8 +254,62 @@
 
 <p>This is just a snippet of my year in travel. So far in 2026, I’ve been through 58 airports, flown on 25 different airlines, and visited 20 countries. I’m looking forward to sharing more of the tips and tricks that make trips like these possible on a teacher’s salary, from getting the most out of my GoWild! Pass to finding deals with points, miles, and cash fares.</p>
 <p>What was your favorite place you went in 2026? I’m especially curious about the trips you booked on a whim and would now go out of your way to do again.</p>
-
-    </article>
-  </main>
+</div>
+<div class="latest-blog-actions">
+<a class="button button-outline" href="../blog.html">Back to all posts</a>
+</div>
+</article>
+</main>
+<div class="more-footer">
+<div class="container">
+<nav aria-label="Guide topics" class="hero-topic-nav">
+<a class="button button-primary" href="../index.html#tools">
+          Helpful Tools
+        </a>
+<a class="button button-outline" href="../index.html#faq">
+          GoWild! FAQs
+        </a>
+<a class="button button-outline" href="../gowild-availability.html">
+          GoWild! Availability
+        </a>
+<a class="button button-outline" href="../gowild-pricing.html">
+          GoWild! Pricing
+        </a>
+<a class="button button-outline" href="../seatmaps.html">
+          Meet The Fleet
+        </a>
+<a class="button button-outline" href="../frontiermiles.html">
+          FrontierMiles
+        </a>
+<a class="button button-outline" href="../add-ons-and-upgrades.html">
+          Add Ons and Upgrades
+        </a>
+<a class="button button-outline" href="../travel-disruptions.html">
+          Travel Disruptions
+        </a>
+<a class="button button-outline" href="../more.html">
+          More!
+        </a>
+</nav>
+</div>
+</div>
+<footer class="site-footer">
+<div class="footer-inner">
+<div class="footer-brand">
+        How To GoWild!
+      </div>
+<div>
+        Independent Frontier Airlines GoWild! travel guide.
+      </div>
+<div class="footer-small">
+        This website is independently operated and is not affiliated with,
+        endorsed by, or operated by Frontier Airlines. Airline policies,
+        prices, routes, schedules, fees, and GoWild! availability may change
+        at any time. Always confirm current information directly with Frontier
+        Airlines before booking or traveling.
+      </div>
+</div>
+</footer>
 </body>
 </html>
+
