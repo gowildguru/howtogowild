@@ -8015,3 +8015,12 @@ body.tool-modal-open {
 @media (max-width: 700px) {
   .experience-hero .hero-content { width: calc(100% - 28px); }
 }
+
+/* Keep the homepage photo behind the glass navigation when its hero closes. */
+body:has(> .experience-hero) {
+  background-color: #142219;
+  background-image: url("images/hero-frontier-denver.webp");
+  background-position: center top;
+  background-size: 100% auto;
+  background-repeat: no-repeat;
+}
