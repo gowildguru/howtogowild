@@ -1,0 +1,14 @@
+/* Shared green-and-mint foundation for content pages. */
+.site-theme {
+ --site-mint:#c5edd5; --site-text:#f3fbf6; --site-muted:#d3dfd8;
+ --site-border:#c5edd538; --site-glass:linear-gradient(135deg,#ffffff0c,#ffffff03);
+ --site-shadow:0 14px 34px #00000014,inset 0 1px 0 #ffffff0c;
+ min-height:100vh; color:var(--site-text);
+ background:radial-gradient(ellipse 95% 900px at 50% 0,#66766c 0%,#34423b 38%,#18231f 66%,#040706 100%);
+ background-color:#040706;
+}
+.site-theme .site-glass {
+ border:1px solid var(--site-border); border-radius:20px; background:var(--site-glass);
+ box-shadow:var(--site-shadow); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+}
+.site-theme .site-footer {border-top:1px solid #c5edd51f;background:#04070680;}
