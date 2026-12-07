@@ -7988,6 +7988,8 @@ body.tool-modal-open {
 .tools-compact .tools-heading { font-size: 18px; margin: 0 0 14px; }
 .tools-button-row { display: flex; flex-wrap: nowrap; gap: 10px; overflow-x: auto; padding: 4px 3px 10px; }
 .tools-button-row .button { flex: 0 0 auto; white-space: nowrap; font-size: 12px; text-decoration: none; }
+.tools-button-row .button:first-child { margin-inline-start: auto; }
+.tools-button-row .button:last-child { margin-inline-end: auto; }
 .tools-page { padding: 40px 0; }
 .tools-page > h1, .tools-page-intro { width: min(calc(100% - 40px),var(--page-width)); margin: 0 auto 18px; }
 .tools-page .tools-section { padding-top: 18px; }
