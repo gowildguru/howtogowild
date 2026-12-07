@@ -73,3 +73,12 @@ body.tools-hub {
 /* Keep calculator labels readable within a softly frosted mint workspace. */
 .tools-hub .tool-modal-content { padding: 22px; border: 1px solid #ffffff66; border-radius: 18px; background: rgba(243,251,246,.94); color: #26332b; }
 @media(max-width:650px) { .tools-hub .tool-modal-content { padding: 16px; } }
+
+/* All six tools share the same mint icon cards; planners open below them. */
+.tools-hub .tools-page-heading { margin-bottom: 32px; }
+.tools-hub .tools-page-heading h1 { margin: 0; }
+.tools-hub #tools a.simple-tool { text-decoration: none; }
+.tools-hub #dashboard.tools-planning { margin-top: 24px; }
+.tools-hub #dashboard.tools-planning:not(:has(.dashboard-expander[open])) { display: none; }
+.tools-hub #dashboard .dashboard-expander:not([open]) { display: none; }
+.tools-hub #dashboard .dashboard-expander-icon { color: #c5edd5; border-color: #c5edd54d; background: #c5edd50d; }

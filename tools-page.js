@@ -9,7 +9,7 @@
     panel.open = true;
     panel.scrollIntoView({ block: 'start' });
   }
-  document.querySelectorAll('.tools-jump-links a').forEach(link => {
+  document.querySelectorAll('.tools-page a[href^="#"]').forEach(link => {
     link.addEventListener('click', () => {
       const id = link.hash.slice(1);
       if (panels.includes(id)) document.getElementById(id).open = true;
