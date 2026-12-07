@@ -74,3 +74,34 @@
 .about-page .favorites-grid {grid-template-columns:1fr;}
 .about-page .stat {padding:20px 16px;}
 }
+
+/* A continuous timeline with a milestone beside each chapter. */
+@media screen {
+html:has(body.about-page) {scroll-padding-top:130px;}
+.about-page .about-timeline {position:relative;width:min(calc(100% - 40px),900px);margin:12px auto 0;padding-left:38px;}
+.about-page .about-timeline::before {content:"";position:absolute;left:8px;top:40px;bottom:44px;width:2px;background:linear-gradient(var(--site-mint),#c5edd54d 85%,transparent);}
+.about-page .timeline-stop {position:relative;padding:16px 0;scroll-margin-top:12px;}
+.about-page .timeline-stop::before {content:"";position:absolute;left:-37px;top:44px;width:14px;height:14px;border-radius:50%;border:2px solid var(--site-mint);background:#263c30;box-shadow:0 0 0 6px #c5edd50d;}
+.about-page .timeline-stop > .container {width:100%;}
+.about-page .story-layout {grid-template-columns:minmax(0,1fr);gap:24px;}
+.about-page .chapter-label h2 {max-width:none;font-size:28px;}
+.about-page .chapter-label .eyebrow {margin-bottom:10px;}
+.about-page .numbers > .container,.about-page .media > .container {padding:32px;border:1px solid var(--site-border);border-radius:20px;background:var(--site-glass);box-shadow:var(--site-shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}
+.about-page .section-top h2 {font-size:28px;}
+.about-page .closing .container {padding:0;}
+.about-page .favorite-tail {width:100%;height:120px;object-fit:contain;margin:0 0 20px;}
+.about-page .media-logo {display:flex;align-items:center;justify-content:center;min-height:88px;padding:12px 16px;border-radius:12px;background:#fff;}
+.about-page .media-logo img {width:100%;height:64px;object-fit:contain;}
+.about-page .outlet {font-size:14px;letter-spacing:-.02em;}
+.about-page .media-card {padding:20px;gap:12px;}
+}
+@media screen and (max-width:700px) {
+html:has(body.about-page) {scroll-padding-top:150px;}
+.about-page .about-timeline {width:calc(100% - 28px);padding-left:26px;}
+.about-page .about-timeline::before {left:6px;}
+.about-page .timeline-stop::before {left:-25px;width:12px;height:12px;}
+.about-page .story > .story-layout,.about-page .numbers > .container,.about-page .media > .container,.about-page .closing-inner {padding:22px 20px;}
+.about-page .chapter-label h2,.about-page .section-top h2 {font-size:24px;}
+.about-page .stats-grid {grid-template-columns:1fr;}
+.about-page .stat {min-height:0;}
+}
