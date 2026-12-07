@@ -2949,3 +2949,12 @@ function initializeAwardBooking(root) {
   };
 }
 
+
+// Tool links from the homepage and guide open the requested calculator.
+function openLinkedTool() {
+  const name = window.location.hash.slice(1);
+  const button = [...toolButtons].find(button => button.dataset.openTool === name);
+  if (button) openToolModal(name, button);
+}
+openLinkedTool();
+window.addEventListener('hashchange', openLinkedTool);

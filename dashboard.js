@@ -3474,7 +3474,7 @@ function bookingDateState(date,today) {
     advanced:days>1&&bookingKnown(date),peak:bookingPeakTravelDay(date),past:days<0,known:bookingKnown(date)};
 }
 function bookingDateIcon(kind) {
-  const paths={"standard": "m21 3-6 18-4-8-8-4 18-6ZM11 13l5-5", "advanced": "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM8.5 6v12M11 8.5c-1-1-5-1-5 1s5 2 5 4-4 2-5 1M14 12h5M16.5 9.5v5", "international": "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c4 4 4 14 0 18-4-4-4-14 0-18Z", "peak": "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM8.5 6v12M11 8.5c-1-1-5-1-5 1s5 2 5 4-4 2-5 1M14 12h5M16.5 9.5v5"};
+  const paths={"standard": "m21 3-6 18-4-8-8-4 18-6ZM11 13l5-5", "advanced": "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 6v6l4 2", "international": "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c4 4 4 14 0 18-4-4-4-14 0-18Z", "peak": "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM8.5 6v12M11 8.5c-1-1-5-1-5 1s5 2 5 4-4 2-5 1M14 12h5M16.5 9.5v5"};
   const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
   icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('class','booking-date-icon icon-'+kind);
   icon.setAttribute('aria-hidden','true');icon.setAttribute('focusable','false');

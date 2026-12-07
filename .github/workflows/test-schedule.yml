@@ -3,6 +3,8 @@ name: Test calendar and schedule behavior
 on:
   pull_request:
     paths:
+      - hero-experience.js
+      - tests/site-refresh.test.mjs
       - dashboard.js
       - style.css
       - site-nav.js
@@ -18,6 +20,8 @@ on:
   push:
     branches: [main]
     paths:
+      - hero-experience.js
+      - tests/site-refresh.test.mjs
       - dashboard.js
       - style.css
       - site-nav.js
@@ -42,6 +46,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node --check hero-experience.js
       - run: node --check dashboard.js
       - run: node --check site-nav.js
       - run: node --check search.js

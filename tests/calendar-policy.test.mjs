@@ -54,10 +54,11 @@ test('the next standard opening never skips a peak travel date',()=>{
   assert.match(nodes.get('bookingStandardDate').textContent,/Nov 28.*Peak Travel Day/);
   assert.equal(nodes.get('bookingNextDate').textContent,'For Nov 29');
 });
-test('advanced and peak icons use the same circled extra-charge symbol and are decorative',()=>{
+test('advanced booking uses a clock distinct from the decorative peak fee marker',()=>{
   context.document={createElementNS:(ns,tag)=>({tag,attributes:{},children:[],setAttribute(k,v){this.attributes[k]=v;},appendChild(e){this.children.push(e);}})};
   const advanced=context.bookingDateIcon('advanced'),peak=context.bookingDateIcon('peak');
-  assert.equal(advanced.children[0].attributes.d,peak.children[0].attributes.d);
+  assert.notEqual(advanced.children[0].attributes.d,peak.children[0].attributes.d);
+  assert.match(advanced.children[0].attributes.d,/M12 6v6l4 2/);
   assert.match(peak.children[0].attributes.d,/M14 12h5M16.5 9.5v5/);
   assert.equal(peak.attributes['aria-hidden'],'true');
 });

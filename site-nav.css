@@ -85,8 +85,33 @@ html { scroll-padding-top: 160px; }
 }
 @media (prefers-reduced-motion: reduce) { #site-navigation * { scroll-behavior: auto; transition: none; } }
 /* Let the homepage photograph continue behind its glass navigation. */
-body > #site-navigation ~ .hero { margin-top: -110px; padding-top: 110px; }
+body > #site-navigation ~ .experience-hero { margin-top: -110px; padding-top: 110px; }
 @media (max-width: 760px) {
-  body > #site-navigation ~ .hero { margin-top: -150px; padding-top: 150px; }
+  body > #site-navigation ~ .experience-hero { margin-top: -150px; padding-top: 150px; }
 }
-body > #site-navigation ~ .hero .hero-copy { transform: none; }
+body > #site-navigation ~ .experience-hero .hero-copy { transform: none; }
+
+/* Shared identity and single-column page menu. */
+#site-navigation .site-nav-brand { padding: 4px 10px; border-radius: 10px; background: transparent; flex: 0 0 auto; }
+#site-navigation .site-nav-brand img { display: block; width: 200px; height: auto; }
+#site-navigation .site-nav-links { grid-template-columns: minmax(0,1fr); width: 280px; max-width: calc(100vw - 32px); }
+.site-footer { box-sizing: border-box; clear: both; background: #142219; color: #ffffffbd; padding: 42px 0 30px; font-family: Montserrat,system-ui,sans-serif; text-align: left; }
+.site-footer .footer-inner { width: min(calc(100% - 40px),1180px); margin-inline: auto; }
+.site-footer .footer-brand { margin: 0 0 12px; }
+.site-footer .footer-brand a { display: inline-block; padding: 5px 0; background: transparent; border-radius: 10px; }
+.site-footer .footer-brand img { display: block; width: 200px; height: auto; max-width: 100%; }
+.site-footer .footer-tagline { font-size: 14px; line-height: 1.5; color: #f3fbf6; }
+.site-footer .footer-small { font-size: 11px; line-height: 1.7; max-width: 850px; margin-top: 22px; color: #ffffffb3; }
+@media (max-width: 760px) {
+  #site-navigation .site-nav-brand { padding: 4px 6px; }
+  #site-navigation .site-nav-brand img { width: 120px; }
+  #site-navigation .site-nav-links { width: 100%; max-width: 100%; }
+}
+@media (max-width: 380px) {
+  #site-navigation .site-nav-brand img { width: 110px; }
+}
+/* Only the homepage hero extends behind the navigation. */
+body > #site-navigation ~ .experience-hero { margin-top: -110px; padding-top: 110px; }
+@media (max-width: 760px) {
+  body > #site-navigation ~ .experience-hero { margin-top: -150px; padding-top: 150px; }
+}

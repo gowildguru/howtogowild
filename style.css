@@ -5777,8 +5777,8 @@ body.tool-modal-open {
   color: #f5fff8;
 }
 .booking-calendar-day.is-peak {
-  background: #77539b;
-  border-color: #a88aca;
+  background: #303c70;
+  border-color: #8a95ca;
   color: #fff;
 }
 .booking-calendar-day.is-past:not(.is-peak) { opacity: .65; }
@@ -5889,7 +5889,7 @@ body.tool-modal-open {
 
 .booking-legend-swatch.standard { background: #c5edd5; border: 1px solid #90c6a6; color: #142e23; }
 .booking-legend-swatch.advanced { background: #214d3b; border: 1px solid #3c7059; color: #f5fff8; }
-.booking-legend-swatch.peak { background: #77539b; border: 1px solid #a88aca; color: #fff; }
+.booking-legend-swatch.peak { background: #303c70; border: 1px solid #8a95ca; color: #fff; }
 .booking-legend-swatch.international { background: transparent; border: 1px solid #c5edd5; color: #c5edd5; }
 
 
@@ -7259,15 +7259,15 @@ body.tool-modal-open {
   padding: 9px 16px;
   border: 1px solid rgba(210, 218, 255, .38);
   border-radius: 999px;
-  background: linear-gradient(115deg, #5540bd, #376ea6 65%, #3c899b);
+  background: linear-gradient(115deg, #303c70, #376ea6 65%, #3c899b);
   color: #fff;
   text-decoration: none;
-  box-shadow: 0 5px 18px rgba(26, 22, 70, .16), inset 0 1px 0 rgba(255, 255, 255, .18);
+  box-shadow: 0 5px 18px rgba(24, 31, 62, .16), inset 0 1px 0 rgba(255, 255, 255, .18);
   transition: border-color .18s ease, box-shadow .18s ease;
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .dashboard-cards-stack > .dashboard-ad-slot {
-    background: linear-gradient(115deg, rgba(82, 51, 239, .55), rgba(49, 111, 222, .48) 65%, rgba(48, 173, 207, .42));
+    background: linear-gradient(115deg, rgba(48, 60, 112, .75), rgba(49, 111, 222, .48) 65%, rgba(48, 173, 207, .42));
     backdrop-filter: blur(14px) saturate(120%);
     -webkit-backdrop-filter: blur(14px) saturate(120%);
   }
@@ -7277,7 +7277,7 @@ body.tool-modal-open {
 .dashboard-ad-label { display: block; margin-bottom: 2px; font-size: 9px; font-weight: 600; line-height: 1.2; letter-spacing: .08em; text-transform: uppercase; }
 .dashboard-ad-copy { display: block; font-size: 13px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
 .dashboard-ad-arrow { flex: 0 0 auto; font-size: 20px; line-height: 1; }
-.dashboard-cards-stack > .dashboard-ad-slot:hover { color: #fff; border-color: rgba(230, 237, 255, .7); box-shadow: 0 6px 20px rgba(26, 22, 70, .24), inset 0 1px 0 rgba(255, 255, 255, .22); }
+.dashboard-cards-stack > .dashboard-ad-slot:hover { color: #fff; border-color: rgba(230, 237, 255, .7); box-shadow: 0 6px 20px rgba(24, 31, 62, .24), inset 0 1px 0 rgba(255, 255, 255, .22); }
 .dashboard-cards-stack > .dashboard-ad-slot:focus-visible { outline: 3px solid #d8e3ff; outline-offset: 3px; }
 @media (min-width: 701px) {
   .dashboard-cards-stack > .dashboard-ad-slot { grid-column: 1; grid-row: 2; align-self: end; }
@@ -7302,15 +7302,15 @@ body.tool-modal-open {
   padding: 9px 16px;
   border: 1px solid rgba(210, 218, 255, .38);
   border-radius: 999px;
-  background: linear-gradient(115deg, #5540bd, #376ea6 65%, #3c899b);
+  background: linear-gradient(115deg, #303c70, #376ea6 65%, #3c899b);
   color: #fff;
   text-decoration: none;
-  box-shadow: 0 5px 18px rgba(26, 22, 70, .16), inset 0 1px 0 rgba(255, 255, 255, .18);
+  box-shadow: 0 5px 18px rgba(24, 31, 62, .16), inset 0 1px 0 rgba(255, 255, 255, .18);
   transition: border-color .18s ease, box-shadow .18s ease;
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .dashboard-cards-stack > .dashboard-ad-slot {
-    background: linear-gradient(115deg, rgba(82, 51, 239, .55), rgba(49, 111, 222, .48) 65%, rgba(48, 173, 207, .42));
+    background: linear-gradient(115deg, rgba(48, 60, 112, .75), rgba(49, 111, 222, .48) 65%, rgba(48, 173, 207, .42));
     backdrop-filter: blur(14px) saturate(120%);
     -webkit-backdrop-filter: blur(14px) saturate(120%);
   }
@@ -7320,7 +7320,7 @@ body.tool-modal-open {
 .dashboard-ad-label { display: block; margin-bottom: 2px; font-size: 9px; font-weight: 600; line-height: 1.2; letter-spacing: .08em; text-transform: uppercase; }
 .dashboard-ad-copy { display: block; font-size: 13px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
 .dashboard-ad-arrow { flex: 0 0 auto; font-size: 20px; line-height: 1; }
-.dashboard-cards-stack > .dashboard-ad-slot:hover { color: #fff; border-color: rgba(230, 237, 255, .7); box-shadow: 0 6px 20px rgba(26, 22, 70, .24), inset 0 1px 0 rgba(255, 255, 255, .22); }
+.dashboard-cards-stack > .dashboard-ad-slot:hover { color: #fff; border-color: rgba(230, 237, 255, .7); box-shadow: 0 6px 20px rgba(24, 31, 62, .24), inset 0 1px 0 rgba(255, 255, 255, .22); }
 .dashboard-cards-stack > .dashboard-ad-slot:focus-visible { outline: 3px solid #d8e3ff; outline-offset: 3px; }
 @media (min-width: 701px) {
   .dashboard-cards-stack > .dashboard-ad-slot { grid-column: 1; grid-row: 2; align-self: end; }
@@ -7935,9 +7935,9 @@ body.tool-modal-open {
 #bookingCalendarCard .booking-calendar-day:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 #bookingCalendarCard .booking-calendar-day.is-selected { outline-color: #c5edd5; box-shadow: inset 0 0 0 2px #142e23; }
 .calendar-booking-guidance { color: #284d3b; background: #e6f3eb; border: 1px solid #b0d7c0; border-radius: 9px; padding: 10px 12px; font-size: 11px; line-height: 1.6; }
-.calendar-booking-guidance.is-peak { color: #442665; background: #f0e9f8; border-color: #d0b9e7; }
+.calendar-booking-guidance.is-peak { color: #263065; background: #e9ebf8; border-color: #b9c1e7; }
 .departure-booking-status { white-space: normal; line-height: 1.45; }
-.departure-booking-status.peak { display: flex; align-items: center; gap: 4px; color: #67428b; font-weight: 700; }
+.departure-booking-status.peak { display: flex; align-items: center; gap: 4px; color: #424e8b; font-weight: 700; }
 @media (max-width: 420px) {
   #bookingCalendarDays .booking-calendar-day:not(.is-empty) { min-height: 50px; gap: 5px; }
   .booking-calendar-icons { gap: 2px; }
@@ -7952,7 +7952,7 @@ body.tool-modal-open {
 #bookingCalendarDays .is-peak .booking-calendar-icons { gap: 2px; }
 
 #faq .gw-booking-widget .blackout-notice,
-.tool-modal-content .tool-booking-timeline .blackout-notice { background: #f0e9f8; color: #442665; border-color: #d0b9e7; }
+.tool-modal-content .tool-booking-timeline .blackout-notice { background: #e9ebf8; color: #263065; border-color: #b9c1e7; }
 
 #bookingCalendarDays .is-advanced:not(.is-peak) .booking-calendar-icons { color: #c5edd5; }
 #bookingCalendarDays .is-advanced .icon-advanced { width: 19px; height: 19px; }
@@ -7964,3 +7964,54 @@ body.tool-modal-open {
 
 .hero-story-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; border-color: #c5edd570; background: #ffffff0a; color: #f5fff8; }
 .hero-story-link:hover { background: #c5edd51f; border-color: #c5edd5; }
+
+/* Experience hero: same content width as the dashboard, with a fresh photo. */
+.experience-hero {
+  background-image: linear-gradient(rgba(20,32,24,.08),rgba(20,32,24,.18)),url('images/hero-frontier-denver.webp');
+  background-position: center 55%;
+}
+.experience-hero[hidden], .experience-panel[hidden] { display: none !important; }
+.experience-hero .hero-content { width: min(calc(100% - 40px),900px); padding: 30px 0 42px; }
+.experience-hero .hero-copy { width: 100%; max-width: none; box-sizing: border-box; padding: 30px 38px; background: rgba(20,34,25,.72); }
+.experience-selector { margin-bottom: 10px; }
+.experience-hero #experience-label { margin: 0 0 14px; font-size: 15px; font-weight: 700; }
+.experience-options { display: flex; flex-wrap: wrap; gap: 12px; }
+.experience-options button { cursor: pointer; border: 1px solid #c5edd580; border-radius: 999px; padding: 12px 20px; background: #142e23b3; color: #f3fbf6; font: 600 13px/1.5 Montserrat,system-ui,sans-serif; }
+.experience-options button:hover, .experience-options button[aria-pressed=true] { color: #142e23; background: #c5edd5; }
+.experience-options button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.experience-panel { margin-top: 26px; }
+.experience-panel p { max-width: 780px; }
+.experience-hero .hero-takeoff-plane, .experience-hero .hero-takeoff-message { animation: none; }
+.experience-hero.is-taking-off .hero-takeoff-plane { animation: hero-plane-takeoff 2.4s ease-in-out .15s both; }
+.experience-hero.is-taking-off .hero-takeoff-message { animation: hero-takeoff-reveal 1.65s linear .25s both; }
+.tools-compact { padding: 28px 0; }
+.tools-compact .tools-heading { font-size: 18px; margin: 0 0 14px; }
+.tools-button-row { display: flex; flex-wrap: nowrap; gap: 10px; overflow-x: auto; padding: 4px 3px 10px; }
+.tools-button-row .button { flex: 0 0 auto; white-space: nowrap; font-size: 12px; text-decoration: none; }
+.tools-page { padding: 40px 0; }
+.tools-page > h1, .tools-page-intro { width: min(calc(100% - 40px),var(--page-width)); margin: 0 auto 18px; }
+.tools-page .tools-section { padding-top: 18px; }
+/* Equal calendar cells and consistent icon dimensions, including combined states. */
+#bookingCalendarDays { grid-auto-rows: 60px; }
+#bookingCalendarDays .booking-calendar-day { height: 60px; min-height: 60px; box-sizing: border-box; aspect-ratio: auto; border-radius: 10px; }
+#bookingCalendarDays .booking-calendar-icons { gap: 3px; height: 18px; min-height: 18px; color: inherit; }
+#bookingCalendarDays .booking-calendar-icons .booking-date-icon { display: inline-block; width: 15px; height: 15px; padding: 0; border: 0; box-sizing: border-box; stroke-width: 1.8; }
+#bookingCalendarCard .booking-legend-swatch .booking-date-icon { width: 15px; height: 15px; }
+#bookingCalendarDays .is-peak .icon-standard, #bookingCalendarDays .is-peak .icon-advanced { display: inline-block; }
+@media (max-width: 700px) {
+  .experience-hero { background-position: 65% center; }
+  .experience-hero .hero-copy { padding: 24px 20px; }
+  .experience-options { flex-direction: column; }
+  .experience-options button { width: 100%; }
+}
+@media (max-width: 420px) {
+  #bookingCalendarDays .booking-calendar-icons { gap: 2px; }
+  #bookingCalendarDays .booking-calendar-icons .booking-date-icon { width: 12px; height: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .experience-hero.is-taking-off .hero-takeoff-plane { display: none; animation: none; }
+  .experience-hero.is-taking-off .hero-takeoff-message { animation: none; }
+}
+@media (max-width: 700px) {
+  .experience-hero .hero-content { width: calc(100% - 28px); }
+}
