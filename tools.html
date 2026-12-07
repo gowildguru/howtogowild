@@ -5,10 +5,10 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Helpful Tools | HowToGoWild!</title>
+  <title>Tools &amp; Trip Planning | HowToGoWild!</title>
   <meta
     name="description"
-    content="An independent guide to Frontier Airlines' GoWild! Pass, including booking tools, route information, pricing help, and practical travel resources."
+    content="GoWild! calculators, an interactive booking calendar, and a route map. Pick an airport to plan your next Frontier trip."
   >
 
   <link rel="stylesheet" href="style.css?v=site-refresh-1">
@@ -24,9 +24,12 @@
   <link rel="stylesheet" href="site-nav.css?v=site-refresh-1">
   <script src="site-nav.js?v=site-refresh-1" defer></script>
   <script src="search.js?v=site-nav-1" defer></script>
+  <link rel="stylesheet" href="tools-page.css?v=1">
+  <script src="dashboard.js?v=tools-hub-1" defer></script>
+  <script src="tools-page.js?v=1" defer></script>
 </head>
 
-<body>
+<body class="tools-hub">
 <header id="site-navigation" class="site-nav-shell">
   <a class="site-nav-skip" href="#site-main-content">Skip to content</a>
   <div class="site-nav-panel">
@@ -47,7 +50,7 @@
       </div>
       <nav class="site-nav-primary" aria-label="Quick navigation">
         <a href="tools.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a5.5 5.5 0 0 0-7-2L11 7.6 7.6 11 4.3 7.7a5.5 5.5 0 0 0 7 7L18 21a2.1 2.1 0 0 0 3-3l-6.3-6.7a5.5 5.5 0 0 0 0-5Z"/></svg><span>Tools</span></a>
-        <a href="index.html#bookingCalendarCard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg><span>Calendar</span></a>
+        <a href="tools.html#bookingCalendarCard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg><span>Calendar</span></a>
 <a href="blog.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M12 5C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 1Z"/></svg><span>Blog</span></a>
     <details class="site-nav-menu">
       <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>More</span></summary>
@@ -69,20 +72,26 @@
   </div>
 </header>
 <main id="site-main-content" tabindex="-1" class="tools-page">
-<h1>Helpful Tools</h1><p class="tools-page-intro">Plan your next trip and make the most of your GoWild! Pass.</p>
+<header class="tools-page-heading">
+  <p class="tools-eyebrow">MAKE THE MOST OF YOUR PASS</p>
+  <h1>Your GoWild! Toolkit</h1>
+  <p>Calculate the possibilities. Find your booking window. Explore where you can go next.</p>
+  <nav class="tools-jump-links" aria-label="Tools on this page">
+    <a href="#tools">Calculators</a><a href="#bookingCalendarCard">Booking calendar</a><a href="#departureRouteCard">Route map</a>
+  </nav>
+</header>
   <!-- HELPFUL TOOLS -->
   <section class="section tools-section" id="tools">
     <div class="container">
-
-
-
-      <div class="tools-simple-grid">
+<h2 class="tools-section-title">Calculate &amp; compare</h2>
+<p class="tools-section-description">Four ways to get more from your miles, status, and spending.</p>
+<div class="tools-simple-grid">
 
         <button
           class="simple-tool"
           type="button"
           data-open-tool="elite-status"
-        >
+        ><span class="tool-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v4a7 7 0 0 1-14 0V3ZM5 5H2v2a4 4 0 0 0 4 4M19 5h3v2a4 4 0 0 1-4 4M12 14v7M8 21h8"/></svg></span>
           <span class="simple-tool-title">
             Elite Status Calculator
           </span>
@@ -97,7 +106,7 @@
           class="simple-tool"
           type="button"
           data-open-tool="award-booking"
-        >
+        ><span class="tool-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3a5 2 0 1 0 0 4 5 2 0 1 0 0-4ZM3 5v9c0 1.1 2.2 2 5 2M3 10c0 1.1 2.2 2 5 2M16 9a5 2 0 1 0 0 4 5 2 0 1 0 0-4ZM11 11v8c0 2.7 10 2.7 10 0v-8M11 15c0 2.7 10 2.7 10 0"/></svg></span>
           <span class="simple-tool-title">
             Award Booking Calculator
           </span>
@@ -112,7 +121,7 @@
           class="simple-tool"
           type="button"
           data-open-tool="booking-timeline"
-        >
+        ><span class="tool-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 6v6l4 2"/></svg></span>
           <span class="simple-tool-title">
             Booking Timeline Tool
           </span>
@@ -127,7 +136,7 @@
           class="simple-tool"
           type="button"
           data-open-tool="card-analyzer"
-        >
+        ><span class="tool-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3ZM3 9h18M7 15h4M16 15h1"/></svg></span>
           <span class="simple-tool-title">
             Frontier Card Analyzer
           </span>
@@ -142,6 +151,243 @@
     </div>
   </section>
 
+
+
+<section id="dashboard" class="tools-planning" aria-labelledby="tools-planning-title">
+  <div class="container">
+    <h2 id="tools-planning-title" class="tools-section-title">Plan your next trip</h2>
+    <p class="tools-section-description">One departure airport. The same calendar and route map you know from your dashboard.</p>
+    <div id="dashboardMain" class="dashboard-main">
+      <section class="tools-airport-panel" aria-label="Selected departure airport">
+        <p class="tools-eyebrow">YOUR DEPARTURE AIRPORT</p>
+        <div class="tools-airport-title"><strong id="airportCode">DEN</strong><span aria-hidden="true">·</span><span id="airportCity">Denver</span></div>
+        <p id="airportName" class="tools-airport-name">Denver International Airport</p>
+        <p id="routeLabel" class="tools-airport-routes"></p>
+        <div class="dashboard-airport-picker" id="airportPicker">
+        <label class="airport-picker-label" for="airportSearch">Choose your departure airport.</label>
+        <div class="airport-picker-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+          <input id="airportSearch" type="search" role="combobox" placeholder="Search airports by code or city" autocomplete="off" spellcheck="false" maxlength="100" aria-label="Choose departure airport" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="airportSearchResults">
+        </div>
+        <div id="airportSearchPanel" class="airport-picker-panel" hidden>
+          <p id="airportSearchStatus" class="airport-picker-status" role="status" aria-live="polite"></p>
+          <div id="airportSearchResults" class="airport-picker-results" role="listbox" aria-label="Matching airports"></div>
+        </div>
+        <select id="airportSelect" hidden aria-hidden="true" tabindex="-1"><option value="">Select Frontier airport...</option></select>
+      </div>
+      </section>
+      <div id="dashboardCardStack" class="dashboard-cards-stack"><details id="bookingCalendarCard" class="dashboard-booking dashboard-booking-calendar dashboard-expander" aria-labelledby="bookingCalendarCardTitle"><summary class="dashboard-expander-header">
+  <span class="dashboard-expander-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M7 14h2M13 14h2M7 18h2M13 18h2"/></svg></span>
+  <span class="dashboard-expander-copy"><span class="dashboard-expander-title" id="bookingCalendarCardTitle">Interactive Calendar</span><span class="dashboard-expander-description">Explore Fly Now, Fly Later, peak travel days, and departures.</span></span>
+  <span class="dashboard-expander-action"><span class="dashboard-expander-view">View</span><span class="dashboard-expander-close">Close</span></span>
+</summary><div class="dashboard-expander-body">
+
+        <div class="dashboard-booking-heading">
+
+          <div>
+
+            <div class="dashboard-booking-kicker">
+              GOWILD! BOOKING
+            </div>
+
+            <h3>
+              Booking calendar
+            </h3>
+
+            <p id="bookingZone">
+              Checking airport local time...
+            </p>
+
+          </div>
+
+
+          <a
+            id="bookingLink"
+            class="dashboard-booking-button"
+            href="https://flights.flyfrontier.com/en/"
+            target="_blank"
+            rel="noopener noreferrer">
+            Book now ↗
+          </a>
+
+        </div>
+
+
+
+        <!-- BOOKING STATUS / COUNTDOWNS -->
+
+        <div class="dashboard-booking-summary">
+
+
+          <div class="booking-summary-item">
+
+            <span class="booking-summary-label">
+              FLY NOW — STANDARD WINDOW
+            </span>
+
+            <strong id="bookingStandardStatus">
+              Checking...
+            </strong>
+
+            <span id="bookingStandardDate">
+              --
+            </span>
+
+          </div>
+
+
+
+          <div class="booking-summary-item">
+
+            <span class="booking-summary-label">
+              INTERNATIONAL — 10-DAY WINDOW
+            </span>
+
+            <strong id="bookingInternationalStatus">
+              Checking...
+            </strong>
+
+            <span id="bookingInternationalDate">
+              --
+            </span>
+
+          </div>
+
+
+
+          <div
+            class="booking-summary-item booking-summary-countdown">
+
+            <span class="booking-summary-label">
+              NEXT FLY NOW OPENING
+            </span>
+
+            <strong id="bookingNextDate">
+              --
+            </strong>
+
+            <span
+              id="bookingCountdown"
+              class="booking-timer">
+              --:--:--
+            </span>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- CALENDAR -->
+
+        <div class="booking-calendar">
+
+          <div class="booking-calendar-header">
+
+            <button
+              id="bookingCalendarPrevious"
+              class="booking-calendar-nav"
+              type="button"
+              aria-label="Previous month">
+              ‹
+            </button>
+
+
+            <strong id="bookingCalendarMonth">
+              October 2026
+            </strong>
+
+
+            <button
+              id="bookingCalendarNext"
+              class="booking-calendar-nav"
+              type="button"
+              aria-label="Next month">
+              ›
+            </button>
+
+          </div>
+
+
+
+          <div
+            class="booking-calendar-weekdays"
+            aria-hidden="true">
+
+            <span>Su</span>
+            <span>Mo</span>
+            <span>Tu</span>
+            <span>We</span>
+            <span>Th</span>
+            <span>Fr</span>
+            <span>Sa</span>
+
+          </div>
+
+
+
+          <div
+            id="bookingCalendarDays"
+            class="booking-calendar-days"
+            aria-live="polite">
+          </div>
+
+        </div>
+
+
+
+        <p class="calendar-departures-hint">Select a date to see its scheduled departures.</p>
+        <section id="bookingCalendarDepartures" class="calendar-departures" aria-label="Selected day departures" hidden></section>
+
+        <!-- CALENDAR LEGEND -->
+
+        <div class="booking-calendar-legend" aria-label="Calendar key">
+          <span><i class="booking-legend-swatch standard" aria-hidden="true"><svg class="booking-date-icon icon-standard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 3-6 18-4-8-8-4 18-6ZM11 13l5-5"/></svg></i>Fly Now — Standard Window</span>
+          <span><i class="booking-legend-swatch advanced" aria-hidden="true"><svg class="booking-date-icon icon-advanced" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 6v6l4 2"/></svg></i>Fly Later — Advanced Booking</span>
+          <span><i class="booking-legend-swatch peak" aria-hidden="true"><svg class="booking-date-icon icon-peak" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM8.5 6v12M11 8.5c-1-1-5-1-5 1s5 2 5 4-4 2-5 1M14 12h5M16.5 9.5v5"/></svg></i>Peak Travel Day · Extra fee</span>
+          <span><i class="booking-legend-swatch international" aria-hidden="true"><svg class="booking-date-icon icon-international" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c4 4 4 14 0 18-4-4-4-14 0-18Z"/></svg></i>International — 10-day window</span>
+          <span><i class="booking-legend-x" aria-hidden="true">×</i>No departures remaining</span>
+        </div>
+
+        <p class="dashboard-booking-note">
+          <strong>Fly Now:</strong> the standard window opens the day before domestic departure and 10 days before international departure.
+          <strong>Fly Later:</strong> eligible flights may be booked earlier for an additional charge when offered.
+          <strong>Peak Travel Day:</strong> the peak-day fee applies regardless of when you book, including within the standard window.
+          Indigo dates carry a circled $+ peak-day fee marker; the clock indicates advance booking. Select a date to see its booking window; the globe marks the international window.
+          All fares remain subject to availability and your pass validity. Frontier displays the charge before purchase.
+          <a href="https://www.flyfrontier.com/deals/gowild-pass" target="_blank" rel="noopener noreferrer">View Frontier’s current peak travel dates ↗</a>
+        </p>
+
+</div></details> <details class="departure-route-section dashboard-expander" id="departureRouteCard" aria-labelledby="departureRouteTitle">
+        <summary class="departure-route-toggle dashboard-expander-header">
+          <span class="dashboard-expander-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 4-4 14 0 18M12 3c4 4 4 14 0 18M5 6.5c4 2 10 2 14 0M5 17.5c4-2 10-2 14 0"/></svg></span>
+          <span class="dashboard-expander-copy"><span class="dashboard-expander-title" id="departureRouteTitle">Interactive Route Map</span><span class="dashboard-expander-description">Explore, zoom, and book nonstop routes. Track airborne flights.</span></span>
+          <span class="dashboard-expander-action"><span class="dashboard-expander-view">View</span><span class="dashboard-expander-close">Close</span></span>
+        </summary>
+          <div class="departure-route-content">
+          <div class="departure-route-heading">
+            <div>
+              <div class="dashboard-departures-kicker">WHERE WE’RE HEADED</div>
+
+              <p id="departureRouteSummary" aria-live="polite">Loading your airport schedule…</p>
+            </div>
+            <div id="departureRouteTabs" class="departure-route-tabs" role="group" aria-label="Departure day"></div>
+          </div>
+          <div id="departureRouteCanvas" class="departure-route-canvas">
+            <p class="departure-route-empty">Loading departure routes…</p>
+          </div>
+          <div class="departure-route-legend">
+            <span><i class="departure-route-legend-line" aria-hidden="true"></i>Scheduled nonstop route</span>
+            <span><i class="departure-route-legend-plane" aria-hidden="true">✈</i>Estimated position · Today only</span>
+          </div>
+          <p class="departure-route-map-help">Drag to pan; scroll, pinch, or use +/&minus; to zoom. Click a destination to book or an airplane to track it on FlightAware. Links open in a new tab.</p>
+          <p class="departure-route-note">Airplanes follow estimated flight progress between departure and arrival times. Positions are not live GPS. Known delays and cancellations use the board’s status checks. Day tabs use your departure airport’s local date. Map: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>.</p>
+          <div id="departureRouteDetails"></div>
+          </div>
+        </details></div>
+    </div>
+  </div>
+</section>
 
   <!-- HELPFUL TOOLS MODAL -->
   <div class="tool-modal" id="toolModal" aria-hidden="true">

@@ -1294,7 +1294,7 @@ function renderAirportSearch() {
     if(airport.code===dashboardSelectedAirport){const badge=document.createElement('span');badge.className='airport-picker-selected';badge.textContent='Selected';button.append(badge);}
     button.onclick=()=>chooseSearchedAirport(airport);results.append(button);
   }
-  document.getElementById('airportSearchStatus').textContent=airportSearchMatches.length?`${airportSearchMatches.length} airport${airportSearchMatches.length===1?'':'s'} \u00b7 Select one to update your dashboard`:'No matching airports. Try a code or city name.';
+  document.getElementById('airportSearchStatus').textContent=airportSearchMatches.length?`${airportSearchMatches.length} airport${airportSearchMatches.length===1?'':'s'} \u00b7 Select one to update your airport tools`:'No matching airports. Try a code or city name.';
   panel.hidden=false;input.setAttribute('aria-expanded','true');
 }
 function initializeDashboardRefinements() {
@@ -1326,6 +1326,9 @@ function showAirport(
   airport
 ) {
   dashboardSelectedAirport = airport.code;
+  if (airportManualSelection) {
+    try { localStorage.setItem('howtogowild-airport', airport.code); } catch {}
+  }
   const searchInput=document.getElementById('airportSearch');
   if(searchInput)searchInput.placeholder=`Search airports \u00b7 showing ${airport.code}`;
 
@@ -1409,20 +1412,14 @@ function showAirport(
     );
   }
 
-selectSecurityAirport(airport);
+if (document.getElementById('airportSecurityCard') || document.getElementById('airportSecurity')) selectSecurityAirport(airport);
 loadDepartureBoard(airport);
 
-updateWeather(
-  airport
-);
-
-updateRadar(
-  airport
-);
-
-updateLiveCam(
-  airport
-);
+if (document.querySelector('.dashboard-weather')) {
+  updateWeather(airport);
+  updateRadar(airport);
+  updateLiveCam(airport);
+}
 
 }
 
@@ -1491,7 +1488,7 @@ document
 
 
       if (airport) {
-
+        airportManualSelection = true;
         showAirport(
           airport
         );
@@ -5120,7 +5117,7 @@ function renderDepartureBoard() {
   const now = Date.now();
   const rows = document.getElementById('departureRows');
   const more = document.getElementById('departureShowMore');
-  if (!rows) return;
+  if (!rows) { renderBookingCalendar(); return; }
   const visible = flights.filter(flight => boardFlightVisible(airport, flight, now));
   const signature = JSON.stringify([missing, departureState.loading,
     visible.map(f => [f.destination, f.flightNumber, f.instant, boardStatusInfo(airport, f, now)?.label, boardStatuses.get(boardStatusKey(airport, f))?.data?.departure?.gate,
@@ -5223,14 +5220,14 @@ async function loadDepartureBoard(airport) {
     return;
   }
   const rows = document.getElementById('departureRows');
-  if (!rows) return;
+  if (!rows && !document.getElementById('departureRouteCanvas')) return;
   const request = ++departureRequest;
   const previousBoardState = departureState;
   departureState = null;
   departureRouteDay = 0; departureRouteDestination = "";
   renderDepartureRouteMap();
   window.FrontierDENGateMap?.update({airport: airport.code, loading: true, flights: []});
-  rows.replaceChildren(departureText('div', 'departure-board-loading', 'Loading upcoming Frontier departures...'));
+  rows?.replaceChildren(departureText('div', 'departure-board-loading', 'Loading upcoming Frontier departures...'));
   const more = document.getElementById('departureShowMore');
   if (more) more.hidden = true;
   const title = document.getElementById('departuresTitle');
@@ -5278,7 +5275,7 @@ async function loadDepartureBoard(airport) {
     pollBoardStatuses();
   } catch (error) {
     if (request !== departureRequest) return;
-    rows.replaceChildren(departureText('div', 'departure-board-empty', 'The schedule could not load. Please refresh to try again.'));
+    rows?.replaceChildren(departureText('div', 'departure-board-empty', 'The schedule could not load. Please refresh to try again.'));
     window.FrontierDENGateMap?.update({airport: airport.code, flights: [], missing: true});
     renderDepartureRouteMap();
     const routeError = document.getElementById('departureRouteCanvas');
@@ -5297,27 +5294,13 @@ setInterval(() => {
 
 
 async function initializeDashboard() {
-
   loadAirports();
-
-
-  /* Show Denver immediately so the
-     dashboard never appears empty. */
-
-  const defaultAirport =
-    airportByCode(
-      "DEN"
-    );
-
-
-  if (defaultAirport) {
-
-    showAirport(
-      defaultAirport
-    );
-
-  }
-
+  let savedAirport;
+  try { savedAirport = airportByCode(localStorage.getItem('howtogowild-airport')); } catch {}
+  const defaultAirport = savedAirport || airportByCode('DEN');
+  if (savedAirport) airportManualSelection = true;
+  if (defaultAirport) showAirport(defaultAirport);
+  if (savedAirport) return;
 
   /* Then try to personalize it using
      approximate IP location. */
@@ -5462,7 +5445,7 @@ function securityText(tag,className,value) {
 }
 function securityActive() {
   const dashboard=document.getElementById('dashboardMain');
-  return !document.hidden && securityVisible && dashboard && dashboard.getClientRects().length>0;
+  return !document.hidden && securityVisible && dashboard && dashboard.getClientRects().length>0 && !!(document.getElementById('airportSecurityCard') || document.getElementById('airportSecurity'));
 }
 function securityAge(iso) {
   const ms=Date.parse(iso);if(!Number.isFinite(ms))return '';
