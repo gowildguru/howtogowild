@@ -12,7 +12,7 @@ const flight = {destination:'LAS',flightNumber:'2015',departureTime:'06:42 AM',a
 const published = (flights=[{...flight}]) => ({date:key,airports:{DEN:flights}});
 const shared = (flights=[{...flight}]) => ({schemaVersion:1,airport:'DEN',date:key,available:true,complete:true,partial:false,refreshNeeded:false,flights,fetchedAt:new Date().toISOString()});
 
-function scheduleContext({file=published(),data=shared(),fileError=false}={}) {
+function scheduleContext({file=published(),data=shared(),fileError=false,sourceFile}={}) {
   const counts={published:0,shared:0,fill:0};
   const context=vm.createContext({Date,Map,Set,AbortController,URL,setTimeout,clearTimeout,
     document:{baseURI:'https://example.com/'},boardStatusURL:'https://example.com/worker',
@@ -22,6 +22,9 @@ function scheduleContext({file=published(),data=shared(),fileError=false}={}) {
         const action=JSON.parse(options.body).action;
         counts[action==='airport-schedule'?'fill':'shared']++;
         return {ok:true,json:async()=>data};
+      }
+      if(String(url).startsWith('https://raw.githubusercontent.com/')) {
+        return {ok:!!sourceFile,status:sourceFile?200:404,json:async()=>sourceFile};
       }
       counts.published++;
       return {ok:!fileError,status:fileError?404:200,json:async()=>file};
@@ -76,6 +79,13 @@ test('partial published schedules render on the board while the calendar can sti
   assert.equal(board.value.airports.DEN[0].flightNumber,flight.flightNumber);
   assert.equal(calendar.status,'rejected');
   assert.deepEqual(s.counts,{published:1,shared:1,fill:0});
+});
+
+test('a dated file on the source branch can load before it reaches Pages',async()=>{
+  const sourceFile=published();
+  const s=scheduleContext({fileError:true,sourceFile});
+  assert.equal(await s.load(),sourceFile);
+  assert.deepEqual(s.counts,{published:1,shared:0,fill:0});
 });
 
 test('partial cache results can render on the board when the dated file is missing',async()=>{

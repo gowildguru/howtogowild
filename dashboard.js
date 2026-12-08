@@ -4654,7 +4654,12 @@ async function departureSnapshot(key) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 12000);
       try {
-        const response = await fetch(new URL(`data/${key}.json`, document.baseURI), {signal: controller.signal, cache: "no-cache"});
+        const options = {signal: controller.signal, cache: "no-cache"};
+        let response = await fetch(new URL(`data/${key}.json`, document.baseURI), options);
+        if (response.status === 404) {
+          // Schedule commits can reach the source branch before the Pages build.
+          response = await fetch(`https://raw.githubusercontent.com/gowildguru/howtogowild/main/data/${key}.json`, options);
+        }
         if (!response.ok) throw new Error(`Schedule ${key}: HTTP ${response.status}`);
         const data = await response.json();
         if (data.date !== key || !data.airports || typeof data.airports !== 'object') {
