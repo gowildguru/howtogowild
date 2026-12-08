@@ -11,7 +11,7 @@ test('Tools hub includes the same planner controls and keeps IDs unique',()=>{
  const ids=[...liveMarkup.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
  assert.equal(ids.length,new Set(ids).size);
  assert.ok(tools.includes('tools-page.css'));
- assert.ok(tools.includes('dashboard.js?v=tools-hub-1'));
+ assert.match(tools, /dashboard\.js\?v=[\w-]+/);
 });
 test('route-only pages load schedules without requiring a departure-board element',async()=>{
  const airport={code:'DEN',timezone:'America/Denver'},reads=[];let renders=0;

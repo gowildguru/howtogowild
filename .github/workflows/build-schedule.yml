@@ -2,6 +2,11 @@ name: Build Frontier Schedule Snapshot
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/build-schedule.mjs
+      - .github/workflows/build-schedule.yml
   schedule:
     - cron: "30 6 * * *"
 
@@ -22,9 +27,11 @@ jobs:
           node-version: 22
 
       - name: Build schedule snapshot
+        id: snapshot
         run: node scripts/build-schedule.mjs
 
       - name: Commit generated snapshot
+        if: ${{ !cancelled() && (steps.snapshot.outcome == 'success' || steps.snapshot.outcome == 'failure') }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

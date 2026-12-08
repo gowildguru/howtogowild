@@ -65,6 +65,26 @@ test('missing airport and failed route lookups do not become empty complete days
   }
 });
 
+test('partial published schedules render on the board while the calendar can still fill gaps',async()=>{
+  const file={...published(),incompleteAirports:['DEN']};
+  const s=scheduleContext({file,data:{...shared([]),available:false,complete:false}});
+  const [board,calendar]=await Promise.allSettled([
+    s.context.departureAirportSnapshot(airport,date,{allowPartial:true}),
+    s.load(),
+  ]);
+  assert.equal(board.value.partial,true);
+  assert.equal(board.value.airports.DEN[0].flightNumber,flight.flightNumber);
+  assert.equal(calendar.status,'rejected');
+  assert.deepEqual(s.counts,{published:1,shared:1,fill:0});
+});
+
+test('partial cache results can render on the board when the dated file is missing',async()=>{
+  const s=scheduleContext({fileError:true,data:{...shared(),complete:false,partial:true}});
+  const result=await s.context.departureAirportSnapshot(airport,date,{allowPartial:true});
+  assert.equal(result.partial,true);
+  assert.equal(result.airports.DEN[0].flightNumber,flight.flightNumber);
+});
+
 test('parallel calendar and board loads share one fallback request',async()=>{
   const s=scheduleContext({fileError:true});
   const results=await Promise.all([s.load(),s.load(),s.load()]);
@@ -123,7 +143,7 @@ test('changing airport while panels are closed cancels stale board state without
 });
 
 function builderContext(fetch) {
-  const context=vm.createContext({fetch,AbortSignal,WORKER_URL:'https://example.com/',departDate:key,
+  const context=vm.createContext({fetch,AbortSignal,WORKER_URL:'https://example.com/',
     REQUEST_TIMEOUT_MS:15000,RETRY_DELAY_MS:0,sleep:async()=>{},console:{warn(){},log(){}}});
   const functions=builder.slice(builder.indexOf('async function lookupRoute('),builder.indexOf('/* =====================================================\n   BUILD SNAPSHOT'));
   vm.runInContext(functions,context);
@@ -134,7 +154,7 @@ test('builder retains arrival times and durations and excludes connecting flight
   const b=builderContext(async()=>({ok:true,json:async()=>({flights:[
     {...flight,flights:['2015']},{...flight,flights:['123','456']}
   ]})}));
-  const result=await b.lookupRoute('DEN','LAS');
+  const result=await b.lookupRoute('DEN','LAS',key);
   assert.equal(result.complete,true);
   assert.equal(result.flights.length,1);
   assert.equal(result.flights[0].arrivalTime,flight.arrivalTime);
@@ -148,9 +168,30 @@ test('builder distinguishes valid no-flights results from errors and malformed r
     [{ok:true,json:async()=>({error:'not a schedule'})},false]
   ]) {
     const b=builderContext(async()=>response);
-    const [result]=await b.processInBatches([{origin:'DEN',destination:'LAS'}],1);
+    const [result]=await b.processInBatches([{origin:'DEN',destination:'LAS'}],1,key);
     assert.equal(result.complete,expected);
     assert.equal(result.flights.length,0);
     assert.equal(result.origin,'DEN');
   }
+});
+
+test('builder backfills missing files within the three-day window and keeps published dates',async()=>{
+  const firstDay=new Date('2026-12-31T22:30:00Z');
+  const attempted=[];
+  const context=vm.createContext({
+    Date:class extends Date {constructor(...args){super(...(args.length?args:[firstDay]));}},
+    path:{resolve:directory=>directory,join:(...parts)=>parts.join('/')},
+    fs:{mkdir:async()=>{},access:async file=>{
+      if(file!=='data/2027-01-01.json')throw Object.assign(new Error('Missing'),{code:'ENOENT'});
+    }},
+    buildSnapshot:async(date,offset,file)=>{attempted.push({date,offset,file});},
+  });
+  const dateFunction=builder.slice(builder.indexOf('function dateISOWithOffset('),builder.indexOf('const sleep'));
+  const main=builder.slice(builder.indexOf('async function main()'),builder.indexOf('main()\n  .catch'));
+  vm.runInContext(dateFunction+main,context);
+  await context.main();
+  assert.deepEqual(attempted,[
+    {date:'2026-12-31',offset:0,file:'data/2026-12-31.json'},
+    {date:'2027-01-02',offset:2,file:'data/2027-01-02.json'},
+  ]);
 });

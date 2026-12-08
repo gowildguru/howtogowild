@@ -3791,12 +3791,14 @@ function selectBookingCalendarDate(date) {
 async function loadBookingCalendarDepartures(retry=false) {
   if(!bookingAirport||!bookingSelectedDate)return;
   const airport=bookingAirport,date={...bookingSelectedDate},key=bookingKey(date),cacheKey=airport.code+':'+key;
-  if(departureState?.airport.code===airport.code&&departureState.loadedKeys.has(key)){renderBookingCalendarDepartures();return;}
+  if(departureState?.airport.code===airport.code&&departureState.loadedKeys.has(key)&&!departureState.snapshots.get(key)?.partial){renderBookingCalendarDepartures();return;}
   if(retry)bookingDateDepartures.delete(cacheKey);
   const existing=bookingDateDepartures.get(cacheKey);
   if(existing?.status==='loading')return;
   if(existing?.status==='ready'&&existing.expires>Date.now()){renderBookingCalendarDepartures();return;}
-  bookingDateDepartures.set(cacheKey,{status:'loading',flights:existing?.flights||[]});renderBookingCalendarDepartures();
+  const boardFlights=departureState?.airport.code===airport.code
+    ? departureState.flights.filter(flight=>bookingKey(flight.date)===key) : [];
+  bookingDateDepartures.set(cacheKey,{status:'loading',flights:existing?.flights?.length?existing.flights:boardFlights});renderBookingCalendarDepartures();
   const stillSelected=()=>bookingAirport?.code===airport.code&&bookingSelectedDate&&bookingKey(bookingSelectedDate)===key&&!document.hidden;
   try {
     // Prefer a published daily file, then progressively fill the shared future-date cache.
@@ -3831,7 +3833,9 @@ function renderBookingCalendarDepartures() {
   const airport=bookingAirport,date=bookingSelectedDate,key=bookingKey(date),now=Date.now();
   const board=departureState?.airport.code===airport.code?departureState:null;
   const cached=bookingDateDepartures.get(airport.code+':'+key);
-  const data=board?.loadedKeys.has(key)?{status:'ready',flights:board.flights.filter(f=>bookingKey(f.date)===key)}:cached||{status:'loading'};
+  const snapshot=board?.snapshots.get(key);
+  const boardData=snapshot&&{status:snapshot.partial?'partial':'ready',flights:board.flights.filter(f=>bookingKey(f.date)===key)};
+  const data=boardData?.status==='ready'?boardData:cached||boardData||{status:'loading'};
   const flights=data.flights||[];
   const signature=JSON.stringify([airport.code,key,bookingDayKey,data.status,flights.map(f=>[f.destination,f.flightNumber,f.departureTime,f.arrivalTime,boardStatusInfo(airport,f,now)?.label]),data.progress?.checkedRoutes,data.progress?.totalRoutes,data.error]);
   if(signature===bookingCalendarDepartureSignature)return;bookingCalendarDepartureSignature=signature;
@@ -3849,7 +3853,7 @@ function renderBookingCalendarDepartures() {
     const retry=departureText('button','departure-route-chip','Retry schedule');retry.type='button';retry.dataset.calendarFlight='retry';retry.onclick=()=>{bookingCalendarDepartureSignature='';void loadBookingCalendarDepartures(true);};panel.append(retry);return;
   }
   if(data.status==='partial') {
-    message.textContent=`Partial schedule: ${flights.length} departures found. ${data.progress?.checkedRoutes||0} of ${data.progress?.totalRoutes||0} routes checked. ${data.paused?'Select the date again to continue.':'Some route lookups are unavailable; the last cached results may be shown.'}`;
+    message.textContent=`Partial schedule: ${flights.length} departures found. ${data.progress?.totalRoutes?`${data.progress.checkedRoutes} of ${data.progress.totalRoutes} routes checked. `:''}${data.paused?'Select the date again to continue.':'Some route lookups are unavailable; the last cached results may be shown.'}`;
     if(data.error)message.append(document.createTextNode(' '+data.error));
     const retry=departureText('button','departure-route-chip','Continue / retry schedule');retry.type='button';retry.onclick=()=>{bookingCalendarDepartureSignature='';void loadBookingCalendarDepartures(true);};panel.append(retry);
   }
@@ -4596,32 +4600,38 @@ function publishedAirportScheduleComplete(published,airport,key,days) {
       /^\d+$/.test(String(f.flightNumber)) && departureMinutes(f.departureTime)!==null &&
       (days>2 || departureMinutes(f.arrivalTime)!==null));
 }
-async function departureAirportSnapshot(airport,date) {
+async function departureAirportSnapshot(airport,date,{allowPartial=false}={}) {
   const key=bookingKey(date),cacheKey=airport.code+':'+key,local=airportDateScheduleCache.get(cacheKey);
   const today=bookingKey(bookingDate(bookingParts(new Date(),airport.timezone),0));
   const days=(Date.parse(key)-Date.parse(today))/86400000;
   if(local&&!local.partial&&Date.now()-Date.parse(local.fetchedAt)<airportScheduleTTL(airport,key)&&(days>2||(local.airports[airport.code]||[]).every(f=>f.arrivalTime)))return local;
-  if(airportDateSchedulePending.has(cacheKey))return airportDateSchedulePending.get(cacheKey);
-  const pending=(async()=>{
-    // Published files are free to serve and may already contain the full schedule.
-    const published=await departureSnapshot(key).catch(()=>null);
-    if(publishedAirportScheduleComplete(published,airport,key,days))return published;
-    const shared=await airportScheduleRequest(airport,key,true).catch(()=>null);
-    if(shared?.available&&shared.complete&&!shared.partial&&!shared.refreshNeeded) {
-      const snapshot=airportScheduleSnapshot(airport,key,shared);
-      const publishedFlights=new Map((published?.airports?.[airport.code]||[]).map(f=>[f.destination+':'+Number(f.flightNumber),f]));
-      snapshot.airports[airport.code]=snapshot.airports[airport.code].map(f=>{const extra=publishedFlights.get(f.destination+':'+Number(f.flightNumber));return extra?{...extra,...f,arrivalTime:f.arrivalTime||extra.arrivalTime||null,duration:f.duration||extra.duration||null}:f;});
-      airportDateScheduleCache.set(cacheKey,snapshot);return snapshot;
-    }
-    // Missing arrival details must not hide otherwise available departures.
-    if(publishedAirportScheduleAvailable(published,airport,key))return published;
-    // The calendar can progressively fill genuinely missing airport/date schedules.
-    throw new Error('No complete published schedule for this airport/date.');
-  })();
-  airportDateSchedulePending.set(cacheKey,pending);
-  try {return await pending;}
-  finally {airportDateSchedulePending.delete(cacheKey);}
+  let pending=airportDateSchedulePending.get(cacheKey);
+  if(!pending) {
+    pending=(async()=>{
+      // Published files are free to serve and may already contain the full schedule.
+      const published=await departureSnapshot(key).catch(()=>null);
+      if(publishedAirportScheduleComplete(published,airport,key,days))return published;
+      const shared=await airportScheduleRequest(airport,key,true).catch(()=>null);
+      if(shared?.available&&shared.complete&&!shared.partial&&!shared.refreshNeeded) {
+        const snapshot=airportScheduleSnapshot(airport,key,shared);
+        const publishedFlights=new Map((published?.airports?.[airport.code]||[]).map(f=>[f.destination+':'+Number(f.flightNumber),f]));
+        snapshot.airports[airport.code]=snapshot.airports[airport.code].map(f=>{const extra=publishedFlights.get(f.destination+':'+Number(f.flightNumber));return extra?{...extra,...f,arrivalTime:f.arrivalTime||extra.arrivalTime||null,duration:f.duration||extra.duration||null}:f;});
+        airportDateScheduleCache.set(cacheKey,snapshot);return snapshot;
+      }
+      // Missing arrival details must not hide otherwise available departures.
+      if(publishedAirportScheduleAvailable(published,airport,key))return published;
+      if(published?.airports?.[airport.code]?.length) return {...published,partial:true};
+      if(shared?.available&&shared.flights.length) return {...airportScheduleSnapshot(airport,key,shared),partial:true};
+      return null;
+    })().finally(()=>airportDateSchedulePending.delete(cacheKey));
+    airportDateSchedulePending.set(cacheKey,pending);
+  }
+  const snapshot=await pending;
+  if(snapshot&&(!snapshot.partial||allowPartial))return snapshot;
+  // The calendar can progressively fill incomplete airport/date schedules.
+  throw new Error('No complete published schedule for this airport/date.');
 }
+
 async function lookupAirportDateSchedule(airport,key,onProgress,shouldContinue=()=>true) {
   let latest;
   for(let step=0;step<32;step++) {
@@ -4968,7 +4978,8 @@ function renderDepartureRouteMap() {
   const today = bookingDate(bookingParts(new Date(now), airport.timezone), 0);
   const date = bookingDate(today, departureRouteDay), key = bookingKey(date);
   const flights = state.flights.filter(flight => bookingKey(flight.date) === key && !departureRouteTiming(airport, flight, now).completed);
-  const signature = JSON.stringify([airport.code, key, state.loading, [...state.loadedKeys], [...state.missingKeys], departureRouteDestination,
+  const partial = state.snapshots.get(key)?.partial;
+  const signature = JSON.stringify([airport.code, key, state.loading, [...state.loadedKeys], [...state.missingKeys], partial, departureRouteDestination,
     flights.map(f => [f.destination, f.flightNumber, f.instant, f.arrivalTime, boardStatuses.get(boardStatusKey(airport,f))?.data,
       departureRouteTiming(airport,f,now).label])]);
   if (signature === departureRouteSignature) { updateDepartureRoutePlanes(now); return; }
@@ -5000,11 +5011,11 @@ function renderDepartureRouteMap() {
   const label = departureRouteDay < 2 ? ['Today','Tomorrow'][departureRouteDay] : departureRouteWeekdays[date.weekday];
   const airborne = departureRouteDay === 0 ? flights.filter(f => departureRouteTiming(airport,f,now).airborne).length : 0;
   summary.textContent = `${label} \u00b7 ${airport.code} \u00b7 ${flights.length} departure${flights.length === 1 ? '' : 's'} \u00b7 ${groups.size} destination${groups.size === 1 ? '' : 's'}` +
-    (airborne ? ` \u00b7 ${airborne} estimated in air` : '') + (state.loading && !state.loadedKeys.has(key) ? ' \u00b7 Loading\u2026' : state.missingKeys.has(key) ? ' \u00b7 Schedule unavailable' : '') +
+    (airborne ? ` \u00b7 ${airborne} estimated in air` : '') + (state.loading && !state.loadedKeys.has(key) ? ' \u00b7 Loading\u2026' : state.missingKeys.has(key) ? ' \u00b7 Schedule unavailable' : partial ? ' \u00b7 Partial schedule' : '') +
     (unknown.length ? ` \u00b7 Map coordinates unavailable for ${unknown.join(', ')}` : '');
   if (!targets.length) {
     host.append(departureText('p', 'departure-route-empty', state.missingKeys.has(key) ? 'This day\u2019s schedule is unavailable. Choose another day.'
-      : !state.loadedKeys.has(key) && state.loading ? 'Loading this day\u2019s routes\u2026' : flights.length ? 'Coordinates are unavailable for these destinations.' : 'No upcoming or in-flight nonstop departures are listed for this day.'));
+      : !state.loadedKeys.has(key) && state.loading ? 'Loading this day\u2019s routes\u2026' : flights.length ? 'Coordinates are unavailable for these destinations.' : partial ? 'No upcoming or in-flight departures in the available schedule. Some routes are missing.' : 'No upcoming or in-flight nonstop departures are listed for this day.'));
   } else {
     const svg = departureRouteSVG('svg', {viewBox: '0 0 1000 520', role: 'group', 'aria-label': `Scheduled routes from ${airport.code} on ${key}. Choose a destination below to see its flights.`});
     svg.append(departureRouteSVG('title', {}, `Frontier routes from ${airport.city}`));
@@ -5119,7 +5130,8 @@ function renderDepartureBoard() {
   const more = document.getElementById('departureShowMore');
   if (!rows) { renderBookingCalendar(); return; }
   const visible = flights.filter(flight => boardFlightVisible(airport, flight, now));
-  const signature = JSON.stringify([missing, departureState.loading,
+  const partialDays = [...departureState.snapshots.values()].filter(snapshot => snapshot.partial).length;
+  const signature = JSON.stringify([missing, partialDays, departureState.loading,
     visible.map(f => [f.destination, f.flightNumber, f.instant, boardStatusInfo(airport, f, now)?.label, boardStatuses.get(boardStatusKey(airport, f))?.data?.departure?.gate,
       Date.now() >= bookingMidnight(bookingDate(f.date, -1), airport.timezone)])]);
   if (departureState.renderSignature === signature) { updateDepartureCountdowns(); return; }
@@ -5195,7 +5207,8 @@ function renderDepartureBoard() {
   }
   const subtitle = document.getElementById('departuresSubtitle');
   if (subtitle) subtitle.textContent = `Times are local to ${airport.city} (${airport.code}).` +
-    (missing.length ? ` ${missing.join(' and ')} schedule unavailable; showing the available days.` : departureState.loading ? ' Loading the remaining days...' : ' Today, tomorrow, and upcoming.');
+    (missing.length ? ` ${missing.join(' and ')} schedule unavailable; showing the available days.` : departureState.loading ? ' Loading the remaining days...' : ' Today, tomorrow, and upcoming.') +
+    (partialDays ? ' Some days show partial schedules.' : '');
   updateDepartureCountdowns();
   bookingCalendarSignature = "";
   renderBookingCalendar();
@@ -5245,7 +5258,7 @@ async function loadDepartureBoard(airport) {
     departureState = state;
     await Promise.allSettled(days.map(async day => {
       try {
-        const data = await departureAirportSnapshot(airport,day.date);
+        const data = await departureAirportSnapshot(airport,day.date,{allowPartial:true});
         loadedKeys.add(bookingKey(day.date));
         if (request !== departureRequest) return;
         state.snapshots.set(bookingKey(day.date), data);
