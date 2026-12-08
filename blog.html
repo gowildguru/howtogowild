@@ -6,8 +6,8 @@
   <title>Blog | How To GoWild!</title>
   <meta name="description" content="GoWild! news, practical tips, and community stories from HowToGoWild, newest first.">
   <link rel="stylesheet" href="style.css?v=site-refresh-1">
-  <link rel="stylesheet" href="blog.css?v=2">
-  <script src="latest-blog.js?v=2" defer></script>
+  <link rel="stylesheet" href="blog.css?v=3">
+  <script src="latest-blog.js?v=3" defer></script>
 
   <link rel="stylesheet" href="site-nav.css?v=site-refresh-1">
   <script src="site-nav.js?v=site-refresh-1" defer></script>
@@ -61,6 +61,19 @@
     <div class="container">
       <h1 class="section-heading" id="blogHeading">The GoWild! Blog</h1>
       <p class="section-description">GoWild! news, practical tips, and stories from the community.</p>
+      <div class="blog-controls" id="blogControls" hidden>
+        <label class="blog-category-control" for="blogCategory">
+          Category
+          <select id="blogCategory" aria-controls="latestBlogPosts">
+            <option value="">All categories</option>
+          </select>
+        </label>
+        <label class="blog-group-control">
+          <input type="checkbox" id="blogGroupByCategory" aria-controls="latestBlogPosts">
+          Group by category
+        </label>
+      </div>
+      <p class="blog-filter-status" id="blogFilterStatus" role="status"></p>
       <div class="latest-blog-grid" id="latestBlogPosts" data-show-all="true" aria-busy="true"></div>
       <p class="latest-blog-status" id="latestBlogStatus" role="status">Loading posts…</p>
       <noscript><p class="latest-blog-no-script">Enable JavaScript to see the blog posts.</p></noscript>

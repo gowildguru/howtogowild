@@ -32,7 +32,7 @@
     return node;
   }
 
-  function card(post) {
+  function card(post, headingTag = 'h3') {
     const article = element('article', 'latest-blog-card');
     const link = element('a', 'latest-blog-link');
     link.href = safeUrl(post.url);
@@ -54,7 +54,7 @@
     const date = element('time', 'latest-blog-date', dateFormat.format(new Date(`${post.date}T00:00:00Z`)));
     date.dateTime = post.date;
     meta.append(date);
-    body.append(meta, element('h3', 'latest-blog-title', post.title));
+    body.append(meta, element(headingTag, 'latest-blog-title', post.title));
     if (typeof post.excerpt === 'string' && post.excerpt.trim()) {
       body.append(element('p', 'latest-blog-excerpt', post.excerpt));
     }
@@ -62,6 +62,63 @@
     link.append(body);
     article.append(link);
     return article;
+  }
+
+  function showBlogPosts(posts) {
+    const controls = document.getElementById('blogControls');
+    const categoryFilter = document.getElementById('blogCategory');
+    const groupToggle = document.getElementById('blogGroupByCategory');
+    const filterStatus = document.getElementById('blogFilterStatus');
+
+    if (!controls || !categoryFilter || !groupToggle || !filterStatus || !posts.length) {
+      grid.replaceChildren(...posts.map(post => card(post, 'h2')));
+      return;
+    }
+
+    const postsByCategory = new Map();
+    for (const post of posts) {
+      const category = (typeof post.category === 'string' && post.category.trim()) || 'Uncategorized';
+      if (!postsByCategory.has(category)) postsByCategory.set(category, []);
+      postsByCategory.get(category).push(post);
+    }
+    const categories = [...postsByCategory.keys()].sort((a, b) => a.localeCompare(b));
+    for (const category of categories) {
+      const option = element('option', '', category);
+      option.value = category;
+      categoryFilter.append(option);
+    }
+
+    function categorySection(category) {
+      const section = element('section', 'blog-category-section');
+      const heading = element('h2', 'blog-category-heading', category);
+      const categoryGrid = element('div', 'latest-blog-grid');
+      categoryGrid.append(...postsByCategory.get(category).map(post => card(post)));
+      section.append(heading, categoryGrid);
+      return section;
+    }
+
+    function render(announce = false) {
+      const selected = categoryFilter.value;
+      const visiblePosts = postsByCategory.get(selected) ?? posts;
+      grid.classList.toggle('blog-category-groups', groupToggle.checked);
+      if (groupToggle.checked) {
+        const visibleCategories = selected ? [selected] : categories;
+        grid.replaceChildren(...visibleCategories.map(categorySection));
+      } else {
+        grid.replaceChildren(...visiblePosts.map(post => card(post, 'h2')));
+      }
+      if (announce) {
+        const count = visiblePosts.length;
+        const category = selected ? ` in ${selected}` : '';
+        const layout = groupToggle.checked ? ' Grouped by category.' : ' Newest first.';
+        filterStatus.textContent = `${count} ${count === 1 ? 'post' : 'posts'}${category}.${layout}`;
+      }
+    }
+
+    categoryFilter.addEventListener('change', () => render(true));
+    groupToggle.addEventListener('change', () => render(true));
+    render();
+    controls.hidden = false;
   }
 
   async function loadPosts() {
@@ -78,8 +135,13 @@
         typeof post.title === 'string' && post.title.trim() &&
         validDate(post.date) && post.date <= publicationCutoff && safeUrl(post.url))
         .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
-      const posts = grid.dataset.showAll === 'true' ? sortedPosts : sortedPosts.slice(0, 4);
-      grid.replaceChildren(...posts.map(card));
+      const showAll = grid.dataset.showAll === 'true';
+      const posts = showAll ? sortedPosts : sortedPosts.slice(0, 4);
+      if (showAll) {
+        showBlogPosts(posts);
+      } else {
+        grid.replaceChildren(...posts.map(post => card(post)));
+      }
       status.textContent = posts.length ? '' : 'Posts coming soon. Check back for GoWild! tips and community stories.';
       status.hidden = posts.length > 0;
     } catch {
