@@ -1172,7 +1172,7 @@
               <input id="buy-miles-purchase-fee" name="fee" type="number" min="0" max="100" step="0.01" value="3.75" inputmode="decimal" required>
               <small>Adjust this to match your Frontier checkout.</small>
             </div>
-            <div class="field wide">
+            <div class="field">
               <label for="buy-miles-offer">Bonus shown in your Frontier account</label>
               <select id="buy-miles-offer" name="offer">
                 <option value="none">No bonus</option>
@@ -1210,7 +1210,12 @@
                 </div>
               </div>
             </fieldset>
+            <label class="checks wide" for="buy-miles-mastercard">
+              <input id="buy-miles-mastercard" name="mastercard" type="checkbox">
+              <span>I’m paying with a Frontier Airlines World Mastercard</span>
+            </label>
           </div>
+          <p class="note fee-note">Miles purchased through Points.com don’t earn Elite Status Points directly from Frontier. Eligible Mastercard spending can still earn card-based Elite Status Points.</p>
           <div class="actions">
             <button class="btn" type="submit">Compare costs</button>
           </div>
@@ -1527,6 +1532,6 @@
     </div>
 
   </footer>
-<script src="tools.js?v=buy-travel-miles-1"></script>
+<script src="tools.js?v=buy-travel-miles-2"></script>
 </body>
 </html>

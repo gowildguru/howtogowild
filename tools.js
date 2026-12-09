@@ -2910,6 +2910,20 @@ function initializeBuyTravelMiles(root) {
       details.append(li);
     }
     result.replaceChildren(summary, details);
+
+    if (data.has("mastercard")) {
+      const card = document.createElement("p");
+      const cardTitle = document.createElement("strong");
+      cardTitle.textContent = "Estimated Mastercard earnings. ";
+      const cashMiles = miles(Math.floor(cash * 5 / 100));
+      const purchaseMiles = miles(Math.floor(quote.purchaseCost / 100));
+      const purchase = quote.purchaseCost
+        ? ` ${purchaseMiles} Travel Miles on the Points.com purchase at 1×.`
+        : "";
+      card.append(cardTitle,
+        `${cashMiles} Travel Miles on the ${fareType} fare at 5×.${purchase} Eligible card spending also earns 1 Elite Status Point per dollar. These estimates cover the fare or miles purchase and exclude award checkout charges and miles or points earned from flying.`);
+      result.append(card);
+    }
   });
 }
 
