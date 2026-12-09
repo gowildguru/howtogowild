@@ -41,69 +41,41 @@
       font-size: .85rem;
       text-align: center;
     }
-    .gowild-deal .deal-table-scroll {
-      max-width: 100%;
-      overflow-x: auto;
-      isolation: isolate;
-      margin-bottom: 12px;
+    .gowild-deal .deal-calculator {
+      margin: 0 0 24px;
+      padding: clamp(14px, 4vw, 24px);
       border: 1px solid rgba(255, 255, 255, .38);
-      border-radius: 12px;
+      border-radius: var(--radius);
       background: var(--green-dark);
+      line-height: 2.2;
     }
-    .gowild-deal .deal-table {
-      width: 100%;
-      min-width: 570px;
-      table-layout: fixed;
-      border-spacing: 0;
-      font-size: .88rem;
-      line-height: 1.55;
-      font-variant-numeric: tabular-nums;
+    .gowild-deal .deal-calculator p {
+      margin-bottom: 12px;
     }
-    .gowild-deal .deal-table caption {
-      padding: 12px;
-      text-align: left;
-      font-weight: 700;
-    }
-    .gowild-deal .deal-table th,
-    .gowild-deal .deal-table td {
-      padding: 12px;
-      border-top: 1px solid rgba(255, 255, 255, .24);
-      text-align: center;
-    }
-    .gowild-deal .deal-table thead th {
-      background: var(--green-deep);
-      vertical-align: bottom;
-    }
-    .gowild-deal .deal-table-card {
-      display: block;
-      width: 56px;
+    .gowild-deal .deal-calculator :is(select, input) {
       max-width: 100%;
-      height: auto;
-      margin-inline: auto;
-    }
-    .gowild-deal .deal-table-status-logo {
-      display: block;
-      width: 40px;
-      max-width: 100%;
-      height: auto;
-      margin: 0 auto 6px;
-      padding: 4px;
-      border-radius: 50%;
-      background: var(--green-light);
-    }
-    .gowild-deal .deal-table tr > :first-child {
-      position: sticky;
-      inset-inline-start: 0;
-      border-inline-end: 1px solid rgba(255, 255, 255, .24);
-      background: var(--green-dark);
-      text-align: left;
-    }
-    .gowild-deal .deal-table thead tr > :first-child {
+      margin-block: 3px;
+      min-height: 44px;
+      padding: 6px 8px;
+      border: 1px solid rgba(255, 255, 255, .65);
+      border-radius: 8px;
       background: var(--green-deep);
-      text-align: center;
+      color: #fff;
+      font: inherit;
+      font-size: 1rem;
+      line-height: 1.4;
     }
-    .gowild-deal .deal-table td {
-      white-space: nowrap;
+    .gowild-deal .deal-calculator input {
+      width: 12ch;
+    }
+    .gowild-deal .deal-calculator-result {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, .38);
+      line-height: 1.6;
+    }
+    .gowild-deal .deal-calculator-result p:last-child {
+      margin-bottom: 0;
     }
     .gowild-deal .deal-disclosure {
       margin: 12px 0;
@@ -128,7 +100,7 @@
       margin-top: 20px;
       font-size: 1.05rem;
     }
-    .gowild-deal :is(.deal-table-scroll, summary, .button):focus-visible {
+    .gowild-deal :is(.deal-calculator select, .deal-calculator input, summary, .button):focus-visible {
       outline: 3px solid currentColor;
       outline-offset: 4px;
     }
@@ -203,38 +175,41 @@
         <p><strong>Already bought or renewed before December 9?</strong> Your earlier transaction qualifies only if you bought the 2027 Annual Pass or completed an eligible early renewal from November 27 through December 7 and didn’t qualify for the previous 10,000-point promotion.</p>
 
         <h2 class="blog-article-subheading">Who should take advantage of this offer?</h2>
-        <p>Below is how many status points you can expect to earn with the purchase or early renewal of a GoWild! Annual Pass, including the 10,000-point bonus.</p>
-        <div class="deal-table-scroll" role="region" aria-label="Estimated Elite Status Points table" tabindex="0">
-          <table class="deal-table">
-            <caption>Estimated Elite Status Points, including the bonus</caption>
-            <thead>
-              <tr>
-                <th scope="col">
-                  <img class="deal-table-status-logo" src="data:image/webp;base64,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" width="40" height="40" alt="" decoding="async">
-                  Current Frontier Miles status
-                </th>
-                <th scope="col">New Annual Pass ($399)</th>
-                <th scope="col">
-                  <img class="deal-table-card" src="../images/f9cc.png" width="56" height="56" alt="" decoding="async">
-                  New Annual Pass ($399) with Frontier Mastercard
-                </th>
-                <th scope="col">Early renewal ($499)</th>
-                <th scope="col">
-                  <img class="deal-table-card" src="../images/f9cc.png" width="56" height="56" alt="" decoding="async">
-                  Early renewal ($499) with Frontier Mastercard
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Member</th><td>12,394</td><td>14,788</td><td>12,994</td><td>15,988</td></tr>
-              <tr><th scope="row">Silver</th><td>13,192</td><td>15,586</td><td>13,992</td><td>16,986</td></tr>
-              <tr><th scope="row">Gold</th><td>13,990</td><td>16,384</td><td>14,990</td><td>17,984</td></tr>
-              <tr><th scope="row">Platinum</th><td>14,788</td><td>17,182</td><td>15,988</td><td>18,982</td></tr>
-              <tr><th scope="row">Diamond</th><td>16,384</td><td>18,778</td><td>17,984</td><td>20,978</td></tr>
-            </tbody>
-          </table>
+        <p>See how many Elite Status Points a qualifying purchase or early renewal could earn and what that would mean for your 2027 status.</p>
+        <div class="deal-calculator" id="deal-calculator" role="group" aria-label="Estimate your 2027 Frontier status" hidden>
+          <p>
+            I am a Frontier Miles
+            <select id="deal-current-tier" aria-label="Current Frontier Miles status">
+              <option value="member">member</option>
+              <option value="silver">Elite Silver member</option>
+              <option value="gold">Elite Gold member</option>
+              <option value="platinum">Elite Platinum member</option>
+              <option value="diamond">Elite Diamond member</option>
+            </select>
+            and I will be
+            <select id="deal-pass" aria-label="Annual Pass purchase or renewal" aria-describedby="deal-earning-note">
+              <option value="399">buying a new Annual Pass ($399)</option>
+              <option value="499">renewing early ($499)</option>
+            </select>
+            and I
+            <select id="deal-card" aria-label="Have a Frontier Mastercard">
+              <option value="without">don’t</option>
+              <option value="with">do</option>
+            </select>
+            have the Frontier Mastercard.
+          </p>
+          <p>
+            I currently have
+            <input id="deal-points" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 8,000" aria-label="Current status points for the 2026 earning year">
+            status points for the 2026 earning year.
+          </p>
+          <div class="deal-calculator-result" id="deal-calculator-result" role="status" aria-atomic="true">
+            <p>Estimated points from this offer: <strong id="deal-offer-points"></strong><br><span id="deal-offer-breakdown"></span></p>
+            <p id="deal-projection"></p>
+          </div>
         </div>
-        <p>The estimates use Frontier’s published bundle earning rates for GoWild! passes. They use the listed prices and exclude any separate points from charging the purchase to your card. If your checkout price is lower, your regular purchase earnings will be lower. <a href="https://www.flyfrontier.com/frontiermiles/terms-and-conditions/">Frontier Miles earning terms</a></p>
+        <noscript><p>Enable JavaScript to estimate your points and projected status. Eligible purchases and early renewals earn the 10,000-point bonus.</p></noscript>
+        <p id="deal-earning-note">The estimates use Frontier’s published bundle earning rates for GoWild! passes. They use the listed prices and exclude any separate points from charging the purchase to your card. If your checkout price is lower, your regular purchase earnings will be lower. <a href="https://www.flyfrontier.com/frontiermiles/terms-and-conditions/">Frontier Miles earning terms</a></p>
 
         <p>If the number of status points you’ll earn from your renewal pushes you past the threshold to keep or move up to the status you want for 2027, I’d recommend doing it now. For status earned in 2026, the thresholds are <strong>10,000 for Silver, 20,000 for Gold, 50,000 for Platinum and 75,000 for Diamond</strong>. <a href="https://www.flyfrontier.com/frontiermiles/earn-and-elite-status-changes/">Frontier’s status thresholds</a></p>
         <p>If you’ve already met or surpassed the threshold for the Elite Status tier you want in 2027, <strong>I recommend you wait to renew if you’re only considering it for the bonus.</strong> The extra points are most valuable if they help you reach a tier you still want for next year.</p>
@@ -309,5 +284,64 @@
     </div>
 
   </footer>
+  <script>
+    (() => {
+      const calculator = document.getElementById('deal-calculator');
+      const tier = document.getElementById('deal-current-tier');
+      const pass = document.getElementById('deal-pass');
+      const card = document.getElementById('deal-card');
+      const points = document.getElementById('deal-points');
+      const offer = document.getElementById('deal-offer-points');
+      const breakdown = document.getElementById('deal-offer-breakdown');
+      const projection = document.getElementById('deal-projection');
+      const number = new Intl.NumberFormat('en-US');
+      const bonus = 10000;
+      const rates = {
+        member: { without: 6, with: 12 },
+        silver: { without: 8, with: 14 },
+        gold: { without: 10, with: 16 },
+        platinum: { without: 12, with: 18 },
+        diamond: { without: 16, with: 22 },
+      };
+      // Points earned in 2026 determine the status tier through 2027.
+      const thresholds = [
+        ['Elite Diamond', 75000],
+        ['Elite Platinum', 50000],
+        ['Elite Gold', 20000],
+        ['Elite Silver', 10000],
+      ];
+
+      function updateEstimate() {
+        const purchasePoints = Number(pass.value) * rates[tier.value][card.value];
+        const offerPoints = purchasePoints + bonus;
+        offer.textContent = number.format(offerPoints);
+        breakdown.textContent = number.format(purchasePoints) + ' from the pass + ' + number.format(bonus) + ' bonus';
+        const entered = points.value.trim();
+
+        points.removeAttribute('aria-invalid');
+        if (entered === '') {
+          projection.textContent = 'Enter your current 2026 status points to see your projected tier for 2027.';
+          return;
+        }
+
+        const currentPoints = Number(entered.replaceAll(',', ''));
+        const total = currentPoints + offerPoints;
+        if (!/^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(entered) || !Number.isSafeInteger(total)) {
+          points.setAttribute('aria-invalid', 'true');
+          projection.textContent = 'Enter your 2026 status points as a whole number, such as 8,000.';
+          return;
+        }
+
+        const [projectedTier] = thresholds.find(([, minimum]) => total >= minimum);
+        const tierLabel = document.createElement('strong');
+        tierLabel.textContent = projectedTier;
+        projection.replaceChildren('Projected 2027 status: ', tierLabel, ' with ' + number.format(total) + ' total 2026 Elite Status Points.');
+      }
+
+      calculator.addEventListener('input', updateEstimate);
+      updateEstimate();
+      calculator.hidden = false;
+    })();
+  </script>
 </body>
 </html>
