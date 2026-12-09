@@ -86,6 +86,13 @@
 .latest-blog-title { margin: 0 0 12px; font-size: 1.1rem; line-height: 1.4; }
 .latest-blog-excerpt { margin: 0 0 20px; font-size: .85rem; line-height: 1.65; color: rgba(255,255,255,.85); }
 .latest-blog-read { margin-top: auto; font-size: .8rem; font-weight: 700; }
+.blog-listing .latest-blog-read.button {
+  align-self: flex-start;
+  width: auto;
+}
+.blog-listing .latest-blog-link:is(:hover, :focus-visible) .latest-blog-read.button {
+  background: rgba(255,255,255,.12);
+}
 .latest-blog-status { margin: 0; color: rgba(255,255,255,.85); }
 .latest-blog-status[hidden] { display: none; }
 .latest-blog-no-script { margin: 0; }
