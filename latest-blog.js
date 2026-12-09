@@ -3,6 +3,7 @@
   const grid = document.getElementById('latestBlogPosts');
   const status = document.getElementById('latestBlogStatus');
   if (!grid || !status) return;
+  const showAll = grid.dataset.showAll === 'true';
 
   const dateFormat = new Intl.DateTimeFormat('en-US', {
     month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
@@ -58,7 +59,10 @@
     if (typeof post.excerpt === 'string' && post.excerpt.trim()) {
       body.append(element('p', 'latest-blog-excerpt', post.excerpt));
     }
-    body.append(element('span', 'latest-blog-read', 'Read story →'));
+    const readLabel = showAll
+      ? element('span', 'latest-blog-read button button-outline', 'Read more')
+      : element('span', 'latest-blog-read', 'Read story →');
+    body.append(readLabel);
     link.append(body);
     article.append(link);
     return article;
@@ -135,7 +139,6 @@
         typeof post.title === 'string' && post.title.trim() &&
         validDate(post.date) && post.date <= publicationCutoff && safeUrl(post.url))
         .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
-      const showAll = grid.dataset.showAll === 'true';
       const posts = showAll ? sortedPosts : sortedPosts.slice(0, 4);
       if (showAll) {
         showBlogPosts(posts);
