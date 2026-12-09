@@ -77,6 +77,11 @@
     .gowild-deal .deal-calculator-result p:last-child {
       margin-bottom: 0;
     }
+    .gowild-deal .deal-calculator-advice {
+      padding: 10px 12px;
+      border-inline-start: 3px solid var(--green-light);
+      background: rgba(255, 255, 255, .08);
+    }
     .gowild-deal .deal-disclosure {
       margin: 12px 0;
       border: 1px solid rgba(255, 255, 255, .38);
@@ -187,7 +192,7 @@
               <option value="diamond">Elite Diamond member</option>
             </select>
             and I will be
-            <select id="deal-pass" aria-label="Annual Pass purchase or renewal" aria-describedby="deal-earning-note">
+            <select id="deal-pass" aria-label="Annual Pass purchase or renewal">
               <option value="399">buying a new Annual Pass ($399)</option>
               <option value="499">renewing early ($499)</option>
             </select>
@@ -206,10 +211,10 @@
           <div class="deal-calculator-result" id="deal-calculator-result" role="status" aria-atomic="true">
             <p>Estimated points from this offer: <strong id="deal-offer-points"></strong><br><span id="deal-offer-breakdown"></span></p>
             <p id="deal-projection"></p>
+            <p class="deal-calculator-advice" id="deal-advice" hidden></p>
           </div>
         </div>
         <noscript><p>Enable JavaScript to estimate your points and projected status. Eligible purchases and early renewals earn the 10,000-point bonus.</p></noscript>
-        <p id="deal-earning-note">The estimates use Frontier’s published bundle earning rates for GoWild! passes. They use the listed prices and exclude any separate points from charging the purchase to your card. If your checkout price is lower, your regular purchase earnings will be lower. <a href="https://www.flyfrontier.com/frontiermiles/terms-and-conditions/">Frontier Miles earning terms</a></p>
 
         <p>If the number of status points you’ll earn from your renewal pushes you past the threshold to keep or move up to the status you want for 2027, I’d recommend doing it now. For status earned in 2026, the thresholds are <strong>10,000 for Silver, 20,000 for Gold, 50,000 for Platinum and 75,000 for Diamond</strong>. <a href="https://www.flyfrontier.com/frontiermiles/earn-and-elite-status-changes/">Frontier’s status thresholds</a></p>
         <p>If you’ve already met or surpassed the threshold for the Elite Status tier you want in 2027, <strong>I recommend you wait to renew if you’re only considering it for the bonus.</strong> The extra points are most valuable if they help you reach a tier you still want for next year.</p>
@@ -294,6 +299,7 @@
       const offer = document.getElementById('deal-offer-points');
       const breakdown = document.getElementById('deal-offer-breakdown');
       const projection = document.getElementById('deal-projection');
+      const advice = document.getElementById('deal-advice');
       const number = new Intl.NumberFormat('en-US');
       const bonus = 10000;
       const rates = {
@@ -318,6 +324,8 @@
         breakdown.textContent = number.format(purchasePoints) + ' from the pass + ' + number.format(bonus) + ' bonus';
         const entered = points.value.trim();
 
+        advice.hidden = true;
+        advice.textContent = '';
         points.removeAttribute('aria-invalid');
         if (entered === '') {
           projection.textContent = 'Enter your current 2026 status points to see your projected tier for 2027.';
@@ -332,10 +340,26 @@
           return;
         }
 
-        const [projectedTier] = thresholds.find(([, minimum]) => total >= minimum);
+        const projectedIndex = thresholds.findIndex(([, minimum]) => total >= minimum);
+        const [projectedTier] = thresholds[projectedIndex];
         const tierLabel = document.createElement('strong');
         tierLabel.textContent = projectedTier;
         projection.replaceChildren('Projected 2027 status: ', tierLabel, ' with ' + number.format(total) + ' total 2026 Elite Status Points.');
+
+        const [, minimumForProjectedTier] = thresholds[projectedIndex];
+        if (currentPoints < minimumForProjectedTier) return;
+
+        const nextTier = thresholds[projectedIndex - 1];
+        const action = pass.value === '499' ? 'renew' : 'buy the pass';
+        let reason = 'You’ve reached Frontier’s highest tier.';
+        if (nextTier) {
+          const shortfall = nextTier[1] - total;
+          const unit = shortfall === 1 ? 'point' : 'points';
+          reason = 'This offer alone would leave you ' + number.format(shortfall) + ' ' + unit + ' short of ' + nextTier[0] + '.';
+        }
+        advice.textContent = 'You’ve already qualified for ' + projectedTier + ' for 2027. ' + reason +
+          ' If the status bonus is your reason to ' + action + ', we recommend waiting.';
+        advice.hidden = false;
       }
 
       calculator.addEventListener('input', updateEstimate);
