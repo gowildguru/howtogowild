@@ -11,6 +11,7 @@ const toolCloseButtons = document.querySelectorAll("[data-close-tool]");
 const toolTitles = {
   "elite-status": "Elite Status Calculator",
   "award-booking": "Award Booking Calculator",
+  "buy-travel-miles": "Buy Travel Miles Calculator",
   "booking-timeline": "Booking Timeline Tool",
   "card-analyzer": "Frontier Card Analyzer"
 };
@@ -18,6 +19,7 @@ const toolTitles = {
 const toolDefinitions = {
   "elite-status": { template: "eliteStatusTemplate", initialize: initializeEliteStatus },
   "award-booking": { template: "awardBookingTemplate", initialize: initializeAwardBooking },
+  "buy-travel-miles": { template: "buyTravelMilesTemplate", initialize: initializeBuyTravelMiles },
   "booking-timeline": { template: "bookingTimelineTemplate", initialize: initializeBookingTimeline },
   "card-analyzer": { template: "cardAnalyzerTemplate", initialize: initializeCardAnalyzer }
 };
@@ -2805,6 +2807,110 @@ get(
   "mixerThresholds"
 ).textContent =
   `Using ${qualificationYear} thresholds: ${thresholdText()}`;
+}
+
+function calculateTravelMilesPurchase({ balance, award, cash, awardFees, price, fee, tiers }) {
+  const shortage = Math.max(0, award - balance);
+  const awardValue = (cash - awardFees) / award;
+  const sortedTiers = [...tiers].sort((a, b) => b.minimum - a.minimum);
+
+  for (let blocks = 0; blocks <= 50; blocks++) {
+    const baseMiles = blocks * 1000;
+    const tier = sortedTiers.find(({ minimum }) => baseMiles >= minimum);
+    const bonusMiles = Math.floor(baseMiles * (tier?.bonus ?? 0) / 10000);
+    const received = baseMiles + bonusMiles;
+    if (received < shortage) continue;
+
+    const subtotal = blocks * price;
+    const purchaseFee = Math.round(subtotal * fee / 10000);
+    const purchaseCost = subtotal + purchaseFee;
+    return {
+      awardValue, baseMiles, bonusMiles, purchaseFee, purchaseCost,
+      purchaseRate: received ? purchaseCost / received : null,
+      outOfPocket: purchaseCost + awardFees,
+      leftover: balance - award + received
+    };
+  }
+  return { awardValue, shortage };
+}
+
+function initializeBuyTravelMiles(root) {
+  const form = root.querySelector("form");
+  const tiersFieldset = root.querySelector("[data-buy-miles-tiers]");
+  const result = root.querySelector("[data-buy-miles-result]");
+  const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  const money = cents => currency.format(cents / 100);
+  const perMile = cents => cents.toFixed(2) + "¢ per mile";
+  const miles = count => count.toLocaleString("en-US");
+
+  form.addEventListener("input", () => {
+    const custom = form.elements.offer.value === "custom";
+    tiersFieldset.hidden = !custom;
+    tiersFieldset.disabled = !custom;
+    result.replaceChildren();
+  });
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const number = name => Number(data.get(name));
+    const scaled = name => Math.round(number(name) * 100);
+    const tiers = [];
+    const bonuses = data.getAll("bonus");
+    for (const [index, minimum] of data.getAll("minimum").entries()) {
+      const bonus = bonuses[index];
+      if (minimum === "" && bonus === "") continue;
+      if (minimum === "" || bonus === "" || tiers.some(tier => tier.minimum === Number(minimum))) {
+        result.textContent = "Enter a minimum and bonus for each tier, with a different minimum for each.";
+        return;
+      }
+      tiers.push({ minimum: Number(minimum), bonus: Math.round(Number(bonus) * 100) });
+    }
+
+    const balance = number("balance");
+    const award = number("award");
+    const cash = scaled("cash");
+    const awardFees = scaled("awardFees");
+    const price = scaled("price");
+    const fee = scaled("fee");
+    if (![balance, award, cash, awardFees, price * 50 * 10000].every(Number.isSafeInteger)) {
+      result.textContent = "Enter smaller values to compare your fares.";
+      return;
+    }
+    const fareType = data.get("fareType");
+    const quote = calculateTravelMilesPurchase({ balance, award, cash, awardFees, price, fee, tiers });
+    const valueText = `Award value vs. ${fareType}: ${perMile(quote.awardValue)} (${money(cash)} fare minus ${money(awardFees)} award cash cost, divided by ${miles(award)} miles).`;
+    if (quote.outOfPocket === undefined) {
+      result.textContent = `You need ${miles(quote.shortage)} more miles. A purchase at the 50,000-base-mile limit cannot cover the award with this offer. ${valueText}`;
+      return;
+    }
+
+    const difference = cash - quote.outOfPocket;
+    const summary = document.createElement("p");
+    const summaryText = document.createElement("strong");
+    summaryText.textContent = difference === 0
+      ? `Both options cost ${money(cash)} out of pocket.`
+      : difference > 0
+        ? `The award costs ${money(difference)} less out of pocket than ${fareType}.`
+        : `${fareType} costs ${money(-difference)} less out of pocket than the award.`;
+    summary.append(summaryText);
+
+    const items = [`Award total out of pocket: ${money(quote.outOfPocket)} (miles purchase plus award cash cost).`, valueText];
+    if (quote.purchaseRate === null) {
+      items.push("Your existing balance covers the award. No miles purchase needed.");
+    } else {
+      items.push(`Smallest top-up: buy ${miles(quote.baseMiles)} miles and receive ${miles(quote.bonusMiles)} bonus miles for ${money(quote.purchaseCost)}, including ${money(quote.purchaseFee)} in tax recovery fees.`);
+      items.push(`Purchase cost: ${perMile(quote.purchaseRate)}, including bonus miles.`);
+    }
+    items.push(`You’ll use ${miles(Math.min(balance, award))} miles from your existing balance and have ${miles(quote.leftover)} total miles left after booking.`);
+    const details = document.createElement("ul");
+    for (const item of items) {
+      const li = document.createElement("li");
+      li.textContent = item;
+      details.append(li);
+    }
+    result.replaceChildren(summary, details);
+  });
 }
 
 function initializeAwardBooking(root) {
