@@ -1158,58 +1158,28 @@
               <input id="buy-miles-award-fees" name="awardFees" type="number" min="0" step="0.01" placeholder="5.60" inputmode="decimal" required>
               <small>Include taxes and any redemption fee shown at checkout.</small>
             </div>
-            <div class="field">
-              <label for="buy-miles-balance">Travel Miles you already have</label>
-              <input id="buy-miles-balance" name="balance" type="number" min="0" step="1" value="0" inputmode="numeric" required>
-            </div>
-            <div class="field">
-              <label for="buy-miles-price">Price per 1,000 purchased miles ($)</label>
-              <input id="buy-miles-price" name="price" type="number" min="0.01" step="0.01" value="25.00" inputmode="decimal" required>
-              <small>Enter the rate before the purchase fee.</small>
-            </div>
-            <div class="field">
-              <label for="buy-miles-purchase-fee">Tax recovery fee on the purchase (%)</label>
-              <input id="buy-miles-purchase-fee" name="fee" type="number" min="0" max="100" step="0.01" value="3.75" inputmode="decimal" required>
-              <small>Adjust this to match your Frontier checkout.</small>
-            </div>
-            <div class="field">
-              <label for="buy-miles-offer">Bonus shown in your Frontier account</label>
-              <select id="buy-miles-offer" name="offer">
-                <option value="none">No bonus</option>
-                <option value="custom">Enter a bonus offer</option>
-              </select>
-              <small>Estimates assume purchases in 1,000-mile increments, up to 50,000 base miles.</small>
-            </div>
-            <fieldset class="wide" data-buy-miles-tiers hidden disabled>
-              <legend>Bonus tiers</legend>
-              <p class="sub">Edit these examples to match your offer. For a single bonus, fill in the first row and clear the other two.</p>
-              <div class="grid">
-                <div class="field">
-                  <label for="buy-miles-min-1">Tier 1 minimum base miles</label>
-                  <input id="buy-miles-min-1" name="minimum" type="number" min="1000" max="50000" step="1000" value="2000">
-                </div>
-                <div class="field">
-                  <label for="buy-miles-percent-1">Tier 1 bonus (%)</label>
-                  <input id="buy-miles-percent-1" name="bonus" type="number" min="0" max="10000" step="0.01" value="100">
-                </div>
-                <div class="field">
-                  <label for="buy-miles-min-2">Tier 2 minimum base miles</label>
-                  <input id="buy-miles-min-2" name="minimum" type="number" min="1000" max="50000" step="1000" value="5000">
-                </div>
-                <div class="field">
-                  <label for="buy-miles-percent-2">Tier 2 bonus (%)</label>
-                  <input id="buy-miles-percent-2" name="bonus" type="number" min="0" max="10000" step="0.01" value="120">
-                </div>
-                <div class="field">
-                  <label for="buy-miles-min-3">Tier 3 minimum base miles</label>
-                  <input id="buy-miles-min-3" name="minimum" type="number" min="1000" max="50000" step="1000" value="10000">
-                </div>
-                <div class="field">
-                  <label for="buy-miles-percent-3">Tier 3 bonus (%)</label>
-                  <input id="buy-miles-percent-3" name="bonus" type="number" min="0" max="10000" step="0.01" value="150">
-                </div>
+            <div class="grid wide" style="grid-template-columns: minmax(0, 2fr) minmax(0, 1fr)">
+              <div class="field">
+                <label for="buy-miles-quantity">Travel Miles to buy</label>
+                <select id="buy-miles-quantity" name="quantity" required>
+                  <option value="" selected>Choose an amount</option>
+                  <option value="0">0 miles (use my balance)</option>
+                </select>
+                <small>$25 per 1,000 miles plus a 3.75% tax recovery fee.</small>
               </div>
-            </fieldset>
+              <div class="field">
+                <label for="buy-miles-bonus">Bonus (%)</label>
+                <input id="buy-miles-bonus" name="bonus" type="number" min="0" step="0.01" placeholder="0" inputmode="decimal">
+                <small>Use the offer for this amount.</small>
+              </div>
+            </div>
+            <details class="wide">
+              <summary>Use miles you already have</summary>
+              <div class="field">
+                <label for="buy-miles-balance">Current Travel Miles balance</label>
+                <input id="buy-miles-balance" name="balance" type="number" min="0" step="1" placeholder="0" inputmode="numeric">
+              </div>
+            </details>
             <label class="checks wide" for="buy-miles-mastercard">
               <input id="buy-miles-mastercard" name="mastercard" type="checkbox">
               <span>I’m paying with a Frontier Airlines World Mastercard</span>
@@ -1532,6 +1502,6 @@
     </div>
 
   </footer>
-<script src="tools.js?v=buy-travel-miles-2"></script>
+<script src="tools.js?v=buy-travel-miles-4"></script>
 </body>
 </html>
