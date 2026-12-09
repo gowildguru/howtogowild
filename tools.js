@@ -11,6 +11,7 @@ const toolCloseButtons = document.querySelectorAll("[data-close-tool]");
 const toolTitles = {
   "elite-status": "Elite Status Calculator",
   "award-booking": "Award Booking Calculator",
+  "buy-travel-miles": "Buy Travel Miles Calculator",
   "booking-timeline": "Booking Timeline Tool",
   "card-analyzer": "Frontier Card Analyzer"
 };
@@ -18,6 +19,7 @@ const toolTitles = {
 const toolDefinitions = {
   "elite-status": { template: "eliteStatusTemplate", initialize: initializeEliteStatus },
   "award-booking": { template: "awardBookingTemplate", initialize: initializeAwardBooking },
+  "buy-travel-miles": { template: "buyTravelMilesTemplate", initialize: initializeBuyTravelMiles },
   "booking-timeline": { template: "bookingTimelineTemplate", initialize: initializeBookingTimeline },
   "card-analyzer": { template: "cardAnalyzerTemplate", initialize: initializeCardAnalyzer }
 };
@@ -2805,6 +2807,106 @@ get(
   "mixerThresholds"
 ).textContent =
   `Using ${qualificationYear} thresholds: ${thresholdText()}`;
+}
+
+function initializeBuyTravelMiles(root) {
+  const form = root.querySelector("form");
+  const result = root.querySelector("[data-buy-miles-result]");
+  const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  const money = cents => currency.format(cents / 100);
+  const perMile = cents => cents.toFixed(2) + "¢ per mile";
+  const miles = count => count.toLocaleString("en-US");
+  const milesPerBlock = 1000;
+  const purchaseLimit = 50000;
+  const centsPerBlock = 2500;
+  const taxRecoveryRate = 0.0375;
+  const quantities = Array.from({ length: purchaseLimit / milesPerBlock }, (_, index) => (index + 1) * milesPerBlock);
+
+  for (const quantity of quantities) {
+    form.elements.quantity.add(new Option(`${miles(quantity)} miles`, String(quantity)));
+  }
+  form.addEventListener("input", () => result.replaceChildren());
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const number = name => Number(data.get(name));
+    const scaled = name => Math.round(number(name) * 100);
+    const balance = number("balance");
+    const award = number("award");
+    const cash = scaled("cash");
+    const awardFees = scaled("awardFees");
+    const quantity = number("quantity");
+    const bonus = scaled("bonus");
+    const bonusFor = amount => Math.floor(amount * bonus / 10000);
+    const bonusMiles = bonusFor(quantity);
+    const received = quantity + bonusMiles;
+    const subtotal = quantity / milesPerBlock * centsPerBlock;
+    const purchaseFee = Math.round(subtotal * taxRecoveryRate);
+    const purchaseCost = subtotal + purchaseFee;
+    const outOfPocket = purchaseCost + awardFees;
+    const available = balance + received;
+    if (![available, award, cash * 5, outOfPocket, purchaseLimit * bonus].every(Number.isSafeInteger)) {
+      result.textContent = "Enter smaller values to compare your fares.";
+      return;
+    }
+    const difference = cash - outOfPocket;
+    const canBook = available >= award;
+    const summary = document.createElement("p");
+    const summaryText = document.createElement("strong");
+    summaryText.textContent = !canBook
+      ? `You’d still need ${miles(award - available)} more miles to book this award.`
+      : difference === 0
+      ? `Both options cost ${money(cash)} out of pocket.`
+      : difference > 0
+        ? `The award costs ${money(difference)} less out of pocket than the cash fare.`
+        : `The cash fare costs ${money(-difference)} less out of pocket than the award.`;
+    summary.append(summaryText);
+
+    const needed = Math.max(0, award - balance);
+    const requiredPurchase = needed === 0 ? 0 : quantities.find(amount => amount + bonusFor(amount) >= needed);
+    let purchaseNeededText = "Your balance covers the award.";
+    if (requiredPurchase === undefined) {
+      purchaseNeededText = `You’d need to buy more than ${miles(purchaseLimit)} miles at this bonus.`;
+    } else if (requiredPurchase > 0) {
+      purchaseNeededText = `Buy ${miles(requiredPurchase)} miles${bonus > 0 ? ` at a ${bonus / 100}% bonus` : ""}.`;
+      if (bonus > 0 && requiredPurchase !== quantity) {
+        purchaseNeededText += " Check that the bonus applies at this amount.";
+      }
+    }
+    const awardValue = (cash - awardFees) / award;
+    const items = [
+      `Miles to buy for this award: ${purchaseNeededText}`,
+      `Award value vs. paying cash: ${perMile(awardValue)} (${money(cash)} fare minus ${money(awardFees)} award cash cost, divided by ${miles(award)} miles).`
+    ];
+    if (received) {
+      items.push(`Miles purchase: ${miles(quantity)} miles plus ${miles(bonusMiles)} bonus miles for ${money(purchaseCost)}, including ${money(purchaseFee)} in tax recovery fees.`);
+      items.push(`Purchase cost: ${perMile(purchaseCost / received)}, including bonus miles.`);
+    }
+    if (canBook) {
+      items.push(`Award total out of pocket with your selected purchase: ${money(outOfPocket)}.`);
+    }
+    const details = document.createElement("ul");
+    for (const item of items) {
+      const li = document.createElement("li");
+      li.textContent = item;
+      details.append(li);
+    }
+    result.replaceChildren(summary, details);
+
+    if (data.has("mastercard")) {
+      const chart = root.querySelector("[data-card-earnings]").content.cloneNode(true);
+      const earnings = [Math.floor(cash * 5 / 100), Math.floor(purchaseCost / 100)];
+      const max = Math.max(1, ...earnings);
+      chart.querySelectorAll("[data-earnings-miles]").forEach((label, index) => {
+        label.textContent = `${miles(earnings[index])} Travel Miles`;
+      });
+      chart.querySelectorAll("[data-earnings-bar]").forEach((bar, index) => {
+        bar.style.setProperty("--earnings-fill", `${earnings[index] / max * 100}%`);
+      });
+      result.append(chart);
+    }
+  });
 }
 
 function initializeAwardBooking(root) {

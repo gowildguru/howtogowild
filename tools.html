@@ -25,7 +25,7 @@
   <script src="site-nav.js?v=site-refresh-1" defer></script>
   <script src="search.js?v=site-nav-1" defer></script>
   <link rel="stylesheet" href="site-theme.css?v=1">
-  <link rel="stylesheet" href="tools-page.css?v=3">
+  <link rel="stylesheet" href="tools-page.css?v=4">
   <script src="dashboard.js?v=schedule-recovery-2" defer></script>
   <script src="tools-page.js?v=2" defer></script>
 </head>
@@ -106,6 +106,16 @@
           <span class="simple-tool-description">
             Compare the miles needed for a flight to what it would cost in cash.
           </span>
+        </button>
+
+        <button class="simple-tool" type="button" data-open-tool="buy-travel-miles">
+          <span class="tool-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <circle cx="12" cy="12" r="9"/><path d="M8 12h8m-4-4v8"/>
+            </svg>
+          </span>
+          <span class="simple-tool-title">Buy Travel Miles Calculator</span>
+          <span class="simple-tool-description">Compare the cost of buying Frontier Travel Miles with the fare you can book.</span>
         </button>
 
 
@@ -1120,6 +1130,85 @@
        AWARD BOOKING CALCULATOR TEMPLATE
        ========================================= -->
 
+  <template id="buyTravelMilesTemplate">
+    <div class="award-booking-tool">
+      <section class="award-panel" aria-labelledby="buy-miles-heading">
+        <h3 id="buy-miles-heading">Is it worth buying Frontier Travel Miles?</h3>
+        <p class="sub">Compare the cash and award prices for the same flight. Include the same bags and seats on both sides.</p>
+        <form>
+          <div class="grid">
+            <div class="field wide">
+              <label for="buy-miles-cash">Cash price you can book ($)</label>
+              <input id="buy-miles-cash" name="cash" type="number" min="0.01" step="0.01" placeholder="89.00" inputmode="decimal" required>
+            </div>
+            <div class="field">
+              <label for="buy-miles-award">Travel Miles the award needs</label>
+              <input id="buy-miles-award" name="award" type="number" min="1" step="1" placeholder="5000" inputmode="numeric" required>
+            </div>
+            <div class="field">
+              <label for="buy-miles-award-fees">Cash due on the award ($)</label>
+              <input id="buy-miles-award-fees" name="awardFees" type="number" min="0" step="0.01" placeholder="5.60" inputmode="decimal" required>
+              <small>Include taxes and any redemption fee shown at checkout.</small>
+            </div>
+            <div class="grid wide" style="grid-template-columns: minmax(0, 2fr) minmax(0, 1fr)">
+              <div class="field">
+                <label for="buy-miles-quantity">Travel Miles to buy</label>
+                <select id="buy-miles-quantity" name="quantity" required>
+                  <option value="" selected>Choose an amount</option>
+                  <option value="0">0 miles (use my balance)</option>
+                </select>
+                <small>$25 per 1,000 miles plus a 3.75% tax recovery fee.</small>
+              </div>
+              <div class="field">
+                <label for="buy-miles-bonus">Bonus (%)</label>
+                <input id="buy-miles-bonus" name="bonus" type="number" min="0" step="0.01" placeholder="0" inputmode="decimal">
+                <small>Use the offer for this amount. <a href="https://storefront.points.com/frontier-miles/en-US/buy" target="_blank" rel="noopener" style="text-decoration: underline">Check your offer (new tab)</a></small>
+              </div>
+            </div>
+            <details class="wide">
+              <summary>Use miles you already have</summary>
+              <div class="field">
+                <label for="buy-miles-balance">Current Travel Miles balance</label>
+                <input id="buy-miles-balance" name="balance" type="number" min="0" step="1" placeholder="0" inputmode="numeric">
+              </div>
+            </details>
+            <label class="checks wide" for="buy-miles-mastercard">
+              <input id="buy-miles-mastercard" name="mastercard" type="checkbox">
+              <span>I’m paying with a Frontier Airlines World Mastercard</span>
+            </label>
+          </div>
+          <p class="note fee-note">Miles purchased through Points.com don’t earn Elite Status Points directly from Frontier. Eligible Mastercard spending can still earn card-based Elite Status Points.</p>
+          <div class="actions">
+            <button class="btn" type="submit">Compare costs</button>
+          </div>
+        </form>
+        <div role="status" aria-atomic="true" data-buy-miles-result></div>
+      </section>
+      <template data-card-earnings>
+        <figure class="card-earnings-chart">
+          <figcaption>Estimated Mastercard earnings</figcaption>
+          <ul>
+            <li>
+              <div class="card-earnings-label">
+                <span>Direct with Frontier <small>5×</small></span>
+                <strong data-earnings-miles></strong>
+              </div>
+              <div class="card-earnings-bar" data-earnings-bar aria-hidden="true"></div>
+            </li>
+            <li>
+              <div class="card-earnings-label">
+                <span>Points.com purchase earning <small>1×</small></span>
+                <strong data-earnings-miles></strong>
+              </div>
+              <div class="card-earnings-bar" data-earnings-bar aria-hidden="true"></div>
+            </li>
+          </ul>
+          <p class="note">Eligible card spending also earns 1 Elite Status Point per dollar. These estimates exclude award checkout charges and miles or points earned from flying.</p>
+        </figure>
+      </template>
+    </div>
+  </template>
+
   <template id="awardBookingTemplate">
 
     <div class="award-booking-tool">
@@ -1427,6 +1516,6 @@
     </div>
 
   </footer>
-<script src="tools.js?v=site-refresh-1"></script>
+<script src="tools.js?v=buy-travel-miles-6"></script>
 </body>
 </html>
