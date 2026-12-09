@@ -25,7 +25,7 @@
   <script src="site-nav.js?v=site-refresh-1" defer></script>
   <script src="search.js?v=site-nav-1" defer></script>
   <link rel="stylesheet" href="site-theme.css?v=1">
-  <link rel="stylesheet" href="tools-page.css?v=3">
+  <link rel="stylesheet" href="tools-page.css?v=4">
   <script src="dashboard.js?v=schedule-recovery-2" defer></script>
   <script src="tools-page.js?v=2" defer></script>
 </head>
@@ -1184,6 +1184,28 @@
         </form>
         <div role="status" aria-atomic="true" data-buy-miles-result></div>
       </section>
+      <template data-card-earnings>
+        <figure class="card-earnings-chart">
+          <figcaption>Estimated Mastercard earnings</figcaption>
+          <ul>
+            <li>
+              <div class="card-earnings-label">
+                <span>Direct with Frontier <small>5×</small></span>
+                <strong data-earnings-miles></strong>
+              </div>
+              <div class="card-earnings-bar" data-earnings-bar aria-hidden="true"></div>
+            </li>
+            <li>
+              <div class="card-earnings-label">
+                <span>Points.com purchase earning <small>1×</small></span>
+                <strong data-earnings-miles></strong>
+              </div>
+              <div class="card-earnings-bar" data-earnings-bar aria-hidden="true"></div>
+            </li>
+          </ul>
+          <p class="note">Eligible card spending also earns 1 Elite Status Point per dollar. These estimates exclude award checkout charges and miles or points earned from flying.</p>
+        </figure>
+      </template>
     </div>
   </template>
 
@@ -1494,6 +1516,6 @@
     </div>
 
   </footer>
-<script src="tools.js?v=buy-travel-miles-5"></script>
+<script src="tools.js?v=buy-travel-miles-6"></script>
 </body>
 </html>

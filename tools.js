@@ -2895,17 +2895,16 @@ function initializeBuyTravelMiles(root) {
     result.replaceChildren(summary, details);
 
     if (data.has("mastercard")) {
-      const card = document.createElement("p");
-      const cardTitle = document.createElement("strong");
-      cardTitle.textContent = "Estimated Mastercard earnings. ";
-      const cashMiles = miles(Math.floor(cash * 5 / 100));
-      const purchaseMiles = miles(Math.floor(purchaseCost / 100));
-      const purchase = purchaseCost
-        ? ` ${purchaseMiles} Travel Miles on the Points.com purchase at 1×.`
-        : "";
-      card.append(cardTitle,
-        `${cashMiles} Travel Miles on the cash fare at 5×.${purchase} Eligible card spending also earns 1 Elite Status Point per dollar. These estimates cover the fare or miles purchase and exclude award checkout charges and miles or points earned from flying.`);
-      result.append(card);
+      const chart = root.querySelector("[data-card-earnings]").content.cloneNode(true);
+      const earnings = [Math.floor(cash * 5 / 100), Math.floor(purchaseCost / 100)];
+      const max = Math.max(1, ...earnings);
+      chart.querySelectorAll("[data-earnings-miles]").forEach((label, index) => {
+        label.textContent = `${miles(earnings[index])} Travel Miles`;
+      });
+      chart.querySelectorAll("[data-earnings-bar]").forEach((bar, index) => {
+        bar.style.setProperty("--earnings-fill", `${earnings[index] / max * 100}%`);
+      });
+      result.append(chart);
     }
   });
 }

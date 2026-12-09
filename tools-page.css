@@ -77,3 +77,42 @@
 .tools-hub #dashboard.tools-planning:not(:has(.dashboard-expander[open])) { display: none; }
 .tools-hub #dashboard .dashboard-expander:not([open]) { display: none; }
 .tools-hub #dashboard .dashboard-expander-icon { color: #c5edd5; border-color: #c5edd54d; background: #c5edd50d; }
+
+.card-earnings-chart {
+  margin: 20px 0 0;
+  padding: 16px;
+  border-radius: 14px;
+  background: #edf3ee;
+}
+.card-earnings-chart figcaption { font-weight: 700; }
+.card-earnings-chart ul {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+.card-earnings-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 8px;
+  font-size: 13px;
+}
+.card-earnings-label small { font-size: inherit; color: #465e4f; }
+.card-earnings-bar {
+  height: 8px;
+  margin-top: 5px;
+  border-radius: 6px;
+  background: #d9e5dc;
+}
+.card-earnings-bar::before {
+  content: "";
+  display: block;
+  width: var(--earnings-fill);
+  height: 100%;
+  border-radius: inherit;
+  background: #465e4f;
+}
+.card-earnings-chart .note { margin: 0; }
