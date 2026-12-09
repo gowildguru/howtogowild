@@ -2850,7 +2850,6 @@ function initializeBuyTravelMiles(root) {
       result.textContent = "Enter smaller values to compare your fares.";
       return;
     }
-    const fareType = data.get("fareType");
     const difference = cash - outOfPocket;
     const canBook = available >= award;
     const summary = document.createElement("p");
@@ -2860,8 +2859,8 @@ function initializeBuyTravelMiles(root) {
       : difference === 0
       ? `Both options cost ${money(cash)} out of pocket.`
       : difference > 0
-        ? `The award costs ${money(difference)} less out of pocket than ${fareType}.`
-        : `${fareType} costs ${money(-difference)} less out of pocket than the award.`;
+        ? `The award costs ${money(difference)} less out of pocket than the cash fare.`
+        : `The cash fare costs ${money(-difference)} less out of pocket than the award.`;
     summary.append(summaryText);
 
     const needed = Math.max(0, award - balance);
@@ -2878,7 +2877,7 @@ function initializeBuyTravelMiles(root) {
     const awardValue = (cash - awardFees) / award;
     const items = [
       `Miles to buy for this award: ${purchaseNeededText}`,
-      `Award value vs. ${fareType}: ${perMile(awardValue)} (${money(cash)} fare minus ${money(awardFees)} award cash cost, divided by ${miles(award)} miles).`
+      `Award value vs. paying cash: ${perMile(awardValue)} (${money(cash)} fare minus ${money(awardFees)} award cash cost, divided by ${miles(award)} miles).`
     ];
     if (received) {
       items.push(`Miles purchase: ${miles(quantity)} miles plus ${miles(bonusMiles)} bonus miles for ${money(purchaseCost)}, including ${money(purchaseFee)} in tax recovery fees.`);
@@ -2905,7 +2904,7 @@ function initializeBuyTravelMiles(root) {
         ? ` ${purchaseMiles} Travel Miles on the Points.com purchase at 1×.`
         : "";
       card.append(cardTitle,
-        `${cashMiles} Travel Miles on the ${fareType} fare at 5×.${purchase} Eligible card spending also earns 1 Elite Status Point per dollar. These estimates cover the fare or miles purchase and exclude award checkout charges and miles or points earned from flying.`);
+        `${cashMiles} Travel Miles on the cash fare at 5×.${purchase} Eligible card spending also earns 1 Elite Status Point per dollar. These estimates cover the fare or miles purchase and exclude award checkout charges and miles or points earned from flying.`);
       result.append(card);
     }
   });
