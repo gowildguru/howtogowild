@@ -8,8 +8,6 @@
   const dateFormat = new Intl.DateTimeFormat('en-US', {
     month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
   });
-  const today = new Date();
-  const publicationCutoff = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
 
   // Resolve against the homepage so subdirectory-hosted GitHub Pages also works.
   function safeUrl(value) {
@@ -135,6 +133,7 @@
       if (!response.ok) throw new Error('Post list unavailable');
       const data = await response.json();
       if (!Array.isArray(data)) throw new Error('Expected a post list');
+      const publicationCutoff = new Date().toISOString().slice(0, 10);
       const sortedPosts = data.filter(post => post && post.published !== false &&
         typeof post.title === 'string' && post.title.trim() &&
         validDate(post.date) && post.date <= publicationCutoff && safeUrl(post.url))

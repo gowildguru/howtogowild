@@ -456,8 +456,7 @@
     }
 
     // Use the same publication cutoff as the existing blog listing.
-    const today = new Date();
-    const cutoff = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+    const cutoff = new Date().toISOString().slice(0, 10);
     const seen = new Set();
     const publishedPosts = [];
     for (const post of posts) {
