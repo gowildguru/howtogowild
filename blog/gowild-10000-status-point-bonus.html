@@ -254,6 +254,7 @@
             status points for the 2026 earning year.
           </p>
           <div class="deal-calculator-result" id="deal-calculator-result" role="status" aria-atomic="true">
+            <p class="deal-calculator-advice" id="deal-diamond-expiration" hidden><strong>Check your Elite Diamond expiration in your FrontierMiles account.</strong> Frontier may have upgraded you through a promotion. If your status expires December 31, 2027 or later, you already have Frontier’s highest tier for 2027. You can skip this offer if you’re only considering it for the status bonus.</p>
             <p>Estimated points from this offer: <strong id="deal-offer-points"></strong><br><span id="deal-offer-breakdown"></span></p>
             <p id="deal-projection"></p>
             <p class="deal-calculator-advice" id="deal-advice" hidden></p>
@@ -349,6 +350,7 @@
       const breakdown = document.getElementById('deal-offer-breakdown');
       const projection = document.getElementById('deal-projection');
       const advice = document.getElementById('deal-advice');
+      const diamondExpiration = document.getElementById('deal-diamond-expiration');
       const number = new Intl.NumberFormat('en-US');
       const bonus = 10000;
       const rates = {
@@ -365,6 +367,8 @@
         ['Elite Gold', 20000],
         ['Elite Silver', 10000],
       ];
+      const [, diamondMinimum] = thresholds[0];
+      const [, platinumMinimum] = thresholds[1];
 
       function updateEstimate() {
         const purchasePoints = Number(pass.value) * rates[tier.value][card.value];
@@ -373,6 +377,7 @@
         breakdown.textContent = number.format(purchasePoints) + ' from the pass + ' + number.format(bonus) + ' bonus';
         const entered = points.value.trim();
 
+        diamondExpiration.hidden = true;
         advice.hidden = true;
         advice.textContent = '';
         points.removeAttribute('aria-invalid');
@@ -388,6 +393,8 @@
           projection.textContent = 'Enter your 2026 status points as a whole number, such as 8,000.';
           return;
         }
+
+        diamondExpiration.hidden = !(tier.value === 'diamond' && currentPoints > platinumMinimum && currentPoints < diamondMinimum);
 
         const projectedIndex = thresholds.findIndex(([, minimum]) => total >= minimum);
         const [projectedTier] = thresholds[projectedIndex];
