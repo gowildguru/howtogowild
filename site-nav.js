@@ -1,3 +1,13 @@
+// Travelpayouts Drive: shared site loader; avoid duplicate homepage installation.
+(() => {
+  if (document.querySelector('script[src*="tp-em.com/NjE1NzY2.js"]')) return;
+  const script = document.createElement("script");
+  script.async = true;
+  script.setAttribute("data-cmp-ab", "2");
+  script.src = "https://tp-em.com/NjE1NzY2.js?t=615766";
+  document.head.appendChild(script);
+})();
+
 (() => {
   const header=document.getElementById('site-navigation');
   if(!header)return;
