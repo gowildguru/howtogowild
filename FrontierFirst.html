@@ -283,6 +283,7 @@ body { margin: 0; font: 14px/1.4 "Montserrat", system-ui, sans-serif; }
   --status-installed: var(--mint);
   --status-underway: #8cc8ef;
   --status-coming: #818d94;
+  --status-grounded: #50565c;
   --status-incoming: #ffdb32;
 }
 #frontier-retrofits .tracker-intro { max-width: 740px; margin: 8px 0 10px; color: var(--muted); line-height: 1.5; font-size: 14px; font-weight: 500; }
@@ -428,6 +429,10 @@ body {
   --status-card: rgba(139, 193, 226, .93);
   --status-ink: #142425;
 }
+#frontier-retrofits .tile[data-grounded] {
+  --status-card: var(--status-grounded);
+  --status-ink: #f8fbfc;
+}
 .tracker-site-header .hero-links {
   display: flex;
   flex-wrap: wrap;
@@ -470,6 +475,7 @@ body {
 #frontier-retrofits .status-swatch.installed { background:var(--status-installed); }
 #frontier-retrofits .status-swatch.underway { background:var(--status-underway); }
 #frontier-retrofits .status-swatch.coming { background:var(--status-coming); }
+#frontier-retrofits .status-swatch.grounded { background:var(--status-grounded); }
 #frontier-retrofits .status-swatch.incoming { background:var(--status-incoming); }
 /* In-progress retrofits show the actual Frontier First seats fading gently in/out. */
 #frontier-retrofits .tile.underway .first-image { display:block !important; opacity:1 !important; filter:none !important; animation:frontier-seat-installing 2.8s ease-in-out infinite; }
@@ -743,7 +749,12 @@ button, input, select, textarea { font-family: "Montserrat", system-ui, sans-ser
   line-height: 1.15;
   white-space: nowrap;
 }
-#frontier-retrofits .tile:not(.confirmed, .reported) .frontier-first-banner { visibility: hidden; }
+#frontier-retrofits .tile:not(.confirmed, .reported, [data-grounded]) .frontier-first-banner { visibility: hidden; }
+#frontier-retrofits .tile[data-grounded] .frontier-first-banner {
+  border-color: #e1e4e7;
+  background: #e1e4e7;
+  color: #202429;
+}
 
 @container (min-width: 561px) {
   #frontier-retrofits .tile .animal { font-size: 13px; }
@@ -1070,7 +1081,7 @@ button, input, select, textarea { font-family: "Montserrat", system-ui, sans-ser
       </div>
       <div class="progress-stats"><span class="stat-installed"><i aria-hidden="true"></i><span id="count-installed">3 installed</span></span><span class="stat-underway"><i aria-hidden="true"></i><span id="count-underway">0 underway</span></span><span class="stat-coming"><i aria-hidden="true"></i><span id="count-coming">154 coming soon</span></span><span class="stat-incoming"><i aria-hidden="true"></i><span id="count-incoming">10 incoming from NK</span></span></div>
     </section>
-    <div class="snapshot">157 active aircraft · 10 incoming from NK</div>
+    <div class="snapshot">155 active aircraft · 2 grounded · 10 incoming from NK</div>
     <p class="fleet-data-notice" id="fleet-data-notice">
       <span id="fleet-data-message" role="status">Loading saved fleet statuses…</span>
       <button type="button" id="fleet-data-retry" hidden>Retry</button>
@@ -1079,6 +1090,7 @@ button, input, select, textarea { font-family: "Montserrat", system-ui, sans-ser
       <li><span class="status-swatch installed" aria-hidden="true"></span> Frontier First installed</li>
       <li><span class="status-swatch underway" aria-hidden="true"></span> Retrofit underway</li>
       <li><span class="status-swatch coming" aria-hidden="true"></span> Coming soon</li>
+      <li><span class="status-swatch grounded" aria-hidden="true"></span> Grounded</li>
       <li><span class="status-swatch incoming" aria-hidden="true"></span> Incoming from NK</li>
     </ul>
     <p class="status-note">Classic interior labels use aircraft delivered before March 23, 2021.</p>
@@ -1129,7 +1141,7 @@ button, input, select, textarea { font-family: "Montserrat", system-ui, sans-ser
       <div class="fleet-filters" id="fleet-filters" hidden>
         <label>Sort by
           <select id="fleet-sort" aria-controls="frontier-retrofits-rack">
-            <option value="status">Retrofit status</option>
+            <option value="status">Aircraft status</option>
             <option value="registration">Registration</option>
             <option value="oldest">Oldest first</option>
             <option value="newest">Newest first</option>
@@ -1144,12 +1156,13 @@ button, input, select, textarea { font-family: "Montserrat", system-ui, sans-ser
             <option value="A321neo">A321neo</option>
           </select>
         </label>
-        <label>Retrofit status
+        <label>Aircraft status
           <select id="fleet-retrofit-filter" aria-controls="frontier-retrofits-rack">
             <option value="">All statuses</option>
             <option value="equipped">Frontier First installed</option>
             <option value="underway">Retrofit underway</option>
             <option value="soon">Coming Soon</option>
+            <option value="grounded">Grounded</option>
             <option value="incoming">Incoming from Spirit</option>
           </select>
         </label>
@@ -1271,7 +1284,7 @@ button, input, select, textarea { font-family: "Montserrat", system-ui, sans-ser
       <div class="tile unknown" data-tail="N642FR" data-first-flight="2024-04-08" data-model="A321neo" data-label="N642FR · Hugh the Manatee" data-detail="A321neo · UpFront Plus reference · Frontier First awaiting retrofit"><span class="art" aria-hidden="true"><img src="/photos/tails/N642FR.png" loading="lazy" alt="" decoding="async"></span><span class="caption"><span class="registration"><strong>N642FR</strong><span class="aircraft-type" data-model-logo="A321neo"><span class="aircraft-type-label">A321neo</span></span></span><span class="aircraft-age"></span><span class="animal">Hugh the Manatee</span><span class="seat-label first-product" aria-hidden="true"><span class="seat-image first-image"></span><span class="product-name">Coming soon</span></span><span class="seat-label upfront-product" aria-hidden="true"><span class="seat-image upfront-image"></span><span class="product-name">UpFront Plus</span></span><span class="seat-label standard-product"><span class="seat-image standard-image" aria-hidden="true"></span><span class="product-name">Standard seating</span></span></span></div>
       <div class="tile unknown" data-tail="N644FR" data-first-flight="2024-03-13" data-model="A321neo" data-label="N644FR · Leaf the Morelet’s Tree Frog" data-detail="A321neo · UpFront Plus reference · Frontier First awaiting retrofit"><span class="art" aria-hidden="true"><img src="/photos/tails/N644FR.png" loading="lazy" alt="" decoding="async"></span><span class="caption"><span class="registration"><strong>N644FR</strong><span class="aircraft-type" data-model-logo="A321neo"><span class="aircraft-type-label">A321neo</span></span></span><span class="aircraft-age"></span><span class="animal">Leaf the Morelet’s Tree Frog</span><span class="seat-label first-product" aria-hidden="true"><span class="seat-image first-image"></span><span class="product-name">Coming soon</span></span><span class="seat-label upfront-product" aria-hidden="true"><span class="seat-image upfront-image"></span><span class="product-name">UpFront Plus</span></span><span class="seat-label standard-product"><span class="seat-image standard-image" aria-hidden="true"></span><span class="product-name">Standard seating</span></span></span></div>
       <div class="tile unknown" data-tail="N645FR" data-first-flight="2024-04-25" data-model="A321neo" data-label="N645FR · Thunder the Bison" data-detail="A321neo · UpFront Plus reference · Frontier First awaiting retrofit"><span class="art" aria-hidden="true"><img src="/photos/tails/N645FR.png" loading="lazy" alt="" decoding="async"></span><span class="caption"><span class="registration"><strong>N645FR</strong><span class="aircraft-type" data-model-logo="A321neo"><span class="aircraft-type-label">A321neo</span></span></span><span class="aircraft-age"></span><span class="animal">Thunder the Bison</span><span class="seat-label first-product" aria-hidden="true"><span class="seat-image first-image"></span><span class="product-name">Coming soon</span></span><span class="seat-label upfront-product" aria-hidden="true"><span class="seat-image upfront-image"></span><span class="product-name">UpFront Plus</span></span><span class="seat-label standard-product"><span class="seat-image standard-image" aria-hidden="true"></span><span class="product-name">Standard seating</span></span></span></div>
-      <div class="tile unknown" data-tail="N646FR" data-first-flight="2024-04-11" data-model="A321neo" data-label="N646FR · Cedar the Florida Scrub Jay" data-detail="A321neo · UpFront Plus reference · Frontier First awaiting retrofit"><span class="art" aria-hidden="true"><img src="/photos/tails/N646FR.png" loading="lazy" alt="" decoding="async"></span><span class="caption"><span class="registration"><strong>N646FR</strong><span class="aircraft-type" data-model-logo="A321neo"><span class="aircraft-type-label">A321neo</span></span></span><span class="aircraft-age"></span><span class="animal">Cedar the Florida Scrub Jay</span><span class="seat-label first-product" aria-hidden="true"><span class="seat-image first-image"></span><span class="product-name">Coming soon</span></span><span class="seat-label upfront-product" aria-hidden="true"><span class="seat-image upfront-image"></span><span class="product-name">UpFront Plus</span></span><span class="seat-label standard-product"><span class="seat-image standard-image" aria-hidden="true"></span><span class="product-name">Standard seating</span></span></span></div>
+      <div class="tile unknown" data-tail="N646FR" data-grounded="Listed as parked by Planespotters.net" data-first-flight="2024-04-11" data-model="A321neo" data-label="N646FR · Cedar the Florida Scrub Jay" data-detail="A321neo · UpFront Plus reference · Frontier First awaiting retrofit"><span class="art" aria-hidden="true"><img src="/photos/tails/N646FR.png" loading="lazy" alt="" decoding="async"></span><span class="caption"><span class="registration"><strong>N646FR</strong><span class="aircraft-type" data-model-logo="A321neo"><span class="aircraft-type-label">A321neo</span></span></span><span class="aircraft-age"></span><span class="animal">Cedar the Florida Scrub Jay</span><span class="seat-label first-product" aria-hidden="true"><span class="seat-image first-image"></span><span class="product-name">Coming soon</span></span><span class="seat-label upfront-product" aria-hidden="true"><span class="seat-image upfront-image"></span><span class="product-name">UpFront Plus</span></span><span class="seat-label standard-product"><span class="seat-image standard-image" aria-hidden="true"></span><span class="product-name">Standard seating</span></span></span></div>
       <div class="tile unknown" data-tail="N648FR" data-first-flight="2024-09-11" data-model="A321neo" data-label="N648FR · Sheldon the Sea Turtle" data-detail="A321neo · UpFront Plus reference · Frontier First awaiting retrofit"><span class="art" aria-hidden="true"><img src="/photos/tails/N648FR.png" loading="lazy" alt="" decoding="async"></span><span class="caption"><span class="registration"><strong>N648FR</strong><span class="aircraft-type" data-model-logo="A321neo"><span class="aircraft-type-label">A321neo</span></span></span><span class="aircraft-age"></span><span class="animal">Sheldon the Sea Turtle</span><span class="seat-label first-product" aria-hidden="true"><span class="seat-image first-image"></span><span class="product-name">Coming soon</span></span><span class="seat-label upfront-product" aria-hidden="true"><span class="seat-image upfront-image"></span><span class="product-name">UpFront Plus</span></span><span class="seat-label standard-product"><span class="seat-image standard-image" aria-hidden="true"></span><span class="product-name">Standard seating</span></span></span></div>
       <div class="tile unknown" data-tail="N649FR" data-first-flight="2024-06-19" data-model="A321neo" data-label="N649FR · Yukon the Caribou" data-detail="A321neo · UpFront Plus reference · Frontier First awaiting retrofit"><span class="art" aria-hidden="true"><img src="/photos/tails/N649FR.png" loading="lazy" alt="" decoding="async"></span><span class="caption"><span class="registration"><strong>N649FR</strong><span class="aircraft-type" data-model-logo="A321neo"><span class="aircraft-type-label">A321neo</span></span></span><span class="aircraft-age"></span><span class="animal">Yukon the Caribou</span><span class="seat-label first-product" aria-hidden="true"><span class="seat-image first-image"></span><span class="product-name">Coming soon</span></span><span class="seat-label upfront-product" aria-hidden="true"><span class="seat-image upfront-image"></span><span class="product-name">UpFront Plus</span></span><span class="seat-label standard-product"><span class="seat-image standard-image" aria-hidden="true"></span><span class="product-name">Standard seating</span></span></span></div>
       <div class="tile unknown" data-tail="N650FR" data-first-flight="2024-06-20" data-model="A321neo" data-label="N650FR · Morrison the Crested Caracara" data-detail="A321neo · UpFront Plus reference · Frontier First awaiting retrofit"><span class="art" aria-hidden="true"><img src="/photos/tails/N650FR.png" loading="lazy" alt="" decoding="async"></span><span class="caption"><span class="registration"><strong>N650FR</strong><span class="aircraft-type" data-model-logo="A321neo"><span class="aircraft-type-label">A321neo</span></span></span><span class="aircraft-age"></span><span class="animal">Morrison the Crested Caracara</span><span class="seat-label first-product" aria-hidden="true"><span class="seat-image first-image"></span><span class="product-name">Coming soon</span></span><span class="seat-label upfront-product" aria-hidden="true"><span class="seat-image upfront-image"></span><span class="product-name">UpFront Plus</span></span><span class="seat-label standard-product"><span class="seat-image standard-image" aria-hidden="true"></span><span class="product-name">Standard seating</span></span></span></div>
@@ -1308,7 +1321,7 @@ button, input, select, textarea { font-family: "Montserrat", system-ui, sans-ser
       <div class="tile unknown" data-tail="N688FR" data-first-flight="2026-08-21" data-model="A321neo" data-label="N688FR · Mickey the Moose" data-detail="A321neo · UpFront Plus reference · Frontier First awaiting retrofit"><span class="art" aria-hidden="true"><img src="/photos/tails/N688FR.png" loading="lazy" alt="" decoding="async"></span><span class="caption"><span class="registration"><strong>N688FR</strong><span class="aircraft-type" data-model-logo="A321neo"><span class="aircraft-type-label">A321neo</span></span></span><span class="aircraft-age"></span><span class="animal">Mickey the Moose</span><span class="seat-label first-product" aria-hidden="true"><span class="seat-image first-image"></span><span class="product-name">Coming soon</span></span><span class="seat-label upfront-product" aria-hidden="true"><span class="seat-image upfront-image"></span><span class="product-name">UpFront Plus</span></span><span class="seat-label standard-product"><span class="seat-image standard-image" aria-hidden="true"></span><span class="product-name">Standard seating</span></span></span></div>
       <div class="tile unknown" data-tail="N701FR" data-first-flight="2015-09-28" data-model="A321-200" data-label="N701FR · Otto the Owl" data-detail="A321-200 · UpFront Plus reference · Frontier First awaiting retrofit" data-delivered="2015-10-08"><span class="art" aria-hidden="true"><img src="/photos/tails/N701FR.png" loading="lazy" alt="" decoding="async"></span><span class="caption"><span class="registration"><strong>N701FR</strong><span class="aircraft-type" data-model-logo="A321"><span class="aircraft-type-label">A321</span></span></span><span class="aircraft-age"></span><span class="classic-interior" hidden><span class="aircraft-fact">Classic interior</span><small>Recline in rows 1–3 and 13</small></span><span class="animal">Otto the Owl</span><span class="seat-label first-product" aria-hidden="true"><span class="seat-image first-image"></span><span class="product-name">Coming soon</span></span><span class="seat-label upfront-product" aria-hidden="true"><span class="seat-image upfront-image"></span><span class="product-name">UpFront Plus</span></span><span class="seat-label standard-product" hidden><span class="seat-image standard-image" aria-hidden="true"></span><span class="product-name">Standard seating</span></span></span></div>
       <div class="tile unknown" data-tail="N702FR" data-first-flight="2015-10-19" data-model="A321-200" data-label="N702FR · Courtney the Cougar" data-detail="A321-200 · UpFront Plus reference · Frontier First awaiting retrofit" data-delivered="2015-10-28"><span class="art" aria-hidden="true"><img src="/photos/tails/N702FR.png" loading="lazy" alt="" decoding="async"></span><span class="caption"><span class="registration"><strong>N702FR</strong><span class="aircraft-type" data-model-logo="A321"><span class="aircraft-type-label">A321</span></span></span><span class="aircraft-age"></span><span class="classic-interior" hidden><span class="aircraft-fact">Classic interior</span><small>Recline in rows 1–3 and 13</small></span><span class="animal">Courtney the Cougar</span><span class="seat-label first-product" aria-hidden="true"><span class="seat-image first-image"></span><span class="product-name">Coming soon</span></span><span class="seat-label upfront-product" aria-hidden="true"><span class="seat-image upfront-image"></span><span class="product-name">UpFront Plus</span></span><span class="seat-label standard-product" hidden><span class="seat-image standard-image" aria-hidden="true"></span><span class="product-name">Standard seating</span></span></span></div>
-      <div class="tile unknown" data-tail="N704FR" data-first-flight="2015-10-20" data-model="A321-200" data-label="N704FR · Virginia the Wolf" data-detail="A321-200 · UpFront Plus reference · Frontier First awaiting retrofit" data-delivered="2015-11-06"><span class="art" aria-hidden="true"><img src="/photos/tails/N704FR.png" loading="lazy" alt="" decoding="async"></span><span class="caption"><span class="registration"><strong>N704FR</strong><span class="aircraft-type" data-model-logo="A321"><span class="aircraft-type-label">A321</span></span></span><span class="aircraft-age"></span><span class="classic-interior" hidden><span class="aircraft-fact">Classic interior</span><small>Recline in rows 1–3 and 13</small></span><span class="animal">Virginia the Wolf</span><span class="seat-label first-product" aria-hidden="true"><span class="seat-image first-image"></span><span class="product-name">Coming soon</span></span><span class="seat-label upfront-product" aria-hidden="true"><span class="seat-image upfront-image"></span><span class="product-name">UpFront Plus</span></span><span class="seat-label standard-product" hidden><span class="seat-image standard-image" aria-hidden="true"></span><span class="product-name">Standard seating</span></span></span></div>
+      <div class="tile unknown" data-tail="N704FR" data-grounded="Last publicly tracked flight: October 7, 2026" data-first-flight="2015-10-20" data-model="A321-200" data-label="N704FR · Virginia the Wolf" data-detail="A321-200 · UpFront Plus reference · Frontier First awaiting retrofit" data-delivered="2015-11-06"><span class="art" aria-hidden="true"><img src="/photos/tails/N704FR.png" loading="lazy" alt="" decoding="async"></span><span class="caption"><span class="registration"><strong>N704FR</strong><span class="aircraft-type" data-model-logo="A321"><span class="aircraft-type-label">A321</span></span></span><span class="aircraft-age"></span><span class="classic-interior" hidden><span class="aircraft-fact">Classic interior</span><small>Recline in rows 1–3 and 13</small></span><span class="animal">Virginia the Wolf</span><span class="seat-label first-product" aria-hidden="true"><span class="seat-image first-image"></span><span class="product-name">Coming soon</span></span><span class="seat-label upfront-product" aria-hidden="true"><span class="seat-image upfront-image"></span><span class="product-name">UpFront Plus</span></span><span class="seat-label standard-product" hidden><span class="seat-image standard-image" aria-hidden="true"></span><span class="product-name">Standard seating</span></span></span></div>
       <div class="tile unknown" data-tail="N705FR" data-first-flight="2015-12-05" data-model="A321-200" data-label="N705FR · Ferndale the Pygmy Owl" data-detail="A321-200 · UpFront Plus reference · Frontier First awaiting retrofit" data-delivered="2015-12-10"><span class="art" aria-hidden="true"><img src="/photos/tails/N705FR.png" loading="lazy" alt="" decoding="async"></span><span class="caption"><span class="registration"><strong>N705FR</strong><span class="aircraft-type" data-model-logo="A321"><span class="aircraft-type-label">A321</span></span></span><span class="aircraft-age"></span><span class="classic-interior" hidden><span class="aircraft-fact">Classic interior</span><small>Recline in rows 1–3 and 13</small></span><span class="animal">Ferndale the Pygmy Owl</span><span class="seat-label first-product" aria-hidden="true"><span class="seat-image first-image"></span><span class="product-name">Coming soon</span></span><span class="seat-label upfront-product" aria-hidden="true"><span class="seat-image upfront-image"></span><span class="product-name">UpFront Plus</span></span><span class="seat-label standard-product" hidden><span class="seat-image standard-image" aria-hidden="true"></span><span class="product-name">Standard seating</span></span></span></div>
       <div class="tile unknown" data-tail="N706FR" data-first-flight="2015-12-21" data-model="A321-200" data-label="N706FR · Max the Lynx" data-detail="A321-200 · UpFront Plus reference · Frontier First awaiting retrofit" data-delivered="2015-12-29"><span class="art" aria-hidden="true"><img src="/photos/tails/N706FR.png" loading="lazy" alt="" decoding="async"></span><span class="caption"><span class="registration"><strong>N706FR</strong><span class="aircraft-type" data-model-logo="A321"><span class="aircraft-type-label">A321</span></span></span><span class="aircraft-age"></span><span class="classic-interior" hidden><span class="aircraft-fact">Classic interior</span><small>Recline in rows 1–3 and 13</small></span><span class="animal">Max the Lynx</span><span class="seat-label first-product" aria-hidden="true"><span class="seat-image first-image"></span><span class="product-name">Coming soon</span></span><span class="seat-label upfront-product" aria-hidden="true"><span class="seat-image upfront-image"></span><span class="product-name">UpFront Plus</span></span><span class="seat-label standard-product" hidden><span class="seat-image standard-image" aria-hidden="true"></span><span class="product-name">Standard seating</span></span></span></div>
       <div class="tile unknown" data-tail="N708FR" data-first-flight="2016-03-15" data-model="A321-200" data-label="N708FR · Jim Bob the Badger" data-detail="A321-200 · UpFront Plus reference · Frontier First awaiting retrofit" data-delivered="2016-03-23"><span class="art" aria-hidden="true"><img src="/photos/tails/N708FR.png" loading="lazy" alt="" decoding="async"></span><span class="caption"><span class="registration"><strong>N708FR</strong><span class="aircraft-type" data-model-logo="A321"><span class="aircraft-type-label">A321</span></span></span><span class="aircraft-age"></span><span class="classic-interior" hidden><span class="aircraft-fact">Classic interior</span><small>Recline in rows 1–3 and 13</small></span><span class="animal">Jim Bob the Badger</span><span class="seat-label first-product" aria-hidden="true"><span class="seat-image first-image"></span><span class="product-name">Coming soon</span></span><span class="seat-label upfront-product" aria-hidden="true"><span class="seat-image upfront-image"></span><span class="product-name">UpFront Plus</span></span><span class="seat-label standard-product" hidden><span class="seat-image standard-image" aria-hidden="true"></span><span class="product-name">Standard seating</span></span></span></div>
@@ -1484,6 +1497,7 @@ button, input, select, textarea { font-family: "Montserrat", system-ui, sans-ser
   const tiles=[...rack.querySelectorAll('.tile[data-tail]')], endpoint=root.dataset.retrofitEndpoint.trim();
   const incomingTiles=[...rack.querySelectorAll('.incoming-nk')];
   const incomingCount=incomingTiles.length;
+  const groundedCount=tiles.filter(tile=>tile.hasAttribute('data-grounded')).length;
   const fleetTotal=tiles.length+incomingCount;
   const allTiles=[...tiles,...incomingTiles];
 
@@ -1544,7 +1558,8 @@ button, input, select, textarea { font-family: "Montserrat", system-ui, sans-ser
     if(tile.dataset.incomingTail)tile.dataset.retrofitStatus='incoming';
     const firstBanner=document.createElement('span');
     firstBanner.className='frontier-first-banner';
-    firstBanner.textContent='Frontier First';
+    firstBanner.textContent=tile.hasAttribute('data-grounded')?'Grounded':'Frontier First';
+    if(tile.dataset.grounded)firstBanner.title=tile.dataset.grounded;
     caption.prepend(firstBanner,tile.querySelector('.animal'));
     tile.dataset.cabin=classifyCabin(tile);
     const airspaceSlot=document.createElement('span');
@@ -1560,7 +1575,7 @@ button, input, select, textarea { font-family: "Montserrat", system-ui, sans-ser
   }
   function sortFleet(){
     const mode=fleetSort.value;
-    const statusOrder={equipped:0,underway:1,soon:2,incoming:3};
+    const statusOrder={equipped:0,underway:1,soon:2,grounded:3,incoming:4};
     const ordered=[...allTiles].sort((a,b)=>{
       const aTail=a.dataset.tail||a.dataset.incomingTail;
       const bTail=b.dataset.tail||b.dataset.incomingTail;
@@ -1788,7 +1803,8 @@ button, input, select, textarea { font-family: "Montserrat", system-ui, sans-ser
   function render(){
     for(const tile of tiles){
       const d=records.get(tile.dataset.tail)||defaults.get(tile.dataset.tail);
-      tile.dataset.retrofitStatus=d.first;
+      const grounded=tile.hasAttribute('data-grounded');
+      tile.dataset.retrofitStatus=grounded?'grounded':d.first;
       const retrofitted=d.first==='equipped';
       const status=retrofitted?'confirmed':d.first==='underway'?'underway':'unknown';
       tile.classList.remove('confirmed','reported','underway','unknown');tile.classList.add(status);
@@ -1831,7 +1847,7 @@ button, input, select, textarea { font-family: "Montserrat", system-ui, sans-ser
         const el=tile.querySelector(selector),enabled=d[field]==='equipped';el.classList.toggle('equipped',enabled);
         el.querySelector('small').textContent=enabled?'Equipped':'Coming Soon';
       }
-      const seatLabels=[firstLabel,upfrontLabel];
+      const seatLabels=grounded?['Grounded',firstLabel,upfrontLabel]:[firstLabel,upfrontLabel];
       if(retrofitted)seatLabels.push(legroomText);
       if(classicRetrofit)seatLabels.push(classicRecline.retrofitted);
       const seating=seatLabels.join(' · ');
@@ -1841,7 +1857,8 @@ button, input, select, textarea { font-family: "Montserrat", system-ui, sans-ser
     sortFleet();
     applyFleetFilters();
     const counts={equipped:0,underway:0,soon:0};for(const d of records.values())counts[d.first]++;
-    snapshot.textContent=tiles.length+' active aircraft · '+incomingCount+' incoming from NK';
+    const groundedSummary=groundedCount?' · '+groundedCount+' grounded':'';
+    snapshot.textContent=(tiles.length-groundedCount)+' active aircraft'+groundedSummary+' · '+incomingCount+' incoming from NK';
     const total=fleetTotal || 1;
     document.getElementById('fleet-percent').textContent=(100*counts.equipped/total).toFixed(1)+'% complete';
     document.getElementById('fleet-fraction').textContent=counts.equipped+' of '+fleetTotal+' tracked aircraft installed';
