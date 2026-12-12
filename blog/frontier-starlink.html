@@ -43,9 +43,6 @@
     .starlink-post .article-references {
       font-size: .9rem;
     }
-    .starlink-post[hidden], #scheduled-post[hidden] {
-      display: none !important;
-    }
   </style>
 </head>
 <body class="blog-page">
@@ -91,12 +88,7 @@
   </div>
 </header>
   <main id="site-main-content" tabindex="-1" class="section section-green latest-blog">
-    <div id="scheduled-post" class="blog-article-container">
-      <p>This article is scheduled for December 19, 2026 (UTC).</p>
-      <p><a href="../blog.html">Back to all posts</a></p>
-      <noscript><p>Enable JavaScript to open this scheduled article after release.</p></noscript>
-    </div>
-    <article class="blog-article-container starlink-post" aria-labelledby="articleHeading" hidden>
+    <article class="blog-article-container starlink-post" aria-labelledby="articleHeading">
       <h1 class="section-heading blog-article-heading" id="articleHeading">Will Frontier charge for Starlink Wi-Fi?</h1>
       <p class="blog-article-meta">
         Airline News · By Jacob Brown
@@ -141,13 +133,6 @@
       </div>
       <div class="latest-blog-actions"><a class="button button-outline" href="../blog.html">Back to all posts</a></div>
     </article>
-    <script>
-      const releaseDate = document.querySelector('meta[property="article:published_time"]').content;
-      if (Date.now() >= Date.parse(releaseDate + 'T00:00:00Z')) {
-        document.querySelector('.starlink-post').hidden = false;
-        document.getElementById('scheduled-post').hidden = true;
-      }
-    </script>
   </main>
 <footer class="site-footer">
 
