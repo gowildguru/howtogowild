@@ -40,6 +40,19 @@
       max-width: 360px;
       margin-inline: auto;
     }
+    @media (min-width: 760px) {
+      .starlink-post .portal-section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 32%);
+        align-items: start;
+        gap: 24px;
+        margin-bottom: 28px;
+      }
+      .starlink-post .portal-section > p,
+      .starlink-post .portal-section > .portal-mockup {
+        margin: 0;
+      }
+    }
     .starlink-post .article-references {
       font-size: .9rem;
     }
@@ -100,23 +113,25 @@
         <figcaption>A Starlink antenna on a United Express Embraer E175. Image from Starlink’s 2025 Progress Report.</figcaption>
       </figure>
       <div class="blog-article-content">
-        <p>As of December 2026, Starlink has become one of the fastest inflight Wi-Fi providers. Worldwide, 28 airlines have deployed it or are rolling it out, with another 25 in the announcement or testing stage. United Airlines reports that 51% of its fleet is equipped and about 55% of its daily flights have Starlink as of December 11. Frontier Airlines announced Starlink in July 2026 and plans to equip aircraft throughout 2027. While the long-awaited debut of inflight connectivity on Frontier brings relief to many travelers, a few questions still remain.</p>
+        <p>As of December 2026, Starlink has become one of the fastest inflight Wi-Fi providers. It's now installed or rolling out on 28 airlines worldwide, with another 25 in the announcement or testing stage. As of December 11, United Airlines had 51% of its fleet equipped, and about 55% of its daily flights offered Starlink. Frontier Airlines announced Starlink in July 2026 and plans to equip aircraft throughout 2027. While the long-awaited debut of inflight connectivity on Frontier brings relief to many travelers, a few questions still remain:</p>
         <h2 class="blog-article-subheading">Why Starlink?</h2>
-        <p>Starlink offers significantly faster speeds than older systems like Panasonic or Gogo. Starlink’s network of thousands of satellites in low Earth orbit gives it the capacity to handle more traffic, and the shorter distance means the connection responds faster. That makes it more practical to stream on your own device while in the air. In Ookla’s inflight tests, Starlink had a median download speed of 152 Mbps.</p>
-        <p>Plus, for an airline focused on efficiency, a Starlink antenna is about 2.5 inches tall in one published installation, versus almost 7 inches for Gogo’s older 2Ku antenna cover. United’s regional-jet Starlink kit weighed 85 pounds, compared with 353 pounds for Gogo’s single-aisle 2Ku example. That’s a 268-pound difference across two different aircraft installations. Starlink estimates 0.2% extra fuel burn in cruise on the A320neo and A321neo. Intelsat, which took over Gogo’s commercial aviation business, reported a 0.39% trip fuel penalty for 2Ku in its 2023 sustainability report. One estimate is for cruise and the other is for a whole trip, but a lower-profile antenna makes sense for a cost-conscious airline like Frontier.</p>
+        <p>Starlink offers significantly faster speeds than older systems like Panasonic or Gogo. Because Starlink has thousands of satellites in low Earth orbit, it can provide a faster connection and significantly more bandwidth. Enough that passengers can stream content to their personal devices while at cruising altitude.</p>
+        <p>Plus, for an airline focused on efficiency, a Starlink antenna is about 2.5 inches tall in one published installation, versus almost 7 inches for Gogo’s older 2Ku antenna cover. And it’s lighter, too. The difference between United’s regional-jet Starlink kit and Gogo’s single-aisle 2Ku installation was 268 pounds. Starlink officially estimates a 0.2% fuel burn increase in cruise on the A320neo and A321neo. Intelsat reported a 0.39% trip fuel penalty for Gogo’s 2Ku in its 2023 report. The two estimates use different measures, but a lighter, lower-profile antenna makes Starlink an attractive option for cost-conscious airlines.</p>
         <h2 class="blog-article-subheading">Is Starlink Free for Everyone?</h2>
-        <p>Interestingly, Copa Airlines was the first widely reported airline to charge for Starlink access that you can’t unlock just by joining a free frequent flyer program. Copa still offers a complimentary connection to passengers in business class, ConnectMiles Gold, Platinum and Presidential members, and Starlink Residential and Roam subscribers. Executive Traveller reports that Spanish leisure carriers LEVEL and Vueling plan to charge in the future, though exact prices remain unknown.</p>
+        <p>Interestingly, Copa Airlines was the first widely reported airline to charge for Starlink onboard. Copa still offers a complimentary connection for some of its loyalty members, passengers seated in business class, and Starlink Residential and Roam subscribers. Executive Traveller reports that Spanish leisure carriers LEVEL and Vueling plan to charge in the future, though exact figures still remain unknown.</p>
         <p>This is unsurprising, though, since multiple outlets report that SpaceX has long insisted on free passenger access. OMAAT (one of my favorite travel blogs) reports that they’ve heard about a free-access contract term from decision-makers at airlines.</p>
         <h2 class="blog-article-subheading">Will Frontier Charge for Access?</h2>
-        <p>Frontier hasn’t said whether it will charge. In fact, when an analyst brought it up on a recent earnings call, Frontier’s commercial chief said the airline wasn’t ready to talk about how the service would work commercially.</p>
-        <p>I could speculate that at least some loyalty members may get access as a benefit, particularly Platinum and Diamond elites. I could also see Frontier including it in higher-level fare bundles, similar to how Spirit Airlines included streaming Wi-Fi with its Go Big fare. Frontier’s pricing and who gets access are still up in the air.</p>
+        <p>Frontier hasn’t said whether it will charge. In fact, when this was brought up on a recent earnings call, Frontier said it wasn’t ready to talk about pricing or access yet.</p>
+        <p>I could speculate that at least some loyalty members may get access as a benefit, particularly Platinum and Diamond Elite members, or that access could be included in higher-level fare bundles, similar to what Spirit Airlines offered previously. But the details of cost and access are still undisclosed.</p>
         <h2 class="blog-article-subheading">What About Onboard Entertainment?</h2>
-        <p>In the past decade, we’ve seen airlines continue to refine their onboard connectivity and entertainment portals. In fact, American Airlines bet on passengers watching on their own devices and began moving away from seatback screens. It has since announced plans to bring screens back across its narrowbody fleet.</p>
-        <p>Could Frontier benefit from developing an inflight portal to sell snacks, take co-branded credit card applications, and track the progress of your flight? I could see them offering some of those features for free, whether you pay for Wi-Fi or not. How much they’d spend building a portal is still unknown. Maybe Barclays will support the cause and fund some development for this. My only hope is they don’t have the same team that created their current mobile app, as it’s still riddled with bugs that haven’t been resolved.</p>
-        <figure class="deal-cover portal-mockup">
-    <img src="../images/blog/frontier-inflight-portal-mockup.webp" alt="Phone showing a mock Frontier portal with a Denver-to-Las Vegas flight map, credit card offer, and onboard snacks" width="1080" height="1920" class="blog-article-photo" loading="lazy" decoding="async">
-    <figcaption>a mockup of what an inflight connectivity portal could look like for Frontier</figcaption>
-  </figure>
+        <p>In the past decade, we’ve seen airlines continue to refine their onboard connectivity, from the network itself to their entertainment portals. In fact, American Airlines bet on the future of inflight entertainment and began moving away from seatback screens. It’s since announced plans to bring them back across its narrowbody fleet.</p>
+        <div class="portal-section">
+          <p>Could Frontier benefit from developing an inflight portal to sell snacks, take co-branded credit card applications, and track the progress of your flight? I could see them offering certain marketing materials for free, regardless of payment for connectivity. But what budget exists to create a portal is still unknown. Maybe Barclays will support the cause and fund some development for this. My only hope is they don’t have the same team that created their current mobile app, as it’s still riddled with bugs that haven’t been resolved.</p>
+          <figure class="deal-cover portal-mockup">
+            <img src="../images/blog/frontier-inflight-portal-mockup.webp" alt="Phone showing a mock Frontier portal with a Denver-to-Las Vegas flight map, credit card offer, and onboard snacks" width="1080" height="1920" class="blog-article-photo" loading="lazy" decoding="async">
+            <figcaption>a mockup of what an inflight connectivity portal could look like for Frontier</figcaption>
+          </figure>
+        </div>
         <p>Only time will tell what Starlink means for the Frontier experience, but what we do know is that it’s coming, and it’s going to (whether for a few bucks or not) make flying Frontier a little less uncomfortable.</p>
         <footer class="blog-article-footer">
           <p>This work is free, and sharing it or chipping in helps me keep this website and blog up to date. Consider <a href="https://buymeacoffee.com/gowildguru">buying me a coffee</a> or sharing this post on your social media channels.</p>
