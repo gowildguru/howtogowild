@@ -3133,7 +3133,7 @@ async function updateWeather(airport) {
 /* =====================================================
    STAGE 3 \u2014 GOWILD BOOKING CALENDAR
    ===================================================== */
-// Published peak travel dates, verified 2026-11-26.
+// Published peak travel dates, verified 2026-12-14. Christmas Day is regular in every published year.
 // Source: https://www.flyfrontier.com/deals/gowild-pass
 const goWildPeakTravelDates = {
   "2026": {
@@ -3151,7 +3151,6 @@ const goWildPeakTravelDates = {
       22,
       23,
       24,
-      25,
       26,
       27,
       28,

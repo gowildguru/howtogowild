@@ -29,8 +29,8 @@ test('domestic day-before window and international ten-day window have distinct 
   assert.equal(state('2026-11-30','2026-12-01').international,false);
 });
 test('published peak dates include the expanded 2026–2028 calendar and Christmas exceptions',()=>{
-  for(const key of ['2026-11-30','2026-12-25','2027-05-31','2027-07-04','2027-11-29','2028-02-21','2028-07-09','2028-08-31','2028-12-31'])assert.equal(context.bookingPeakTravelDay(date(key)),true,key);
-  for(const key of ['2027-12-25','2028-12-25','2027-06-15','2028-02-29'])assert.equal(context.bookingPeakTravelDay(date(key)),false,key);
+  for(const key of ['2026-11-30','2027-05-31','2027-07-04','2027-11-29','2028-02-21','2028-07-09','2028-08-31','2028-12-31'])assert.equal(context.bookingPeakTravelDay(date(key)),true,key);
+  for(const key of ['2026-12-25','2027-12-25','2028-12-25','2027-06-15','2028-02-29'])assert.equal(context.bookingPeakTravelDay(date(key)),false,key);
   assert.equal(context.bookingKnown(date('2028-12-31')),true);
   assert.equal(context.bookingKnown(date('2029-01-01')),false);
 });
