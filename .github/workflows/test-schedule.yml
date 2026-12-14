@@ -3,6 +3,11 @@ name: Test calendar and schedule behavior
 on:
   pull_request:
     paths:
+      - frontier-comparisons.js
+      - frontier-comparisons.css
+      - frontier-comparisons-data.mjs
+      - frontier-comparisons-airports.mjs
+      - tests/frontier-comparisons.test.mjs
       - tools-page.js
       - tools-page.css
       - tests/tools-hub.test.mjs
@@ -23,6 +28,11 @@ on:
   push:
     branches: [main]
     paths:
+      - frontier-comparisons.js
+      - frontier-comparisons.css
+      - frontier-comparisons-data.mjs
+      - frontier-comparisons-airports.mjs
+      - tests/frontier-comparisons.test.mjs
       - tools-page.js
       - tools-page.css
       - tests/tools-hub.test.mjs
@@ -52,6 +62,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node --check frontier-comparisons.js
+      - run: node --check frontier-comparisons-data.mjs
+      - run: node --check frontier-comparisons-airports.mjs
       - run: node --check tools-page.js
       - run: node --check hero-experience.js
       - run: node --check dashboard.js

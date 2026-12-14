@@ -1,0 +1,75 @@
+/* Uses the site's existing Montserrat type, green/mint theme and glass surfaces. */
+.comparisons-main{width:min(calc(100% - 40px),1120px);margin:0 auto;padding:40px 0 64px}
+.comparisons-heading{text-align:center;margin:0 auto 36px;max-width:800px}
+.comparisons-eyebrow{color:var(--site-mint);font-size:.875rem;font-weight:700;letter-spacing:.1em;margin:0 0 12px}
+.comparisons-heading h1{margin:0 0 16px;color:#fff;font-size:clamp(2rem,5vw,3.25rem);line-height:1.15;letter-spacing:-.035em}
+.comparisons-heading>p:last-child{font-size:1rem;color:var(--site-muted);margin:0}
+.compare-panel{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:center;gap:20px;padding:32px}
+.airline-card{display:flex;align-items:center;gap:24px;min-width:0}
+.airline-tail{width:116px;height:88px;object-fit:contain;flex:0 0 auto}
+.airline-label,.airline-picker>label{display:block;color:var(--site-mint);font-size:.875rem;font-weight:700;letter-spacing:.075em;margin:0 0 8px}
+.airline-card h2{font-size:1.8rem;letter-spacing:-.025em;line-height:1.2;color:#fff;margin:0 0 8px}
+.airline-description{margin:0;color:var(--site-muted);font-size:.875rem;line-height:1.5}
+.compare-versus{color:var(--site-mint);text-align:center;font-size:1.2rem;font-weight:600}
+.airline-picker{flex:1;min-width:0}
+.comparison-select-wrap{position:relative;margin-bottom:8px}
+.comparison-select-wrap:after{content:"";position:absolute;right:18px;top:44%;width:8px;height:8px;border-right:2px solid var(--site-mint);border-bottom:2px solid var(--site-mint);transform:rotate(45deg);pointer-events:none}
+#comparison-airline{appearance:none;-webkit-appearance:none;font:700 1.5rem/1.3 "Montserrat",sans-serif;letter-spacing:-.02em;color:#fff;border:1px solid #c5edd56b;border-radius:12px;background:#0d2118a6;width:100%;padding:12px 42px 12px 14px;cursor:pointer;min-height:52px}
+#comparison-airline option{background:#182b22;color:#fff}
+.comparison-dates{font-size:.875rem;color:var(--site-muted);line-height:1.7;margin:20px 0 34px;max-width:940px}
+.comparison-toolbar{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 20px}
+.comparison-toolbar h2{margin:0 0 5px;font-size:1.5rem;line-height:1.3;color:#fff;letter-spacing:-.025em}
+#comparison-summary{font-size:.875rem;color:var(--site-muted);margin:0}
+.comparisons-main a{color:var(--site-mint);text-underline-offset:4px}
+.comparison-toolbar>a{font-size:.875rem;white-space:nowrap}
+.comparison-scroll{overflow:auto;border:1px solid var(--site-border);border-radius:20px;background:#07130d52;box-shadow:var(--site-shadow)}
+.comparison-table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left;font-size:1rem;line-height:1.6;margin:0;color:var(--site-text)}
+.feature-col{width:21%}.airline-col{width:25%}.result-col{width:29%}
+.comparison-table th,.comparison-table td{padding:20px;vertical-align:top;border:0;border-bottom:1px solid #c5edd51f;overflow-wrap:break-word}
+.comparison-table thead th{background:#20382c;color:var(--site-mint);font-size:.875rem;font-weight:700;vertical-align:middle}
+.comparison-table tbody th[scope=row]{font-size:.9375rem;font-weight:600;color:#fff}
+.comparison-table td:nth-child(2){background:#c5edd504}
+.comparison-table .comparison-group th{background:#c5edd50e;color:var(--site-mint);font-size:.875rem;font-weight:700;letter-spacing:.04em;padding:15px 20px}
+.comparison-table tr:last-child>*{border-bottom:0}
+.result-badge{display:inline-flex;align-items:center;gap:7px;border:1px solid #c5edd54d;border-radius:999px;padding:4px 11px;background:#c5edd516;color:#d9f9e4;font-size:.875rem;font-weight:700;line-height:1.5}
+.result-badge[data-result=depends]{color:#f3e3bd;background:#ead18b0d;border-color:#ead18b40}
+.result-badge[data-result=tie]{background:#ffffff0a;color:#e0eae4}
+.result-reason{display:block;color:var(--site-muted);font-size:.875rem;margin:9px 0 0;line-height:1.6}
+.comparison-method{margin:28px 0 18px;padding:26px 28px}
+.comparison-method h2{font-size:1.25rem;color:#fff;margin:0 0 12px}
+.comparison-method p,.comparison-context p,.comparison-context li{font-size:.9375rem;color:var(--site-muted);line-height:1.8}
+.comparison-method p:last-child{margin-bottom:0}
+.comparison-context{padding:22px 28px;margin:16px 0}
+.comparison-context summary{cursor:pointer;color:#fff;font-size:1rem;font-weight:700;min-height:24px}
+.comparison-context[open] summary{margin-bottom:18px}
+.comparison-context ul{padding-left:22px}
+.elite-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:22px 0}
+.elite-grid article{border-top:1px solid var(--site-border);padding-top:18px}
+.elite-grid h3{font-size:1.1rem;color:var(--site-mint);margin:0 0 5px}
+.elite-grid .elite-points{font-size:.875rem;font-weight:700;color:#fff;margin:0 0 10px}
+.elite-grid p:last-child{margin:0}
+.comparison-attribution{font-size:.875rem;color:var(--site-muted);line-height:1.8;margin:26px 0 0}
+.comparisons-page :is(select,summary,a,.comparison-scroll):focus-visible{outline:3px solid var(--site-mint);outline-offset:4px}
+.comparison-sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* Preserve both airline columns on narrow screens; the full table scrolls in its own region. */
+@media(max-width:900px){.compare-panel{gap:12px;padding:26px}.airline-card{gap:16px}.airline-tail{width:80px;height:72px}.airline-card h2{font-size:1.5rem}#comparison-airline{font-size:1.25rem}.comparison-table th,.comparison-table td{padding:17px 15px}.comparison-toolbar{align-items:flex-start}.comparison-toolbar>a{white-space:normal;max-width:170px}.elite-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.comparisons-main{width:calc(100% - 28px);padding-top:28px}.comparisons-heading{margin-bottom:26px}.comparisons-eyebrow{font-size:.8125rem;letter-spacing:.06em}.compare-panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative;gap:22px;padding:22px 16px}.compare-versus{position:absolute;left:calc(50% - 12px);top:50px;font-size:1rem}.airline-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.airline-tail{width:86px;height:64px}.airline-label,.airline-picker>label{font-size:.8125rem;letter-spacing:.025em}.airline-card h2{font-size:1.4rem;min-height:49px;display:flex;align-items:center;margin:0 0 8px}.airline-picker{width:100%}#comparison-airline{font-size:1.125rem;padding-left:10px;padding-right:30px;min-height:49px}.comparison-select-wrap:after{right:12px}.airline-description{font-size:.875rem;min-height:42px}.comparison-dates{margin-bottom:26px}.comparison-toolbar{flex-direction:column;gap:12px}.comparison-toolbar>a{max-width:none}.comparison-table{min-width:0}.comparison-method,.comparison-context{padding:22px 20px}.elite-grid{gap:18px}.comparison-scroll{border-radius:16px}}
+@media(prefers-reduced-motion:reduce){.comparisons-page{scroll-behavior:auto}}
+@media print{.site-nav-shell,.site-footer{display:none}.comparisons-page{background:#fff;color:#111}.comparisons-main{width:100%;padding:0}.comparisons-main *{color:#111!important;background:transparent!important}.comparison-scroll{overflow:visible}.comparison-table{min-width:0;font-size:10pt}.comparison-table th,.comparison-table td{padding:8px}.comparison-context{display:none}.comparison-toolbar>a{display:none}}
+
+/* Keep both airlines side by side on phones, with each result below its pair. */
+@media(max-width:650px){
+.comparison-table,.comparison-table tbody{display:block;width:100%}
+.comparison-table colgroup{display:none}
+.comparison-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.comparison-table tr[data-comparison-row]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--site-border)}
+.comparison-table tr[data-comparison-row]>th{grid-column:1/-1;padding:16px 16px 8px;border-bottom:0;font-size:1rem;background:#c5edd505}
+.comparison-table tr[data-comparison-row]>td{padding:12px 16px 16px;border-bottom:0}
+.comparison-table tr[data-comparison-row]>td:nth-child(2){border-right:1px solid #c5edd51f}
+.comparison-table td[data-airline]:before{content:attr(data-airline);display:block;color:var(--site-mint);font-size:.875rem;font-weight:700;margin-bottom:8px}
+.comparison-table tr[data-comparison-row]>td:last-child{grid-column:1/-1;background:#c5edd508;padding-top:12px}
+.comparison-table .comparison-group{display:block}
+.comparison-table .comparison-group th{display:block;padding:16px;font-size:.9375rem}
+.comparison-table tbody tr:last-child{border-bottom:0}
+.result-reason{margin-top:8px}
+}

@@ -1326,6 +1326,9 @@ function showAirport(
   airport
 ) {
   dashboardSelectedAirport = airport.code;
+  // Share the airport actually shown, including automatic detection, with comparison pages.
+  // Keep the existing manual preference separate so detection does not pin a default.
+  try { localStorage.setItem('howtogowild-current-airport', airport.code); } catch {}
   if (airportManualSelection) {
     try { localStorage.setItem('howtogowild-airport', airport.code); } catch {}
   }
