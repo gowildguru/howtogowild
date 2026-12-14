@@ -187,6 +187,7 @@
 
     /* More! hosts individual answers, including entries added later. */
     urls.add(new URL("more.html", siteRoot).href);
+    urls.add(new URL("frontier-comparisons.html", siteRoot).href);
 
     /*
      * Always include homepage.
