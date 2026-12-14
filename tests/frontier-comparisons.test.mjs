@@ -47,3 +47,36 @@ test('source update and future rules are distinguished, and the selector has a n
   assert.ok(html.includes('aria-live="polite"'));
   assert.ok(html.includes('<noscript>'));
 });
+
+const { airportCompetitors, readDashboardAirport, resolveComparison, normalizeAirport } = await import('../frontier-comparisons-airports.mjs');
+const supported = Object.keys(comparisons);
+test('airport defaults match STL, DEN, IAH and MIA and normalize saved codes', () => {
+  for (const [airport, airline] of Object.entries({STL:'southwest',DEN:'united',IAH:'united',MIA:'american'})) {
+    assert.equal(resolveComparison(null,airport,supported).airline,airline);
+    assert.equal(resolveComparison(null,airport.toLowerCase(),supported).reason,'airport');
+  }
+  assert.equal(normalizeAirport(' den '),'DEN');
+  assert.equal(normalizeAirport({code:'DEN'}),'');
+  assert.equal(normalizeAirport('not-an-airport'),'');
+});
+test('manual dashboard choices beat detected airports, and detection remains available', () => {
+  const storage = values => ({getItem:key=>values[key] ?? null});
+  assert.equal(readDashboardAirport(storage({'howtogowild-airport':'STL','howtogowild-current-airport':'DEN'})),'STL');
+  assert.equal(readDashboardAirport(storage({'howtogowild-current-airport':'IAH'})),'IAH');
+  assert.equal(readDashboardAirport(storage({'howtogowild-airport':'invalid','howtogowild-current-airport':'MIA'})),'MIA');
+  assert.equal(readDashboardAirport({getItem(){throw Error('blocked')}}),'');
+});
+test('shared links and dropdown selections override airport defaults; unknown data stays honest', () => {
+  assert.equal(resolveComparison('breeze','DEN',supported).airline,'breeze');
+  assert.equal(resolveComparison('breeze','DEN',supported).reason,'explicit');
+  assert.equal(resolveComparison('bad-link','DEN',supported).airline,'united');
+  assert.equal(resolveComparison(null,'SEA',supported).reason,'unsupported');
+  assert.equal(resolveComparison(null,'ZZZ',supported).reason,'unmapped');
+  assert.equal(resolveComparison(null,'',supported).reason,'no-airport');
+  assert.equal(resolveComparison('__proto__','__proto__',supported).reason,'no-airport');
+  for (const entry of Object.values(airportCompetitors)) {
+    assert.ok(entry.source.startsWith('https://'));
+    assert.ok(entry.period);
+    assert.ok(entry.metric);
+  }
+});

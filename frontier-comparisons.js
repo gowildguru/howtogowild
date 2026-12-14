@@ -1,4 +1,5 @@
 import { comparisons } from './frontier-comparisons-data.mjs';
+import { AIRPORT_KEYS, readDashboardAirport, resolveComparison } from './frontier-comparisons-airports.mjs';
 
 const picker = document.getElementById('comparison-airline');
 const body = document.getElementById('comparison-rows');
@@ -54,15 +55,58 @@ function render(key) {
   summary.textContent = `${count} comparisons · Fare benefits, elite status, cards and service, where covered by the source`;
 }
 
-const initial = new URL(location.href).searchParams.get('airline');
-render(Object.hasOwn(comparisons, initial) ? initial : 'american');
+const supportedAirlines = Object.keys(comparisons);
+let manualChoice = false;
+function dashboardAirport() {
+  try { return readDashboardAirport(window.localStorage); } catch { return ''; }
+}
+function updateAirportNote(selection) {
+  const note = document.getElementById('comparison-airport-note');
+  const {reason, airport, entry} = selection;
+  note.replaceChildren();
+  if (manualChoice || reason === 'explicit') {
+    note.textContent = `Showing your selected airline.${airport ? ` Your dashboard airport is ${airport}.` : ''} You can change the comparison anytime.`;
+  } else if (reason === 'airport') {
+    note.append(document.createTextNode(`${comparisons[selection.airline].name} selected for your dashboard airport, ${airport}: the largest carrier in our airport snapshot. `));
+    const source = element('a', `View ${entry.period} source`);
+    source.href = entry.source;
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    note.append(source);
+  } else if (reason === 'unsupported') {
+    const names = {alaska: 'Alaska', hawaiian: 'Hawaiian'};
+    note.textContent = `Your dashboard airport is ${airport}. Its leading airline in our snapshot, ${names[entry.airline] || entry.airline}, does not have a comparison yet. Showing American as a starting point; choose any available airline.`;
+  } else if (reason === 'unmapped') {
+    note.textContent = `Your dashboard airport is ${airport}. We haven’t set a leading-airline default for this airport yet. Showing American as a starting point; choose any available airline.`;
+  } else {
+    note.append(document.createTextNode('Choose an airline, or '));
+    const link = element('a', 'set your airport on the dashboard');
+    link.href = 'tools.html#bookingCalendarCard';
+    note.append(link, document.createTextNode(' to load a local comparison.'));
+  }
+}
+function initializeSelection() {
+  const requested = new URL(location.href).searchParams.get('airline');
+  const selection = resolveComparison(requested, dashboardAirport(), supportedAirlines);
+  render(selection.airline);
+  updateAirportNote(selection);
+}
+initializeSelection();
 picker.addEventListener('change', () => {
+  manualChoice = true;
   render(picker.value);
+  updateAirportNote(resolveComparison(picker.value, dashboardAirport(), supportedAirlines));
   const url = new URL(location.href);
   url.searchParams.set('airline', picker.value);
   history.replaceState(null, '', url);
 });
 window.addEventListener('popstate', () => {
-  const key = new URL(location.href).searchParams.get('airline');
-  render(Object.hasOwn(comparisons, key) ? key : 'american');
+  manualChoice = false;
+  initializeSelection();
+});
+window.addEventListener('storage', event => {
+  if (!manualChoice && (!event.key || AIRPORT_KEYS.includes(event.key))) initializeSelection();
+});
+window.addEventListener('pageshow', event => {
+  if (event.persisted && !manualChoice) initializeSelection();
 });

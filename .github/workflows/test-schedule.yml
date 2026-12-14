@@ -6,6 +6,7 @@ on:
       - frontier-comparisons.js
       - frontier-comparisons.css
       - frontier-comparisons-data.mjs
+      - frontier-comparisons-airports.mjs
       - tests/frontier-comparisons.test.mjs
       - tools-page.js
       - tools-page.css
@@ -30,6 +31,7 @@ on:
       - frontier-comparisons.js
       - frontier-comparisons.css
       - frontier-comparisons-data.mjs
+      - frontier-comparisons-airports.mjs
       - tests/frontier-comparisons.test.mjs
       - tools-page.js
       - tools-page.css
@@ -62,6 +64,7 @@ jobs:
           node-version: 22
       - run: node --check frontier-comparisons.js
       - run: node --check frontier-comparisons-data.mjs
+      - run: node --check frontier-comparisons-airports.mjs
       - run: node --check tools-page.js
       - run: node --check hero-experience.js
       - run: node --check dashboard.js

@@ -35,3 +35,19 @@ test('a remembered manual airport is restored before location detection',async()
  await context.initializeDashboard();
  assert.deepEqual(shown,['LAX']);assert.equal(vm.runInContext('airportManualSelection',context),true);
 });
+
+test('detected airports are shared without turning them into a pinned manual preference',()=>{
+ const saved=new Map(),node={};
+ const context=vm.createContext({localStorage:{setItem:(key,value)=>saved.set(key,value)},
+  document:{getElementById:()=>node,querySelector:()=>null},possibleConnections:()=>new Set(),
+  updateCityPhoto(){},setBookingAirport(){},selectSecurityAirport(){},loadDepartureBoard(){},console});
+ const start=source.indexOf('function showAirport('),end=source.indexOf('function airportByCode(',start);
+ vm.runInContext('let dashboardSelectedAirport="",airportManualSelection=false;'+source.slice(start,end),context);
+ context.showAirport({code:'DEN',city:'Denver',name:'Denver',score:99,routes:52});
+ assert.equal(saved.get('howtogowild-current-airport'),'DEN');
+ assert.equal(saved.has('howtogowild-airport'),false);
+ vm.runInContext('airportManualSelection=true',context);
+ context.showAirport({code:'STL',city:'St Louis',name:'STL',score:50,routes:7});
+ assert.equal(saved.get('howtogowild-current-airport'),'STL');
+ assert.equal(saved.get('howtogowild-airport'),'STL');
+});
