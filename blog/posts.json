@@ -1,5 +1,16 @@
 [
   {
+    "title": "I Flew 25 Airlines in 2026. Here’s How They Ranked.",
+    "date": "2026-12-31",
+    "publishAt": "2026-12-31T07:00:00Z",
+    "url": "blog/2026-airline-rankings.html",
+    "excerpt": "124 flights, 25 airlines, and my personal countdown from worst to best—with scores for timeliness, service, comfort, and overall experience.",
+    "category": "Airline Reviews",
+    "published": true,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/HL7615_-_Korean_Air_Lines_-_Airbus_A380-861_-_ICN_%2817144529498%29.jpg/1280px-HL7615_-_Korean_Air_Lines_-_Airbus_A380-861_-_ICN_%2817144529498%29.jpg",
+    "imageAlt": "A Korean Air Airbus A380 taxiing at Incheon Airport"
+  },
+  {
     "title": "Will Frontier charge for Starlink Wi-Fi?",
     "date": "2026-12-19",
     "url": "blog/frontier-starlink.html",

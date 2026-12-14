@@ -1,0 +1,56 @@
+.airline-countdown .airline-hero { margin: 0; }
+.airline-countdown .airline-hero img { display: block; margin-bottom: .65rem; }
+.airline-countdown .airline-hero figcaption { color: rgba(255,255,255,.86); font-size: .85rem; line-height: 1.6; }
+.airline-countdown .airline-hero a, .airline-countdown .airline-sources a { color: inherit; text-decoration: underline; }
+.airline-countdown .airline-table-wrap { margin: 2rem 0 1.25rem; }
+.airline-countdown .airline-table { width: 100%; border-collapse: collapse; color: #fff; font-size: 1rem; line-height: 1.55; }
+.airline-countdown .airline-table caption { text-align: left; padding: 0 0 1.25rem; color: rgba(255,255,255,.88); font-size: .9rem; }
+.airline-countdown .rank-column { width: 10%; }
+.airline-countdown .score-column { width: 14%; }
+.airline-countdown .action-column { width: 25%; }
+.airline-countdown .airline-table th, .airline-countdown .airline-table td { padding: 1.1rem .65rem; vertical-align: middle; }
+.airline-countdown .airline-table thead { background: rgba(255,255,255,.08); }
+.airline-countdown .airline-table thead th { text-align: left; font-size: .9rem; border-bottom: 1px solid rgba(255,255,255,.35); }
+.airline-countdown .airline-table thead th:first-child { white-space: nowrap; }
+.airline-countdown .airline-summary { border-top: 1px solid rgba(255,255,255,.24); }
+.airline-countdown .airline-table th[scope="row"] { text-align: left; font-weight: 600; }
+.airline-countdown .airline-rank, .airline-countdown .airline-score { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.airline-countdown .airline-rank { color: rgba(255,255,255,.85); }
+.airline-countdown .airline-score, .airline-countdown .airline-score-heading { text-align: right !important; }
+.airline-countdown .airline-score { font-size: 1.2rem; font-weight: 700; }
+.airline-countdown .airline-score span { font-size: .85rem; font-weight: 400; }
+.airline-countdown .airline-brand { display: flex; align-items: center; gap: .85rem; }
+.airline-countdown .airline-logo { display: flex; align-items: center; justify-content: center; flex: 0 0 100px; min-height: 48px; padding: 6px; background: #fff; border-radius: 6px; }
+.airline-countdown .airline-logo img { display: block; width: 88px; height: 36px; object-fit: contain; }
+.airline-countdown .airline-wordmark { overflow: hidden; }
+.airline-countdown .airline-wordmark img { object-fit: cover; }
+.airline-countdown .airline-flights { display: block; margin-top: .2rem; color: rgba(255,255,255,.8); font-size: .85rem; font-weight: 400; }
+.airline-countdown .airline-toggle { width: 100%; min-height: 44px; padding: .6rem .4rem; background: transparent; border: 0; border-radius: 4px; color: #fff; font: inherit; font-size: .9rem; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; }
+.airline-countdown .airline-toggle:hover { background: rgba(255,255,255,.08); }
+.airline-countdown .airline-toggle:focus-visible, .airline-countdown a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.airline-countdown [hidden] { display: none !important; }
+.airline-countdown .airline-review td { padding: .5rem 1rem 1.5rem; background: rgba(20,40,28,.18); }
+.airline-countdown .airline-breakdown { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem; margin: .5rem 0 1rem; }
+.airline-countdown .airline-breakdown dt { color: rgba(255,255,255,.85); font-size: .85rem; }
+.airline-countdown .airline-breakdown dd { margin: .25rem 0 0; font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.airline-countdown .airline-review p { margin-bottom: 1rem; }
+.airline-countdown .airline-review p:last-child { margin-bottom: 0; }
+.airline-countdown .airline-sources { color: rgba(255,255,255,.85); font-size: .85rem; }
+.airline-countdown .airline-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media(max-width: 650px) {
+  .airline-countdown .blog-article-content { padding-inline: 0; }
+  .airline-countdown .airline-brand { flex-direction: column; align-items: flex-start; gap: .5rem; }
+  .airline-countdown .airline-logo { flex-basis: auto; width: 88px; min-height: 40px; padding: 4px; }
+  .airline-countdown .airline-logo img { width: 80px; height: 32px; }
+  .airline-countdown .airline-table th, .airline-countdown .airline-table td { padding: .85rem .35rem; }
+  .airline-countdown .rank-column { width: 12%; }
+  .airline-countdown .score-column { width: 19%; }
+  .airline-countdown .action-column { width: 29%; }
+  .airline-countdown .airline-toggle { font-size: .9rem; overflow-wrap: normal; }
+  .airline-countdown .airline-review td { padding: .75rem .5rem 1.25rem; }
+  .airline-countdown .airline-breakdown { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media print {
+  .airline-countdown .airline-review[hidden] { display: table-row !important; }
+  .airline-countdown .airline-action { display: none; }
+}

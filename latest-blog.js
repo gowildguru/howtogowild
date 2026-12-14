@@ -133,8 +133,11 @@
       if (!response.ok) throw new Error('Post list unavailable');
       const data = await response.json();
       if (!Array.isArray(data)) throw new Error('Expected a post list');
-      const publicationCutoff = new Date().toISOString().slice(0, 10);
+      const publicationNow = Date.now();
+      const publicationCutoff = new Date(publicationNow).toISOString().slice(0, 10);
       const sortedPosts = data.filter(post => post && post.published !== false &&
+        (post.publishAt == null || (typeof post.publishAt === 'string' &&
+          Number.isFinite(Date.parse(post.publishAt)) && Date.parse(post.publishAt) <= publicationNow)) &&
         typeof post.title === 'string' && post.title.trim() &&
         validDate(post.date) && post.date <= publicationCutoff && safeUrl(post.url))
         .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));

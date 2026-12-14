@@ -457,11 +457,14 @@
     }
 
     // Use the same publication cutoff as the existing blog listing.
-    const cutoff = new Date().toISOString().slice(0, 10);
+    const publicationNow = Date.now();
+    const cutoff = new Date(publicationNow).toISOString().slice(0, 10);
     const seen = new Set();
     const publishedPosts = [];
     for (const post of posts) {
       if (!post || post.published === false ||
+          (post.publishAt != null && (typeof post.publishAt !== "string" ||
+            !Number.isFinite(Date.parse(post.publishAt)) || Date.parse(post.publishAt) > publicationNow)) ||
           typeof post.title !== "string" || !post.title.trim() ||
           typeof post.url !== "string" || !post.url.trim() ||
           typeof post.date !== "string" ||
