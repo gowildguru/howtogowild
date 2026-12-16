@@ -2819,7 +2819,7 @@ function initializeBuyTravelMiles(root) {
   const milesPerBlock = 1000;
   const purchaseLimit = 50000;
   const centsPerBlock = 2500;
-  const taxRecoveryRate = 0.0375;
+  const taxRecoveryRate = 0.075;
   const quantities = Array.from({ length: purchaseLimit / milesPerBlock }, (_, index) => (index + 1) * milesPerBlock);
 
   for (const quantity of quantities) {
