@@ -1,0 +1,20 @@
+.blog-poll{background:#c5edd5;color:#26332b;border:1px solid rgba(53,77,61,.19);border-radius:20px;padding:clamp(18px,4vw,30px);margin:30px 0 32px;text-align:left}
+.blog-poll h2{margin:0 0 18px;color:#354d3d;font-size:clamp(1.2rem,3vw,1.55rem);line-height:1.35;font-weight:800;text-align:left}
+.blog-poll fieldset{border:0;padding:0;margin:0 0 18px;display:grid;gap:8px;min-width:0}
+.blog-poll fieldset label{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.78);border:1px solid rgba(53,77,61,.22);border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:600;line-height:1.45}
+.blog-poll fieldset label:has(input:checked){background:#fff;border-color:#354d3d;box-shadow:0 0 0 1px #354d3d}
+.blog-poll input{accent-color:#354d3d;margin:0;flex:0 0 auto;width:18px;height:18px}
+.blog-poll .blog-poll-button{appearance:none;border:1px solid #354d3d;background:#354d3d;color:white;border-radius:999px;font:inherit;font-weight:700;padding:10px 24px;cursor:pointer;line-height:1.4}
+.blog-poll .blog-poll-button:hover{background:#293e31}
+.blog-poll .blog-poll-button:disabled{opacity:.6;cursor:wait}
+.blog-poll .blog-poll-button:focus-visible,.blog-poll input:focus-visible{outline:3px solid #354d3d;outline-offset:3px}
+.blog-article-content .blog-poll .blog-poll-status{font-size:.86rem;color:#354d3d;margin:12px 0;line-height:1.5}
+.blog-poll .blog-poll-status:empty{display:none}
+.blog-poll .blog-poll-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.blog-poll-results{display:grid;gap:16px;margin:18px 0}
+.blog-poll-result-label{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;font-size:.95rem;font-weight:600;line-height:1.45}
+.blog-poll-result-label strong{white-space:nowrap;color:#354d3d}
+.blog-poll-track{height:12px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.8);margin-top:6px}
+.blog-poll-fill{height:100%;background:#354d3d;border-radius:999px}
+.blog-poll .blog-poll-refresh{background:transparent;color:#354d3d;font-size:.85rem}
+.blog-poll .blog-poll-refresh:hover{background:rgba(255,255,255,.6)}

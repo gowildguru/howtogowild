@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS poll_options (poll_id TEXT NOT NULL, option_id TEXT NOT NULL, label TEXT NOT NULL, position INTEGER NOT NULL, votes INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (poll_id, option_id));
+CREATE TABLE IF NOT EXISTS poll_votes (poll_id TEXT NOT NULL, voter_id TEXT NOT NULL, option_id TEXT NOT NULL, PRIMARY KEY (poll_id, voter_id), FOREIGN KEY (poll_id, option_id) REFERENCES poll_options(poll_id, option_id));
+CREATE TRIGGER IF NOT EXISTS poll_vote_increment AFTER INSERT ON poll_votes BEGIN UPDATE poll_options SET votes = votes + 1 WHERE poll_id = NEW.poll_id AND option_id = NEW.option_id; END;
+INSERT OR IGNORE INTO poll_options (poll_id,option_id,label,position) VALUES ('frontier-cutwater-2026-12','lemon','Cutwater Lemon Drop Martini',1),('frontier-cutwater-2026-12','lime','Cutwater Lime Margarita',2),('frontier-cutwater-2026-12','cider','Angry Orchard Hard Cider',3);
