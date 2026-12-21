@@ -1,0 +1,5306 @@
+{
+  "date": "2026-12-23",
+  "daysAhead": 2,
+  "generatedAt": "2026-12-21T15:59:11.344Z",
+  "routeLookups": 680,
+  "flightCount": 729,
+  "incompleteAirports": [
+    "BUR",
+    "BWI",
+    "CLE",
+    "CMH",
+    "CTG",
+    "CUN",
+    "CVG",
+    "DEN",
+    "FSD",
+    "ISP",
+    "LAS",
+    "LIT",
+    "MCO",
+    "MDW",
+    "MIA",
+    "MKE",
+    "MSN",
+    "MYR",
+    "PDX",
+    "PHL",
+    "PHX",
+    "PUJ",
+    "SFO",
+    "SJO",
+    "SJU",
+    "STI",
+    "TPA",
+    "XNA"
+  ],
+  "airports": {
+    "ATL": [
+      {
+        "destination": "BOS",
+        "departureTime": "05:01 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3512"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "05:01 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1449"
+      },
+      {
+        "destination": "BWI",
+        "departureTime": "05:17 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2510"
+      },
+      {
+        "destination": "TPA",
+        "departureTime": "05:35 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1854"
+      },
+      {
+        "destination": "LGA",
+        "departureTime": "06:16 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3454"
+      },
+      {
+        "destination": "FLL",
+        "departureTime": "06:41 AM",
+        "arrivalTime": null,
+        "duration": "2 hrs 3 min",
+        "flightNumber": "2172"
+      },
+      {
+        "destination": "IAH",
+        "departureTime": "06:41 AM",
+        "arrivalTime": null,
+        "duration": "2 hrs 27 min",
+        "flightNumber": "4105"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "07:05 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4891"
+      },
+      {
+        "destination": "DTW",
+        "departureTime": "07:13 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2898"
+      },
+      {
+        "destination": "AUS",
+        "departureTime": "07:15 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4211"
+      },
+      {
+        "destination": "CUN",
+        "departureTime": "07:15 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "153"
+      },
+      {
+        "destination": "MSY",
+        "departureTime": "08:19 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1371"
+      },
+      {
+        "destination": "EWR",
+        "departureTime": "08:21 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2282"
+      },
+      {
+        "destination": "IAH",
+        "departureTime": "08:41 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1403"
+      },
+      {
+        "destination": "CLE",
+        "departureTime": "08:45 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2410"
+      },
+      {
+        "destination": "GUA",
+        "departureTime": "09:02 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "41"
+      },
+      {
+        "destination": "MIA",
+        "departureTime": "09:34 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3442"
+      },
+      {
+        "destination": "STL",
+        "departureTime": "09:57 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4473"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "10:05 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2082"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "10:07 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1242"
+      },
+      {
+        "destination": "SAL",
+        "departureTime": "10:15 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "219"
+      },
+      {
+        "destination": "FLL",
+        "departureTime": "10:20 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2718"
+      },
+      {
+        "destination": "ORD",
+        "departureTime": "10:37 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1441"
+      },
+      {
+        "destination": "MBJ",
+        "departureTime": "10:41 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "125"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "10:53 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2298"
+      },
+      {
+        "destination": "SJO",
+        "departureTime": "11:14 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "215"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "11:26 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2495"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "12:07 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3976"
+      },
+      {
+        "destination": "LAX",
+        "departureTime": "12:13 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4315"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "12:16 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3293"
+      },
+      {
+        "destination": "TPA",
+        "departureTime": "12:37 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3054"
+      },
+      {
+        "destination": "RDU",
+        "departureTime": "01:19 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4472"
+      },
+      {
+        "destination": "IAD",
+        "departureTime": "01:25 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4410"
+      },
+      {
+        "destination": "FLL",
+        "departureTime": "01:33 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3014"
+      },
+      {
+        "destination": "BUF",
+        "departureTime": "02:00 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1408"
+      },
+      {
+        "destination": "MIA",
+        "departureTime": "02:47 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2272"
+      },
+      {
+        "destination": "MSP",
+        "departureTime": "04:05 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2165"
+      },
+      {
+        "destination": "BWI",
+        "departureTime": "04:32 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4428"
+      },
+      {
+        "destination": "ORF",
+        "departureTime": "04:41 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3072"
+      },
+      {
+        "destination": "LAX",
+        "departureTime": "04:52 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3215"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "05:11 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3097"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "05:33 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2050"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "05:53 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2552"
+      },
+      {
+        "destination": "MIA",
+        "departureTime": "06:12 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2484"
+      },
+      {
+        "destination": "JAX",
+        "departureTime": "06:37 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1550"
+      },
+      {
+        "destination": "LGA",
+        "departureTime": "06:42 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3458"
+      },
+      {
+        "destination": "CVG",
+        "departureTime": "06:53 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4771"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "07:06 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2300"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "07:20 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1269"
+      },
+      {
+        "destination": "DTW",
+        "departureTime": "07:24 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1532"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "07:26 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3599"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "07:33 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4026"
+      },
+      {
+        "destination": "FLL",
+        "departureTime": "08:13 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2174"
+      },
+      {
+        "destination": "SFO",
+        "departureTime": "08:23 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1447"
+      },
+      {
+        "destination": "BWI",
+        "departureTime": "08:38 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4712"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "08:40 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3923"
+      },
+      {
+        "destination": "TPA",
+        "departureTime": "09:06 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2724"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "09:20 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1102"
+      },
+      {
+        "destination": "ORD",
+        "departureTime": "09:32 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3397"
+      },
+      {
+        "destination": "EWR",
+        "departureTime": "10:04 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4602"
+      },
+      {
+        "destination": "RDU",
+        "departureTime": "10:36 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1670"
+      },
+      {
+        "destination": "CLE",
+        "departureTime": "10:42 PM",
+        "arrivalTime": null,
+        "duration": "1 hrs 57 min",
+        "flightNumber": "4036"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "10:42 PM",
+        "arrivalTime": null,
+        "duration": "1 hrs 31 min",
+        "flightNumber": "3508"
+      },
+      {
+        "destination": "IAD",
+        "departureTime": "10:59 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4708"
+      },
+      {
+        "destination": "IAH",
+        "departureTime": "10:59 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4075"
+      },
+      {
+        "destination": "MDW",
+        "departureTime": "10:59 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2291"
+      }
+    ],
+    "AUS": [
+      {
+        "destination": "ATL",
+        "departureTime": "09:45 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4702"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "07:44 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1859"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "08:23 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4683"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "08:59 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4524"
+      }
+    ],
+    "BDL": [
+      {
+        "destination": "MCO",
+        "departureTime": "01:12 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2769"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "07:02 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4420"
+      }
+    ],
+    "BNA": [
+      {
+        "destination": "MCO",
+        "departureTime": "08:59 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1286"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "12:38 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2586"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "05:02 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1428"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "07:30 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1401"
+      }
+    ],
+    "BOI": [
+      {
+        "destination": "LAS",
+        "departureTime": "05:33 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1934"
+      }
+    ],
+    "BOS": [
+      {
+        "destination": "ATL",
+        "departureTime": "08:28 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1773"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "10:25 AM",
+        "arrivalTime": null,
+        "duration": "3 hrs 43 min",
+        "flightNumber": "1977"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "10:25 AM",
+        "arrivalTime": null,
+        "duration": "4 hrs 5 min",
+        "flightNumber": "3001"
+      }
+    ],
+    "BQN": [
+      {
+        "destination": "MCO",
+        "departureTime": "03:13 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1953"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "02:44 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1097"
+      }
+    ],
+    "BUF": [
+      {
+        "destination": "TPA",
+        "departureTime": "01:53 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1243"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "04:54 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1407"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "06:24 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1691"
+      }
+    ],
+    "BUR": [],
+    "BWI": [
+      {
+        "destination": "ATL",
+        "departureTime": "06:19 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2633"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "06:25 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3273"
+      },
+      {
+        "destination": "FLL",
+        "departureTime": "08:03 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4411"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "09:51 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3663"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "10:08 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2266"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "11:17 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3787"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "01:19 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4427"
+      },
+      {
+        "destination": "ORD",
+        "departureTime": "02:26 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4307"
+      },
+      {
+        "destination": "IAH",
+        "departureTime": "04:12 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3067"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "06:55 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2309"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "07:17 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2509"
+      },
+      {
+        "destination": "MIA",
+        "departureTime": "09:46 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1665"
+      }
+    ],
+    "CLE": [
+      {
+        "destination": "ATL",
+        "departureTime": "05:30 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2467"
+      },
+      {
+        "destination": "RSW",
+        "departureTime": "05:33 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2338"
+      },
+      {
+        "destination": "CUN",
+        "departureTime": "06:27 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "207"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "07:00 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2668"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "07:10 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3231"
+      },
+      {
+        "destination": "RSW",
+        "departureTime": "09:31 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2716"
+      },
+      {
+        "destination": "TPA",
+        "departureTime": "10:45 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3679"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "11:51 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2252"
+      },
+      {
+        "destination": "TPA",
+        "departureTime": "01:17 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2919"
+      },
+      {
+        "destination": "RSW",
+        "departureTime": "02:44 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1544"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "05:01 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3916"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "07:19 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1837"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "09:04 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3140"
+      }
+    ],
+    "CLT": [
+      {
+        "destination": "DFW",
+        "departureTime": "05:15 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3165"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "05:37 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1759"
+      },
+      {
+        "destination": "FLL",
+        "departureTime": "07:56 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1983"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "12:59 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1445"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "01:49 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1384"
+      },
+      {
+        "destination": "IAH",
+        "departureTime": "03:36 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2395"
+      },
+      {
+        "destination": "MIA",
+        "departureTime": "04:10 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3699"
+      },
+      {
+        "destination": "LGA",
+        "departureTime": "06:01 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3134"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "07:40 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1361"
+      }
+    ],
+    "CMH": [
+      {
+        "destination": "MCO",
+        "departureTime": "08:16 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1612"
+      }
+    ],
+    "CTG": [],
+    "CUN": [
+      {
+        "destination": "IAH",
+        "departureTime": "11:01 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "317"
+      },
+      {
+        "destination": "DTW",
+        "departureTime": "11:28 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "146"
+      },
+      {
+        "destination": "ORD",
+        "departureTime": "11:38 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "45"
+      },
+      {
+        "destination": "CLE",
+        "departureTime": "12:07 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "206"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "12:23 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "90"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "01:28 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "83"
+      },
+      {
+        "destination": "STL",
+        "departureTime": "02:15 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "87"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "03:51 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "152"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "06:43 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "229"
+      }
+    ],
+    "CVG": [
+      {
+        "destination": "MCO",
+        "departureTime": "05:01 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3624"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "09:40 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1846"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "10:14 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1757"
+      },
+      {
+        "destination": "MIA",
+        "departureTime": "10:37 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1444"
+      },
+      {
+        "destination": "FLL",
+        "departureTime": "12:04 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1047"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "04:25 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3725"
+      },
+      {
+        "destination": "RSW",
+        "departureTime": "06:13 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1318"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "07:32 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1750"
+      },
+      {
+        "destination": "TPA",
+        "departureTime": "09:30 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1304"
+      }
+    ],
+    "DCA": [
+      {
+        "destination": "DEN",
+        "departureTime": "07:40 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "685"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "01:20 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "687"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "06:05 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "689"
+      }
+    ],
+    "DEN": [
+      {
+        "destination": "IAH",
+        "departureTime": "05:36 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3206"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "06:00 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3960"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "06:19 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4646"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "06:25 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2550"
+      },
+      {
+        "destination": "DCA",
+        "departureTime": "07:00 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "686"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "07:07 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2015"
+      },
+      {
+        "destination": "PHX",
+        "departureTime": "07:39 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1375"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "08:35 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3366"
+      },
+      {
+        "destination": "LAX",
+        "departureTime": "08:54 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2797"
+      },
+      {
+        "destination": "SMF",
+        "departureTime": "08:58 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3665"
+      },
+      {
+        "destination": "DTW",
+        "departureTime": "08:59 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3566"
+      },
+      {
+        "destination": "SLC",
+        "departureTime": "09:12 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3219"
+      },
+      {
+        "destination": "ONT",
+        "departureTime": "09:22 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2907"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "09:38 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2349"
+      },
+      {
+        "destination": "SEA",
+        "departureTime": "10:08 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "605"
+      },
+      {
+        "destination": "SNA",
+        "departureTime": "10:11 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4371"
+      },
+      {
+        "destination": "PNS",
+        "departureTime": "10:15 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3930"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "10:34 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3312"
+      },
+      {
+        "destination": "CVG",
+        "departureTime": "10:41 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3286"
+      },
+      {
+        "destination": "RDU",
+        "departureTime": "10:41 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2440"
+      },
+      {
+        "destination": "MSP",
+        "departureTime": "10:49 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1150"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "10:59 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3294"
+      },
+      {
+        "destination": "FLL",
+        "departureTime": "11:04 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1172"
+      },
+      {
+        "destination": "IND",
+        "departureTime": "11:05 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2346"
+      },
+      {
+        "destination": "TPA",
+        "departureTime": "11:06 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2748"
+      },
+      {
+        "destination": "DCA",
+        "departureTime": "11:35 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "688"
+      },
+      {
+        "destination": "STL",
+        "departureTime": "12:23 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "630"
+      },
+      {
+        "destination": "PHX",
+        "departureTime": "12:52 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1885"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "01:00 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4967"
+      },
+      {
+        "destination": "CLT",
+        "departureTime": "01:28 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1362"
+      },
+      {
+        "destination": "SAN",
+        "departureTime": "01:54 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2817"
+      },
+      {
+        "destination": "LAX",
+        "departureTime": "02:31 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2341"
+      },
+      {
+        "destination": "BNA",
+        "departureTime": "03:10 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1784"
+      },
+      {
+        "destination": "AUS",
+        "departureTime": "03:39 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1816"
+      },
+      {
+        "destination": "FAR",
+        "departureTime": "04:06 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1994"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "04:17 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4070"
+      },
+      {
+        "destination": "SAT",
+        "departureTime": "04:25 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2356"
+      },
+      {
+        "destination": "DCA",
+        "departureTime": "04:40 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "690"
+      },
+      {
+        "destination": "ELP",
+        "departureTime": "04:41 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2261"
+      },
+      {
+        "destination": "DSM",
+        "departureTime": "04:47 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1678"
+      },
+      {
+        "destination": "OKC",
+        "departureTime": "05:04 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1928"
+      },
+      {
+        "destination": "MCI",
+        "departureTime": "05:17 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4828"
+      },
+      {
+        "destination": "OMA",
+        "departureTime": "05:26 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1874"
+      },
+      {
+        "destination": "SLC",
+        "departureTime": "06:22 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3861"
+      },
+      {
+        "destination": "SFO",
+        "departureTime": "06:32 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1093"
+      },
+      {
+        "destination": "IAH",
+        "departureTime": "06:36 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3228"
+      },
+      {
+        "destination": "TPA",
+        "departureTime": "06:58 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2746"
+      },
+      {
+        "destination": "PHX",
+        "departureTime": "07:04 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4765"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "07:08 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1765"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "07:26 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1450"
+      },
+      {
+        "destination": "DTW",
+        "departureTime": "08:10 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2212"
+      },
+      {
+        "destination": "ORD",
+        "departureTime": "08:59 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3174"
+      },
+      {
+        "destination": "IAH",
+        "departureTime": "09:18 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2996"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "09:23 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2632"
+      },
+      {
+        "destination": "MSP",
+        "departureTime": "09:40 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3200"
+      },
+      {
+        "destination": "SLC",
+        "departureTime": "10:05 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4251"
+      },
+      {
+        "destination": "PHX",
+        "departureTime": "10:29 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4753"
+      },
+      {
+        "destination": "SAN",
+        "departureTime": "10:29 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2711"
+      },
+      {
+        "destination": "SFO",
+        "departureTime": "10:42 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3439"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "10:44 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "777"
+      },
+      {
+        "destination": "LAX",
+        "departureTime": "10:48 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4339"
+      },
+      {
+        "destination": "ONT",
+        "departureTime": "10:48 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1261"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "11:30 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2520"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "11:31 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1776"
+      },
+      {
+        "destination": "MIA",
+        "departureTime": "11:52 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1280"
+      }
+    ],
+    "DFW": [
+      {
+        "destination": "PHX",
+        "departureTime": "05:01 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3283"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "05:05 AM",
+        "arrivalTime": null,
+        "duration": "2 hrs 46 min",
+        "flightNumber": "1482"
+      },
+      {
+        "destination": "ORD",
+        "departureTime": "05:05 AM",
+        "arrivalTime": null,
+        "duration": "2 hrs 37 min",
+        "flightNumber": "3242"
+      },
+      {
+        "destination": "FLL",
+        "departureTime": "05:24 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1974"
+      },
+      {
+        "destination": "CVG",
+        "departureTime": "05:40 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4280"
+      },
+      {
+        "destination": "MIA",
+        "departureTime": "06:00 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2676"
+      },
+      {
+        "destination": "CUN",
+        "departureTime": "06:10 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "228"
+      },
+      {
+        "destination": "BWI",
+        "departureTime": "06:34 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1476"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "06:50 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2147"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "07:05 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1270"
+      },
+      {
+        "destination": "MSP",
+        "departureTime": "07:55 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1456"
+      },
+      {
+        "destination": "CUN",
+        "departureTime": "08:10 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "82"
+      },
+      {
+        "destination": "RDU",
+        "departureTime": "08:49 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3330"
+      },
+      {
+        "destination": "MDW",
+        "departureTime": "09:41 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2882"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "09:53 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4018"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "10:37 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1323"
+      },
+      {
+        "destination": "SAL",
+        "departureTime": "11:27 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "342"
+      },
+      {
+        "destination": "GUA",
+        "departureTime": "11:33 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "340"
+      },
+      {
+        "destination": "LAX",
+        "departureTime": "11:56 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2273"
+      },
+      {
+        "destination": "ORD",
+        "departureTime": "12:18 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4504"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "12:42 PM",
+        "arrivalTime": null,
+        "duration": "2 hrs 15 min",
+        "flightNumber": "4069"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "12:42 PM",
+        "arrivalTime": null,
+        "duration": "3 hrs 2 min",
+        "flightNumber": "1051"
+      },
+      {
+        "destination": "CLT",
+        "departureTime": "01:33 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3890"
+      },
+      {
+        "destination": "DTW",
+        "departureTime": "01:55 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3990"
+      },
+      {
+        "destination": "FLL",
+        "departureTime": "02:17 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3318"
+      },
+      {
+        "destination": "LGA",
+        "departureTime": "03:00 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3424"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "03:03 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2496"
+      },
+      {
+        "destination": "IAD",
+        "departureTime": "03:25 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3208"
+      },
+      {
+        "destination": "ONT",
+        "departureTime": "04:40 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1405"
+      },
+      {
+        "destination": "TPA",
+        "departureTime": "05:13 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1334"
+      },
+      {
+        "destination": "PHX",
+        "departureTime": "05:45 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4655"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "06:49 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1649"
+      },
+      {
+        "destination": "SFO",
+        "departureTime": "07:57 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3999"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "07:58 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2886"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "08:02 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3022"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "08:28 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2631"
+      },
+      {
+        "destination": "LAX",
+        "departureTime": "10:21 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3211"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "10:35 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3885"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "11:37 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2220"
+      }
+    ],
+    "DJT": [
+      {
+        "destination": "PHL",
+        "departureTime": "10:35 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2582"
+      }
+    ],
+    "DSM": [
+      {
+        "destination": "DEN",
+        "departureTime": "08:26 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1677"
+      }
+    ],
+    "DTW": [
+      {
+        "destination": "MCO",
+        "departureTime": "05:28 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3364"
+      },
+      {
+        "destination": "LAX",
+        "departureTime": "06:00 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3991"
+      },
+      {
+        "destination": "TPA",
+        "departureTime": "06:13 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1036"
+      },
+      {
+        "destination": "PHX",
+        "departureTime": "07:00 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4671"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "07:15 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2801"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "07:51 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2211"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "10:08 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4286"
+      },
+      {
+        "destination": "CUN",
+        "departureTime": "10:23 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "147"
+      },
+      {
+        "destination": "FLL",
+        "departureTime": "11:15 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2007"
+      },
+      {
+        "destination": "RDU",
+        "departureTime": "12:11 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2640"
+      },
+      {
+        "destination": "IAH",
+        "departureTime": "02:55 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1957"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "04:56 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3409"
+      },
+      {
+        "destination": "RSW",
+        "departureTime": "05:27 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3360"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "06:37 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3175"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "07:46 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2530"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "08:28 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1903"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "10:28 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2899"
+      }
+    ],
+    "ELP": [
+      {
+        "destination": "DEN",
+        "departureTime": "07:23 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4418"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "09:15 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3449"
+      }
+    ],
+    "EWR": [
+      {
+        "destination": "ATL",
+        "departureTime": "06:00 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4601"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "11:38 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3112"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "10:28 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1157"
+      }
+    ],
+    "FAR": [
+      {
+        "destination": "DEN",
+        "departureTime": "07:59 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4793"
+      }
+    ],
+    "FLL": [
+      {
+        "destination": "ATL",
+        "departureTime": "05:30 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2173"
+      },
+      {
+        "destination": "DTW",
+        "departureTime": "06:00 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2008"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "08:58 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3018"
+      },
+      {
+        "destination": "BWI",
+        "departureTime": "09:39 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1028"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "10:11 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3317"
+      },
+      {
+        "destination": "CLT",
+        "departureTime": "10:47 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1984"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "11:12 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2932"
+      },
+      {
+        "destination": "IAH",
+        "departureTime": "11:50 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1089"
+      },
+      {
+        "destination": "CLE",
+        "departureTime": "12:44 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1045"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "01:21 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2171"
+      },
+      {
+        "destination": "IAH",
+        "departureTime": "01:51 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1495"
+      },
+      {
+        "destination": "ORD",
+        "departureTime": "02:17 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2206"
+      },
+      {
+        "destination": "IND",
+        "departureTime": "02:48 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1687"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "03:27 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4873"
+      },
+      {
+        "destination": "CVG",
+        "departureTime": "03:40 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1477"
+      },
+      {
+        "destination": "CMH",
+        "departureTime": "04:34 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1655"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "05:51 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1171"
+      },
+      {
+        "destination": "RDU",
+        "departureTime": "06:18 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2178"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "06:54 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1973"
+      },
+      {
+        "destination": "IAD",
+        "departureTime": "07:34 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2960"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "09:20 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2717"
+      },
+      {
+        "destination": "CLE",
+        "departureTime": "09:21 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3451"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "09:27 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2610"
+      }
+    ],
+    "FSD": [],
+    "GRR": [
+      {
+        "destination": "MCO",
+        "departureTime": "02:11 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3476"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "04:25 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1247"
+      }
+    ],
+    "GUA": [
+      {
+        "destination": "DFW",
+        "departureTime": "10:53 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "341"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "12:52 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "40"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "02:27 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "186"
+      },
+      {
+        "destination": "IAH",
+        "departureTime": "04:05 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "345"
+      },
+      {
+        "destination": "MIA",
+        "departureTime": "05:40 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "18"
+      },
+      {
+        "destination": "LAX",
+        "departureTime": "07:27 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "393"
+      }
+    ],
+    "IAD": [
+      {
+        "destination": "ATL",
+        "departureTime": "05:35 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1081"
+      },
+      {
+        "destination": "SAL",
+        "departureTime": "07:53 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "367"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "12:38 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1940"
+      },
+      {
+        "destination": "FLL",
+        "departureTime": "03:58 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2959"
+      },
+      {
+        "destination": "TPA",
+        "departureTime": "05:58 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2953"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "08:26 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4559"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "08:51 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4277"
+      },
+      {
+        "destination": "MIA",
+        "departureTime": "09:44 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3731"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "10:06 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4355"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "10:59 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3691"
+      }
+    ],
+    "IAH": [
+      {
+        "destination": "MCO",
+        "departureTime": "05:01 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2030"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "05:25 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1800"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "06:21 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1404"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "06:26 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3229"
+      },
+      {
+        "destination": "SAL",
+        "departureTime": "06:51 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "348"
+      },
+      {
+        "destination": "GUA",
+        "departureTime": "06:52 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "344"
+      },
+      {
+        "destination": "CLT",
+        "departureTime": "08:42 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2396"
+      },
+      {
+        "destination": "LAX",
+        "departureTime": "08:42 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1433"
+      },
+      {
+        "destination": "FLL",
+        "departureTime": "09:23 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1090"
+      },
+      {
+        "destination": "DTW",
+        "departureTime": "10:08 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1958"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "10:09 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3227"
+      },
+      {
+        "destination": "BWI",
+        "departureTime": "11:06 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3068"
+      },
+      {
+        "destination": "SAP",
+        "departureTime": "12:03 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "350"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "12:09 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4131"
+      },
+      {
+        "destination": "MIA",
+        "departureTime": "01:19 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1462"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "01:47 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1418"
+      },
+      {
+        "destination": "CUN",
+        "departureTime": "02:20 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "316"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "02:51 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4076"
+      },
+      {
+        "destination": "FLL",
+        "departureTime": "04:52 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1496"
+      },
+      {
+        "destination": "PHX",
+        "departureTime": "06:04 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1703"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "06:36 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4978"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "07:50 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4106"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "08:49 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1965"
+      },
+      {
+        "destination": "TPA",
+        "departureTime": "09:30 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2560"
+      },
+      {
+        "destination": "ORD",
+        "departureTime": "10:05 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3136"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "10:59 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2995"
+      }
+    ],
+    "IND": [
+      {
+        "destination": "FLL",
+        "departureTime": "11:08 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1688"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "02:33 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4454"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "04:30 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2345"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "06:38 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1540"
+      }
+    ],
+    "ISP": [
+      {
+        "destination": "MCO",
+        "departureTime": "11:26 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2149"
+      }
+    ],
+    "JAX": [
+      {
+        "destination": "SJU",
+        "departureTime": "04:34 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2414"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "06:31 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2816"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "08:36 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1549"
+      }
+    ],
+    "JFK": [],
+    "LAS": [
+      {
+        "destination": "ORD",
+        "departureTime": "12:04 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2146"
+      },
+      {
+        "destination": "IAH",
+        "departureTime": "12:40 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1966"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "12:59 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1650"
+      },
+      {
+        "destination": "SFO",
+        "departureTime": "05:12 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3019"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "05:26 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3886"
+      },
+      {
+        "destination": "ONT",
+        "departureTime": "06:01 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1283"
+      },
+      {
+        "destination": "IAH",
+        "departureTime": "06:06 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1490"
+      },
+      {
+        "destination": "SAT",
+        "departureTime": "06:12 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3418"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "06:50 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2350"
+      },
+      {
+        "destination": "MCI",
+        "departureTime": "07:25 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4506"
+      },
+      {
+        "destination": "SMF",
+        "departureTime": "07:25 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2069"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "08:18 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3924"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "09:19 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4968"
+      },
+      {
+        "destination": "PHX",
+        "departureTime": "09:42 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4048"
+      },
+      {
+        "destination": "SFO",
+        "departureTime": "09:55 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3801"
+      },
+      {
+        "destination": "RNO",
+        "departureTime": "10:33 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4247"
+      },
+      {
+        "destination": "LAX",
+        "departureTime": "11:00 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2333"
+      },
+      {
+        "destination": "SAN",
+        "departureTime": "11:07 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1325"
+      },
+      {
+        "destination": "SLC",
+        "departureTime": "11:27 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1508"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "11:46 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1766"
+      },
+      {
+        "destination": "PHX",
+        "departureTime": "12:03 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1020"
+      },
+      {
+        "destination": "MSY",
+        "departureTime": "12:28 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1708"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "12:55 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1948"
+      },
+      {
+        "destination": "BOI",
+        "departureTime": "01:46 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1933"
+      },
+      {
+        "destination": "SEA",
+        "departureTime": "02:11 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4203"
+      },
+      {
+        "destination": "SFO",
+        "departureTime": "02:49 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4401"
+      },
+      {
+        "destination": "AUS",
+        "departureTime": "02:50 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4684"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "03:06 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3540"
+      },
+      {
+        "destination": "RNO",
+        "departureTime": "03:07 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4243"
+      },
+      {
+        "destination": "SJC",
+        "departureTime": "03:26 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4103"
+      },
+      {
+        "destination": "PDX",
+        "departureTime": "03:57 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1105"
+      },
+      {
+        "destination": "LAX",
+        "departureTime": "04:28 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1629"
+      },
+      {
+        "destination": "SNA",
+        "departureTime": "05:19 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3737"
+      },
+      {
+        "destination": "ELP",
+        "departureTime": "05:38 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3450"
+      },
+      {
+        "destination": "OAK",
+        "departureTime": "08:07 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3837"
+      },
+      {
+        "destination": "LAX",
+        "departureTime": "08:37 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1183"
+      },
+      {
+        "destination": "ONT",
+        "departureTime": "08:52 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1923"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "09:13 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4612"
+      },
+      {
+        "destination": "CLE",
+        "departureTime": "10:25 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1822"
+      },
+      {
+        "destination": "IAD",
+        "departureTime": "10:39 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4278"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "11:20 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1728"
+      },
+      {
+        "destination": "DTW",
+        "departureTime": "11:27 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4572"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "11:49 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2428"
+      }
+    ],
+    "LAX": [
+      {
+        "destination": "ORD",
+        "departureTime": "12:44 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2446"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "12:58 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2274"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "12:59 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4548"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "06:00 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3156"
+      },
+      {
+        "destination": "SLC",
+        "departureTime": "07:16 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1268"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "08:58 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1184"
+      },
+      {
+        "destination": "GUA",
+        "departureTime": "09:28 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "392"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "11:27 AM",
+        "arrivalTime": null,
+        "duration": "2 hrs 29 min",
+        "flightNumber": "4346"
+      },
+      {
+        "destination": "PHX",
+        "departureTime": "11:27 AM",
+        "arrivalTime": null,
+        "duration": "1 hrs 31 min",
+        "flightNumber": "1062"
+      },
+      {
+        "destination": "SJC",
+        "departureTime": "01:09 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2457"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "01:16 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3292"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "02:23 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2564"
+      },
+      {
+        "destination": "IAH",
+        "departureTime": "03:15 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1756"
+      },
+      {
+        "destination": "SFO",
+        "departureTime": "03:30 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2857"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "04:59 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2342"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "06:20 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4316"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "06:42 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2264"
+      },
+      {
+        "destination": "SFO",
+        "departureTime": "07:51 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4593"
+      },
+      {
+        "destination": "PHX",
+        "departureTime": "08:05 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3606"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "09:59 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4146"
+      },
+      {
+        "destination": "DTW",
+        "departureTime": "11:25 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3992"
+      }
+    ],
+    "LGA": [
+      {
+        "destination": "MCO",
+        "departureTime": "06:30 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2431"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "09:25 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3287"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "08:30 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3423"
+      },
+      {
+        "destination": "CLT",
+        "departureTime": "08:55 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3133"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "10:00 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3457"
+      }
+    ],
+    "LIT": [],
+    "MBJ": [
+      {
+        "destination": "ATL",
+        "departureTime": "02:59 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "124"
+      }
+    ],
+    "MCI": [
+      {
+        "destination": "LAS",
+        "departureTime": "01:00 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4505"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "05:53 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4176"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "08:51 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3375"
+      }
+    ],
+    "MCO": [
+      {
+        "destination": "PHL",
+        "departureTime": "05:30 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2506"
+      },
+      {
+        "destination": "IAH",
+        "departureTime": "06:00 AM",
+        "arrivalTime": null,
+        "duration": "2 hrs 57 min",
+        "flightNumber": "2029"
+      },
+      {
+        "destination": "SAP",
+        "departureTime": "06:00 AM",
+        "arrivalTime": null,
+        "duration": "2 hrs 51 min",
+        "flightNumber": "363"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "06:00 AM",
+        "arrivalTime": null,
+        "duration": "2 hrs 52 min",
+        "flightNumber": "3506"
+      },
+      {
+        "destination": "BOS",
+        "departureTime": "06:25 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1978"
+      },
+      {
+        "destination": "BWI",
+        "departureTime": "06:30 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3274"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "06:30 AM",
+        "arrivalTime": null,
+        "duration": "3 hrs 18 min",
+        "flightNumber": "4017"
+      },
+      {
+        "destination": "BNA",
+        "departureTime": "06:51 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1285"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "07:08 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1563"
+      },
+      {
+        "destination": "PSE",
+        "departureTime": "07:15 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4686"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "07:25 AM",
+        "arrivalTime": null,
+        "duration": "4 hrs 19 min",
+        "flightNumber": "1733"
+      },
+      {
+        "destination": "DTW",
+        "departureTime": "07:25 AM",
+        "arrivalTime": null,
+        "duration": "2 hrs 55 min",
+        "flightNumber": "2529"
+      },
+      {
+        "destination": "IND",
+        "departureTime": "07:32 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1539"
+      },
+      {
+        "destination": "MSY",
+        "departureTime": "07:33 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3553"
+      },
+      {
+        "destination": "ISP",
+        "departureTime": "07:50 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1238"
+      },
+      {
+        "destination": "CVG",
+        "departureTime": "08:10 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1713"
+      },
+      {
+        "destination": "RDU",
+        "departureTime": "08:22 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1040"
+      },
+      {
+        "destination": "TTN",
+        "departureTime": "08:25 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2742"
+      },
+      {
+        "destination": "IAH",
+        "departureTime": "08:51 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1417"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "08:58 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1542"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "09:08 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1241"
+      },
+      {
+        "destination": "BDL",
+        "departureTime": "09:24 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1684"
+      },
+      {
+        "destination": "PHX",
+        "departureTime": "09:44 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1085"
+      },
+      {
+        "destination": "MEM",
+        "departureTime": "09:56 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2129"
+      },
+      {
+        "destination": "RIC",
+        "departureTime": "09:56 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3768"
+      },
+      {
+        "destination": "BQN",
+        "departureTime": "10:00 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1098"
+      },
+      {
+        "destination": "SAT",
+        "departureTime": "10:15 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1653"
+      },
+      {
+        "destination": "SDQ",
+        "departureTime": "10:28 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "288"
+      },
+      {
+        "destination": "BNA",
+        "departureTime": "10:41 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2585"
+      },
+      {
+        "destination": "CLE",
+        "departureTime": "10:59 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2667"
+      },
+      {
+        "destination": "IND",
+        "departureTime": "10:59 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4837"
+      },
+      {
+        "destination": "GUA",
+        "departureTime": "11:02 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "187"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "11:13 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2250"
+      },
+      {
+        "destination": "CLT",
+        "departureTime": "12:47 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2452"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "12:55 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3975"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "01:05 PM",
+        "arrivalTime": null,
+        "duration": "4 hrs 23 min",
+        "flightNumber": "4919"
+      },
+      {
+        "destination": "RDU",
+        "departureTime": "01:05 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1786"
+      },
+      {
+        "destination": "ORD",
+        "departureTime": "02:11 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2791"
+      },
+      {
+        "destination": "ORF",
+        "departureTime": "02:14 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2288"
+      },
+      {
+        "destination": "BUF",
+        "departureTime": "02:40 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1692"
+      },
+      {
+        "destination": "MCI",
+        "departureTime": "02:46 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4175"
+      },
+      {
+        "destination": "CVG",
+        "departureTime": "02:50 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1565"
+      },
+      {
+        "destination": "PIT",
+        "departureTime": "02:50 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1620"
+      },
+      {
+        "destination": "SYR",
+        "departureTime": "02:56 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2290"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "03:24 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1824"
+      },
+      {
+        "destination": "CLE",
+        "departureTime": "03:27 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2251"
+      },
+      {
+        "destination": "BWI",
+        "departureTime": "03:39 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3664"
+      },
+      {
+        "destination": "CMH",
+        "departureTime": "03:48 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2757"
+      },
+      {
+        "destination": "DTW",
+        "departureTime": "03:55 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3363"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "04:31 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3507"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "04:32 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1808"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "04:36 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2885"
+      },
+      {
+        "destination": "PNS",
+        "departureTime": "04:42 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4661"
+      },
+      {
+        "destination": "MDW",
+        "departureTime": "05:29 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1457"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "05:49 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2868"
+      },
+      {
+        "destination": "AUS",
+        "departureTime": "06:02 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4523"
+      },
+      {
+        "destination": "LAX",
+        "departureTime": "06:28 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4145"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "06:32 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4404"
+      },
+      {
+        "destination": "IAD",
+        "departureTime": "06:55 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2860"
+      },
+      {
+        "destination": "RDU",
+        "departureTime": "07:05 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1234"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "07:15 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3913"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "07:20 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3311"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "08:08 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4025"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "08:22 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1746"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "08:32 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4170"
+      },
+      {
+        "destination": "LGA",
+        "departureTime": "08:34 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2432"
+      },
+      {
+        "destination": "CLE",
+        "departureTime": "08:38 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2279"
+      },
+      {
+        "destination": "IAH",
+        "departureTime": "09:36 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3469"
+      },
+      {
+        "destination": "BQN",
+        "departureTime": "10:02 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1954"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "10:22 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1951"
+      },
+      {
+        "destination": "DTW",
+        "departureTime": "10:30 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2713"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "10:32 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2508"
+      },
+      {
+        "destination": "BWI",
+        "departureTime": "10:36 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4072"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "10:37 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4726"
+      },
+      {
+        "destination": "CLT",
+        "departureTime": "10:50 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1556"
+      },
+      {
+        "destination": "ORD",
+        "departureTime": "10:57 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1349"
+      },
+      {
+        "destination": "STL",
+        "departureTime": "10:59 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2635"
+      }
+    ],
+    "MDE": [
+      {
+        "destination": "MCO",
+        "departureTime": "01:10 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "545"
+      }
+    ],
+    "MDW": [
+      {
+        "destination": "DFW",
+        "departureTime": "06:01 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2999"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "01:11 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2144"
+      }
+    ],
+    "MEM": [
+      {
+        "destination": "MCO",
+        "departureTime": "12:12 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2130"
+      }
+    ],
+    "MIA": [
+      {
+        "destination": "CVG",
+        "departureTime": "06:40 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3523"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "07:16 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3380"
+      },
+      {
+        "destination": "RDU",
+        "departureTime": "07:22 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3322"
+      },
+      {
+        "destination": "SAP",
+        "departureTime": "07:27 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "355"
+      },
+      {
+        "destination": "IAH",
+        "departureTime": "10:00 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1067"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "11:05 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2135"
+      },
+      {
+        "destination": "CLT",
+        "departureTime": "01:03 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3700"
+      },
+      {
+        "destination": "GUA",
+        "departureTime": "04:13 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "19"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "05:03 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2284"
+      },
+      {
+        "destination": "BWI",
+        "departureTime": "05:54 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2940"
+      },
+      {
+        "destination": "IAD",
+        "departureTime": "06:07 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3732"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "07:47 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1519"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "11:09 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3378"
+      }
+    ],
+    "MKE": [],
+    "MSN": [],
+    "MSP": [
+      {
+        "destination": "DEN",
+        "departureTime": "06:45 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1149"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "11:24 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1455"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "02:48 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3199"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "06:49 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2166"
+      }
+    ],
+    "MSY": [
+      {
+        "destination": "MCO",
+        "departureTime": "09:33 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1432"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "09:48 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2972"
+      },
+      {
+        "destination": "TPA",
+        "departureTime": "04:03 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2710"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "06:56 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1707"
+      }
+    ],
+    "MYR": [],
+    "OAK": [
+      {
+        "destination": "LAS",
+        "departureTime": "10:27 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3838"
+      }
+    ],
+    "OKC": [
+      {
+        "destination": "DEN",
+        "departureTime": "08:29 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1927"
+      }
+    ],
+    "OMA": [
+      {
+        "destination": "DEN",
+        "departureTime": "08:52 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1127"
+      }
+    ],
+    "ONT": [
+      {
+        "destination": "DEN",
+        "departureTime": "06:30 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1500"
+      },
+      {
+        "destination": "SFO",
+        "departureTime": "08:02 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1159"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "10:16 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2232"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "11:42 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2908"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "06:52 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4690"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "10:48 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4206"
+      }
+    ],
+    "ORD": [
+      {
+        "destination": "SJU",
+        "departureTime": "12:26 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3346"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "05:01 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1901"
+      },
+      {
+        "destination": "LAX",
+        "departureTime": "05:40 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2445"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "05:58 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1596"
+      },
+      {
+        "destination": "TPA",
+        "departureTime": "06:08 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1252"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "07:05 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1483"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "07:35 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2145"
+      },
+      {
+        "destination": "CUN",
+        "departureTime": "07:47 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "44"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "08:37 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1341"
+      },
+      {
+        "destination": "FLL",
+        "departureTime": "08:59 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2205"
+      },
+      {
+        "destination": "BWI",
+        "departureTime": "01:10 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4064"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "03:34 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2114"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "03:57 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3241"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "04:59 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3398"
+      },
+      {
+        "destination": "RSW",
+        "departureTime": "05:10 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2034"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "05:47 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1350"
+      },
+      {
+        "destination": "IAH",
+        "departureTime": "05:57 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1851"
+      },
+      {
+        "destination": "PHX",
+        "departureTime": "07:59 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1829"
+      }
+    ],
+    "ORF": [
+      {
+        "destination": "MCO",
+        "departureTime": "05:14 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2287"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "07:16 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3071"
+      }
+    ],
+    "PDX": [
+      {
+        "destination": "LAS",
+        "departureTime": "07:25 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1104"
+      }
+    ],
+    "PHL": [
+      {
+        "destination": "CLT",
+        "departureTime": "05:01 AM",
+        "arrivalTime": null,
+        "duration": "2 hrs 0 min",
+        "flightNumber": "2387"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "05:01 AM",
+        "arrivalTime": null,
+        "duration": "2 hrs 52 min",
+        "flightNumber": "2415"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "05:05 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1016"
+      },
+      {
+        "destination": "PUJ",
+        "departureTime": "06:15 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "22"
+      },
+      {
+        "destination": "FLL",
+        "departureTime": "06:41 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4455"
+      },
+      {
+        "destination": "DJT",
+        "departureTime": "06:45 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2499"
+      },
+      {
+        "destination": "RSW",
+        "departureTime": "06:55 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1577"
+      },
+      {
+        "destination": "CUN",
+        "departureTime": "06:59 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "91"
+      },
+      {
+        "destination": "TPA",
+        "departureTime": "07:00 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2537"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "07:05 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1807"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "07:10 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2551"
+      },
+      {
+        "destination": "RDU",
+        "departureTime": "07:20 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2059"
+      },
+      {
+        "destination": "SDQ",
+        "departureTime": "08:30 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "181"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "09:07 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2507"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "11:12 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2297"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "11:41 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1166"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "12:41 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3855"
+      },
+      {
+        "destination": "ORD",
+        "departureTime": "12:56 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2113"
+      },
+      {
+        "destination": "FLL",
+        "departureTime": "02:20 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4439"
+      },
+      {
+        "destination": "BNA",
+        "departureTime": "02:48 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4889"
+      },
+      {
+        "destination": "RSW",
+        "departureTime": "03:09 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2025"
+      },
+      {
+        "destination": "JAX",
+        "departureTime": "03:12 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2815"
+      },
+      {
+        "destination": "RDU",
+        "departureTime": "03:51 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1517"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "04:41 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2505"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "05:37 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1147"
+      },
+      {
+        "destination": "TPA",
+        "departureTime": "06:19 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2269"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "08:09 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1876"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "08:19 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2809"
+      },
+      {
+        "destination": "MIA",
+        "departureTime": "09:07 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1203"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "09:28 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1726"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "10:20 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1541"
+      }
+    ],
+    "PHX": [
+      {
+        "destination": "IAH",
+        "departureTime": "05:30 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4184"
+      },
+      {
+        "destination": "LAX",
+        "departureTime": "05:50 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3303"
+      },
+      {
+        "destination": "SLC",
+        "departureTime": "06:40 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3872"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "07:24 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4768"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "07:47 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3284"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "08:23 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1019"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "10:48 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1376"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "10:54 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3983"
+      },
+      {
+        "destination": "SAN",
+        "departureTime": "01:32 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1571"
+      },
+      {
+        "destination": "LAX",
+        "departureTime": "02:05 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1061"
+      },
+      {
+        "destination": "ORD",
+        "departureTime": "02:18 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1828"
+      },
+      {
+        "destination": "SFO",
+        "departureTime": "03:21 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1191"
+      },
+      {
+        "destination": "SNA",
+        "departureTime": "04:04 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4957"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "04:14 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2142"
+      },
+      {
+        "destination": "SLC",
+        "departureTime": "06:31 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2526"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "08:32 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2532"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "10:09 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1912"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "10:53 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1086"
+      },
+      {
+        "destination": "DTW",
+        "departureTime": "11:59 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4392"
+      }
+    ],
+    "PIT": [
+      {
+        "destination": "MCO",
+        "departureTime": "06:19 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1619"
+      }
+    ],
+    "PNS": [
+      {
+        "destination": "DEN",
+        "departureTime": "03:03 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2443"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "06:17 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4426"
+      }
+    ],
+    "PSE": [
+      {
+        "destination": "MCO",
+        "departureTime": "12:02 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4685"
+      }
+    ],
+    "PUJ": [
+      {
+        "destination": "SJU",
+        "departureTime": "07:15 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "240"
+      }
+    ],
+    "RDU": [
+      {
+        "destination": "ATL",
+        "departureTime": "06:59 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4797"
+      },
+      {
+        "destination": "DTW",
+        "departureTime": "09:18 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4937"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "09:52 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1518"
+      },
+      {
+        "destination": "MIA",
+        "departureTime": "10:31 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2335"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "11:07 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1111"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "01:38 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2343"
+      },
+      {
+        "destination": "TPA",
+        "departureTime": "02:50 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2729"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "03:34 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1669"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "03:49 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1039"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "04:51 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2225"
+      },
+      {
+        "destination": "FLL",
+        "departureTime": "06:19 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2177"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "08:09 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1226"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "09:26 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4844"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "09:52 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1233"
+      }
+    ],
+    "RIC": [
+      {
+        "destination": "MCO",
+        "departureTime": "12:57 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3767"
+      }
+    ],
+    "RNO": [
+      {
+        "destination": "LAS",
+        "departureTime": "12:58 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4248"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "05:32 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4244"
+      }
+    ],
+    "RSW": [
+      {
+        "destination": "CLE",
+        "departureTime": "09:23 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2715"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "11:05 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1578"
+      },
+      {
+        "destination": "DTW",
+        "departureTime": "01:23 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3359"
+      },
+      {
+        "destination": "CLE",
+        "departureTime": "06:25 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1545"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "07:12 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4304"
+      },
+      {
+        "destination": "CLE",
+        "departureTime": "09:23 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1543"
+      },
+      {
+        "destination": "CVG",
+        "departureTime": "09:23 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2019"
+      },
+      {
+        "destination": "ORD",
+        "departureTime": "09:57 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2033"
+      }
+    ],
+    "SAL": [
+      {
+        "destination": "ATL",
+        "departureTime": "12:35 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "218"
+      },
+      {
+        "destination": "IAD",
+        "departureTime": "02:06 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "366"
+      }
+    ],
+    "SAN": [
+      {
+        "destination": "DEN",
+        "departureTime": "06:36 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2818"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "01:24 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1470"
+      },
+      {
+        "destination": "PHX",
+        "departureTime": "02:45 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1572"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "04:16 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2422"
+      }
+    ],
+    "SAP": [
+      {
+        "destination": "IAH",
+        "departureTime": "09:06 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "351"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "04:11 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "28"
+      }
+    ],
+    "SAT": [
+      {
+        "destination": "LAS",
+        "departureTime": "11:48 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3417"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "01:27 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1654"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "08:30 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2355"
+      }
+    ],
+    "SDQ": [
+      {
+        "destination": "PHL",
+        "departureTime": "02:47 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "180"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "03:26 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "289"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "06:48 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "96"
+      }
+    ],
+    "SEA": [
+      {
+        "destination": "DEN",
+        "departureTime": "01:37 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1916"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "06:25 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4204"
+      }
+    ],
+    "SFO": [
+      {
+        "destination": "ATL",
+        "departureTime": "12:53 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1448"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "06:15 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1230"
+      },
+      {
+        "destination": "ONT",
+        "departureTime": "07:52 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2678"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "10:28 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4158"
+      },
+      {
+        "destination": "SNA",
+        "departureTime": "12:29 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3582"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "05:28 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4402"
+      },
+      {
+        "destination": "PHX",
+        "departureTime": "06:00 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1192"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "09:23 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3440"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "09:46 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4156"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "11:59 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2930"
+      }
+    ],
+    "SJC": [
+      {
+        "destination": "LAX",
+        "departureTime": "03:25 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4082"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "05:59 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1590"
+      }
+    ],
+    "SJO": [
+      {
+        "destination": "ATL",
+        "departureTime": "03:31 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "214"
+      }
+    ],
+    "SJU": [
+      {
+        "destination": "ATL",
+        "departureTime": "02:29 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2081"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "03:46 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2695"
+      },
+      {
+        "destination": "MIA",
+        "departureTime": "03:54 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3377"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "03:58 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1823"
+      },
+      {
+        "destination": "CLE",
+        "departureTime": "03:59 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3139"
+      },
+      {
+        "destination": "TPA",
+        "departureTime": "05:35 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2541"
+      },
+      {
+        "destination": "BWI",
+        "departureTime": "06:00 AM",
+        "arrivalTime": null,
+        "duration": "4 hrs 13 min",
+        "flightNumber": "2265"
+      },
+      {
+        "destination": "FLL",
+        "departureTime": "06:00 AM",
+        "arrivalTime": null,
+        "duration": "3 hrs 3 min",
+        "flightNumber": "3017"
+      },
+      {
+        "destination": "BOS",
+        "departureTime": "06:11 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3002"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "07:28 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1015"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "07:48 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2981"
+      },
+      {
+        "destination": "IAD",
+        "departureTime": "08:40 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1939"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "11:00 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2867"
+      },
+      {
+        "destination": "PUJ",
+        "departureTime": "11:26 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "239"
+      },
+      {
+        "destination": "JAX",
+        "departureTime": "01:05 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3305"
+      },
+      {
+        "destination": "MIA",
+        "departureTime": "01:57 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2283"
+      },
+      {
+        "destination": "BDL",
+        "departureTime": "02:52 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3937"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "03:53 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2871"
+      },
+      {
+        "destination": "RDU",
+        "departureTime": "04:19 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1225"
+      },
+      {
+        "destination": "SDQ",
+        "departureTime": "04:19 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "97"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "04:50 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1745"
+      },
+      {
+        "destination": "EWR",
+        "departureTime": "05:54 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3111"
+      },
+      {
+        "destination": "TPA",
+        "departureTime": "06:08 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2215"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "06:35 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2219"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "08:26 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2249"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "09:27 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1165"
+      },
+      {
+        "destination": "IAH",
+        "departureTime": "09:48 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1339"
+      },
+      {
+        "destination": "ORD",
+        "departureTime": "10:26 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4789"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "10:51 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4725"
+      }
+    ],
+    "SLC": [
+      {
+        "destination": "DEN",
+        "departureTime": "06:00 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3862"
+      },
+      {
+        "destination": "LAX",
+        "departureTime": "09:19 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1267"
+      },
+      {
+        "destination": "PHX",
+        "departureTime": "11:13 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3871"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "11:49 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3982"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "02:51 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4695"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "08:54 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4236"
+      },
+      {
+        "destination": "PHX",
+        "departureTime": "09:08 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1439"
+      }
+    ],
+    "SMF": [
+      {
+        "destination": "LAS",
+        "departureTime": "10:03 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4780"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "11:37 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3666"
+      }
+    ],
+    "SNA": [
+      {
+        "destination": "DEN",
+        "departureTime": "12:35 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4372"
+      },
+      {
+        "destination": "LAS",
+        "departureTime": "02:54 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3738"
+      },
+      {
+        "destination": "PHX",
+        "departureTime": "05:23 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1720"
+      },
+      {
+        "destination": "SFO",
+        "departureTime": "07:18 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3581"
+      }
+    ],
+    "STI": [],
+    "STL": [
+      {
+        "destination": "CUN",
+        "departureTime": "06:00 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "86"
+      },
+      {
+        "destination": "PUJ",
+        "departureTime": "11:53 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "6"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "04:21 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4567"
+      },
+      {
+        "destination": "MCO",
+        "departureTime": "06:20 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1632"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "06:21 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4474"
+      }
+    ],
+    "SYR": [
+      {
+        "destination": "MCO",
+        "departureTime": "06:48 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2289"
+      }
+    ],
+    "TPA": [
+      {
+        "destination": "IAH",
+        "departureTime": "06:08 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2561"
+      },
+      {
+        "destination": "CVG",
+        "departureTime": "06:16 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1381"
+      },
+      {
+        "destination": "RDU",
+        "departureTime": "06:25 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2730"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "06:34 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1113"
+      },
+      {
+        "destination": "CLE",
+        "departureTime": "07:00 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2684"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "08:45 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1853"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "09:14 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2216"
+      },
+      {
+        "destination": "BUF",
+        "departureTime": "10:12 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1244"
+      },
+      {
+        "destination": "BWI",
+        "departureTime": "11:06 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4092"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "11:14 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2538"
+      },
+      {
+        "destination": "IAD",
+        "departureTime": "02:40 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2954"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "03:59 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2723"
+      },
+      {
+        "destination": "CLE",
+        "departureTime": "04:58 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1832"
+      },
+      {
+        "destination": "TTN",
+        "departureTime": "05:45 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1690"
+      },
+      {
+        "destination": "ATL",
+        "departureTime": "06:00 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3053"
+      },
+      {
+        "destination": "DEN",
+        "departureTime": "06:08 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2745"
+      },
+      {
+        "destination": "ORD",
+        "departureTime": "08:55 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1415"
+      },
+      {
+        "destination": "SJU",
+        "departureTime": "09:36 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "3980"
+      },
+      {
+        "destination": "DFW",
+        "departureTime": "09:52 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "4773"
+      },
+      {
+        "destination": "PHL",
+        "departureTime": "10:17 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2836"
+      }
+    ],
+    "TTN": [
+      {
+        "destination": "MCO",
+        "departureTime": "11:46 AM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "2013"
+      },
+      {
+        "destination": "TPA",
+        "departureTime": "09:16 PM",
+        "arrivalTime": null,
+        "duration": null,
+        "flightNumber": "1689"
+      }
+    ],
+    "XNA": []
+  }
+}
