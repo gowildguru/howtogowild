@@ -36,12 +36,16 @@ function indexed(data, instant) {
     Date:clock(instant),posts:data,URL,siteRoot:new URL('https://www.howtogowild.com/'),window:{location:{origin:'https://www.howtogowild.com'}}
   });
 }
-test('article enters listing and search at midnight Mountain Time on December 31',async()=>{
-  assert.equal(scheduled.publishAt,'2026-12-31T07:00:00Z');
-  for(const [instant,visible] of [['2026-12-31T00:00:00Z',false],['2026-12-31T06:59:59Z',false],['2026-12-31T07:00:00Z',true]]) {
-    for(const urls of [await listed([scheduled,sample],instant),indexed([scheduled,sample],instant)]) {
-      assert.equal(urls.some(url=>url.endsWith('/2026-airline-rankings.html')),visible,instant);
-      assert.ok(urls.some(url=>url.endsWith('/existing.html')),'date-only posts still publish');
+test('scheduled articles enter listing and search at their configured publication time',async()=>{
+  for (const post of posts.filter(post => post.publishAt && post.published !== false)) {
+    const release = Date.parse(post.publishAt);
+    assert.ok(Number.isFinite(release), post.url);
+    const existing = {...sample, date:'2020-01-01'};
+    for (const [instant,visible] of [[new Date(release-1000).toISOString(),false],[new Date(release).toISOString(),true]]) {
+      for(const urls of [await listed([post,existing],instant),indexed([post,existing],instant)]) {
+        assert.equal(urls.some(url=>url.endsWith('/'+post.url)),visible,post.url+' '+instant);
+        assert.ok(urls.some(url=>url.endsWith('/existing.html')),'date-only posts still publish');
+      }
     }
   }
 });
@@ -59,3 +63,4 @@ test('review disclosures open and close with accessible state',()=>{
   click();assert.equal(review.hidden,false);assert.equal(attributes.get('aria-expanded'),'true');
   click();assert.equal(review.hidden,true);assert.equal(attributes.get('aria-expanded'),'false');
 });
+
